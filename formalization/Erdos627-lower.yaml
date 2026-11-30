@@ -2,12 +2,12 @@
 version: "v0.4"
 
 project:
-  name: "Erdős Problem 357: distinct consecutive sums force lower density zero"
+  name: "Erdős Problem 627: Erdős's lower bound for the maximum ratio χ/ω"
   description: >-
-    A Lean proof that a strictly increasing sequence of natural numbers whose sums of
-    consecutive terms are all distinct has lower density 0. Formal Conjectures records this
-    as a solved variant of Erdős problem 357; whether such a sequence must have density 0 is
-    open.
+    A Lean proof of Erdős's 1967 lower bound: the maximum of χ(G)/ω(G) over graphs on n
+    vertices is at least (1/4 − ε) n / (log₂ n)² for every ε > 0 and all large n. The proof
+    is the counting form of Erdős's random-graph argument. Whether the normalised ratio has
+    a limit (problem 627) is open.
   authors:
     - "Jaaaayden"
   license: "Apache-2.0"
@@ -15,25 +15,25 @@ project:
     - "Jaaaayden"
 
 classification:
-  arxiv: [math.NT]
-  msc2020: [11B05, 11B75]
+  arxiv: [math.CO]
+  msc2020: [05C15, 05C69, 05D40]
 
 sources:
-  - title: "On consecutive sums in sequences"
+  - title: "Some remarks on chromatic graphs"
     authors:
-      - "Norbert Hegyvári"
+      - "Paul Erdős"
     type: "paper"
-    location: "Acta Math. Hungar. (1986), 193–200"
+    location: "Colloq. Math. (1967), 253–256"
     relationship: independently-proves
     note: >-
       The Lean proof was written by an AI prover from the formal statement alone. It has not
-      been compared step by step with the source's argument. Formal Conjectures cites this
-      paper for problem 357; which source first proved this variant has not been checked.
-    author_endorsement: not-contacted
-  - title: "Erdős problem 357"
+      been compared step by step with the source's argument. The Lean proof uses the
+      counting (first-moment) form of the random-graph argument.
+    author_endorsement: n/a
+  - title: "Erdős problem 627"
     type: "web page"
-    id: "https://www.erdosproblems.com/357"
-    location: "https://www.erdosproblems.com/357"
+    id: "https://www.erdosproblems.com/627"
+    location: "https://www.erdosproblems.com/627"
     relationship: background
     contributors:
       - name: "Thomas Bloom"
@@ -41,25 +41,24 @@ sources:
     author_endorsement: n/a
 
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/357.lean"
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/627.lean"
     relationship: other
     note: >-
-      Formal Conjectures states Erdos357.erdos_357.variants.infinite_set_lower_density with
-      a sorry proof and marks it research solved with no formal proof.
-      Challenge/Erdos357.lean copies that statement and its definitions verbatim, without
-      the category attributes.
-  - id: "https://github.com/lefttosolve2/open-math-agents/blob/978df88f7644f9b52ee54b524fc7a0f2afc52a73/proofs/Erdos357.erdos_357.variants.infinite_set_lower_density.lean"
+      Formal Conjectures states Erdos627.erdos_627.variants.lower with a sorry proof and
+      marks it research solved with no formal proof. Challenge/Erdos627/lower.lean copies
+      that statement and its definitions verbatim, without the category attributes.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/0e46dd695a39d0de3dcd8357677f2683e813629b/proofs/Erdos627.erdos_627.variants.lower.lean"
     relationship: independent
     note: >-
       An earlier AI-produced proof of the same Formal Conjectures declaration, merged into
-      lefttosolve2/open-math-agents on 2026-11-26 (PR #436). The proof here was found
+      lefttosolve2/open-math-agents on 2026-11-27 (PR #964). The proof here was found
       independently, by a model with no tool or web access, and does not use it.
 
 status:
   scope: >-
-    Complete proof of the single compared theorem
-    Erdos357.erdos_357.variants.infinite_set_lower_density, exactly as stated in Formal
-    Conjectures. Other parts and variants of Erdős problem 357 are outside this submission.
+    Complete proof of the single compared theorem Erdos627.erdos_627.variants.lower, exactly
+    as stated in Formal Conjectures. Other parts and variants of Erdős problem 627 are
+    outside this submission.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -73,12 +72,13 @@ automation:
         Each model call had no tools. The harness sent the Formal Conjectures file and asked
         for a complete proof, compiled the reply against a locked copy of the statement,
         returned Lean's errors for at most one revision, and suggested Mathlib names for
-        unknown identifiers. The first call's proof was accepted. Acceptance required the
+        unknown identifiers. The first call's proof failed to compile; the harness returned
+        Lean's errors and the second call's revision was accepted. Acceptance required the
         locked statement, standard axioms only, and a kernel replay of every new declaration
         in a separate process.
       cost:
-        wall_time: "1 model call, about 10 minutes of model time"
-        spend_usd: "subscription-based (about $1.50 at API prices)"
+        wall_time: "2 model calls, about 13 minutes of model time"
+        spend_usd: "subscription-based (about $2.05 at API prices)"
         hardware: "local machine (Lean in WSL), model via subscription"
       prompting_notes: "Statement-only prompt; no informal proof or paper was supplied."
     - method: agent
@@ -87,7 +87,7 @@ automation:
       tool_setup: >-
         Ported the accepted proof from the Formal Conjectures toolchain (Lean v4.33.1) to
         Lean v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
-      prompting_notes: "The human asked for the verified proofs to be packaged for Palomar."
+      prompting_notes: "The human asked for the verified proofs to be packaged in Palomar's layout."
   spend_usd: "subscription-based"
   notes: >-
     A human chose the problem set (Formal Conjectures statements marked research solved with
@@ -109,13 +109,13 @@ review:
     against the source. No human review yet.
 
 alignment:
-  namespace: Erdos357
+  namespace: Erdos627
   statements:
-    - source: "If A is infinite and all finite sums of consecutive terms of A are distinct, then A has lower density 0."
-      lean: Erdos357.erdos_357.variants.infinite_set_lower_density
-      module: Solution.Erdos357
+    - source: "For every ε > 0 and all large n, f(n) ≥ (1/4 − ε) n / (log₂ n)², where f(n) is the maximum of χ(G)/ω(G) over graphs on n vertices."
+      lean: Erdos627.erdos_627.variants.lower
+      module: Solution.Erdos627.lower
       status: proved
-      note: "Statement and definitions as in Formal Conjectures; see Challenge/Erdos357.lean."
+      note: "Statement and definitions as in Formal Conjectures; see Challenge/Erdos627/lower.lean."
 
 acknowledgements: >-
   Formal Conjectures (statements and definitions, Apache-2.0); Mathlib; the Palomar

@@ -1,45 +1,25 @@
-"""Generate the erdos-lean-proofs repository from the harness's verified proof files.
+"""Generate the Lean files, Audit.lean and the README's tables from catalog.toml.
 
-Usage: python -X utf8 gen_repo.py <harness worktree> <output repo dir>
+Usage: python -X utf8 tools/gen_repo.py <harness repo> <this repo>
 
-For each problem it writes, with the definition text shared verbatim between them:
-  Challenge/ErdosN.lean            statement surface (Mathlib only), `sorry`
-  ErdosLeanProofs/ErdosN/Defs.lean the same definitions, for the proof development
-  ErdosLeanProofs/ErdosN/Proof.lean the harness's helper lemmas + proof (renamed `_proof`)
-  Solution/ErdosN.lean             restates the Challenge theorem, proved from `_proof`
-  comparator/erdosN.json           Comparator config for this problem
+For each catalog entry (declaration `<Namespace>.<local name>`, last component `<last>`):
+  Challenge/<Namespace>/<last>.lean        statement and definitions (Mathlib only), `sorry`
+  ErdosLeanProofs/<Namespace>/<last>.lean  the harness's helper lemmas and proof (`<local>_proof`)
+  Solution/<Namespace>/<last>.lean         the Challenge theorem, proved from `<local>_proof`
+  comparator/<Namespace>-<last>.json       what Comparator compares
+and per namespace ErdosLeanProofs/<Namespace>/Defs.lean, the union of its entries' definitions.
+Definition text is copied once from the harness's proof file (a copy of the Formal Conjectures
+file), so Challenge and Defs match exactly. Challenge/, Solution/, comparator/ and
+ErdosLeanProofs/ are wiped and rewritten: don't edit them by hand.
 """
 import json
 import pathlib
 import re
+import shutil
 import sys
 
-HARNESS = pathlib.Path(sys.argv[1])
-OUT = pathlib.Path(sys.argv[2])
-FC_COMMIT = "f606af160664c5a10952e9a957b100a1cd45bbeb"  # formal-conjectures main the proofs were verified against (2026-11-27)
-FC_URL = "https://github.com/google-deepmind/formal-conjectures"
-
-PROBLEMS = {
-    "12": dict(decl="erdos_12.variants.erdos_sarkozy_density_0", defs=["IsGood"],
-               density=["partialDensity", "HasDensity"],
-               title="Erdős Problem 12: a good set has natural density 0"),
-    "357": dict(decl="erdos_357.variants.infinite_set_lower_density", defs=["HasDistinctSums"],
-                density=["partialDensity", "lowerDensity"],
-                title="Erdős Problem 357: distinct consecutive sums force lower density 0"),
-    "413": dict(decl="erdos_413.variants.bigOmega_largest_barrier_lt_100k", defs=["IsBarrier"],
-                density=[], title="Erdős Problem 413: the largest Ω-barrier below 10⁵ is 99840"),
-    "627": dict(decl="erdos_627.variants.lower", defs=["maxChromaticCliqueRatio"], density=[],
-                title="Erdős Problem 627: Erdős's lower bound for the maximum χ/ω ratio"),
-    "856": dict(decl="erdos_856.variants.erdos_upper", defs=["HasEqualLcmTuple", "f"], density=[],
-                title="Erdős Problem 856: Erdős's upper bound for lcm-pattern-free harmonic sums"),
-}
-
-# Edits needed to port a harness proof (Lean v4.33.1 Mathlib) to Lean v4.35.0-rc2 Mathlib.
-# Each (old, new) must match exactly once in the proof text.
-PORT_FIXES = {
-    # Finset.prod_le_prod is now the ordered-monoid lemma; the ordered-semiring one is prod_le_prod₀.
-    "856": [("    apply Finset.prod_le_prod\n", "    apply Finset.prod_le_prod₀\n")],
-}
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from catalog import load, mod_path  # noqa: E402
 
 FC_HEADER = """/-
 Copyright {year} The Formal Conjectures Authors.
@@ -57,7 +37,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 Statement and definitions copied from Formal Conjectures
-(FormalConjectures/ErdosProblems/{n}.lean at commit {commit}); attributes removed.
+({fc_file} at commit {commit}); attributes removed.
 -/"""
 
 OWN_HEADER = """/-
@@ -68,7 +48,8 @@ Proof written by Claude Opus 5.5 in an automated proving harness; see README.md.
 Definitions copied from Formal Conjectures (Apache-2.0).
 -/"""
 
-DENSITY_SRC = """/--
+DENSITY_ORDER = ["partialDensity", "lowerDensity", "HasDensity"]
+DENSITY = dict(zip(DENSITY_ORDER, ["""/--
 Given a set `S` and an element `b` in an order `β`, where all intervals bounded above are finite,
 we define the partial density of `S` (relative to a set `A`) to be the proportion of elements in
 `{x ∈ A | x < b}` that lie in `S ∩ A`.
@@ -96,21 +77,16 @@ When `β = ℕ` this by default defines the natural density of a set
 def HasDensity {β : Type*} [Preorder β] [LocallyFiniteOrderBot β]
     (S : Set β) (α : ℝ) (A : Set β := Set.univ) : Prop :=
   Tendsto (fun (b : β) => S.partialDensity A b) atTop (𝓝 α)
-"""
-DENSITY = dict(zip(["partialDensity", "lowerDensity", "HasDensity"], DENSITY_SRC))
+"""]))
+
+GENERATED_DIRS = ["Challenge", "Solution", "comparator", "ErdosLeanProofs"]
 
 
 def density_block(names):
     if not names:
         return ""
-    body = "\n".join(DENSITY[n] for n in ["partialDensity", "lowerDensity", "HasDensity"] if n in names)
-    return ("namespace Set\n\nopen Filter\nopen scoped Topology\n\n" + body + "\nend Set\n\n")
-
-
-def proof_file(n, decl):
-    files = list((HARNESS / "results" / "proofs").glob(f"E-hints-erdossolved40__Erdos{n}.{decl}.lean"))
-    assert len(files) == 1, (n, files)
-    return files[0].read_text(encoding="utf-8").splitlines()
+    body = "\n".join(DENSITY[n] for n in DENSITY_ORDER if n in names)
+    return "namespace Set\n\nopen Filter\nopen scoped Topology\n\n" + body + "\nend Set\n\n"
 
 
 def block_with_doc(lines, start):
@@ -138,8 +114,7 @@ def def_text(lines, name):
 def preamble(lines):
     """`open` lines and the `namespace` line, in the file's order, after `@[expose] public section`."""
     start = next(i for i, l in enumerate(lines) if l.startswith("@[expose] public section"))
-    out = []
-    ns = None
+    out, ns = [], None
     for l in lines[start + 1:]:
         if l.startswith("open ") or l.startswith("namespace "):
             out.append(l)
@@ -147,17 +122,15 @@ def preamble(lines):
                 ns = l.split()[1]
         elif l.strip() == "":
             continue
-        elif ns is not None:
-            break
         else:
             break
     return "\n".join(out) + "\n", ns
 
 
-def theorem_parts(lines, decl):
+def theorem_parts(lines, local):
     ref = next(i for i, l in enumerate(lines) if "__harness_ref_" in l and l.startswith("theorem"))
     ref_end = next(i for i in range(ref, len(lines)) if lines[i].rstrip().endswith(":= by sorry"))
-    final = next(i for i, l in enumerate(lines) if l.startswith(f"theorem {decl}") or l.startswith(f"theorem {decl} "))
+    final = next(i for i, l in enumerate(lines) if l.startswith(f"theorem {local} ") or l.rstrip() == f"theorem {local}")
     final_doc = block_with_doc(lines, final)
     stop = next(i for i in range(final, len(lines)) if lines[i].startswith("set_option pp.all true in"))
     helpers = "\n".join(lines[ref_end + 1:final_doc]).strip("\n") + "\n"
@@ -165,104 +138,107 @@ def theorem_parts(lines, decl):
     body = lines[final:stop]
     while body and not body[-1].strip():
         body.pop()
-    # statement = text up to and including the line that ends with ":= by"
     stmt_end = next(i for i, l in enumerate(body) if l.rstrip().endswith(":= by"))
     stmt = "\n".join(body[:stmt_end + 1])
-    assert stmt.startswith(f"theorem {decl}")
+    assert stmt.startswith(f"theorem {local}")
     stmt = stmt[len("theorem "):-len(" := by")]
     proof = "\n".join(body[stmt_end + 1:]) + "\n"
     return helpers, doc, stmt, proof
 
 
-def write(path, text):
-    path = OUT / path
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8", newline="\n")
+def replace_between(text, name, body):
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    a, b = text.index(start) + len(start), text.index(end)
+    return text[:a] + "\n" + body + text[b:]
 
 
-def main():
-    for n, p in PROBLEMS.items():
-        lines = proof_file(n, p["decl"])
+def main(harness: pathlib.Path, out: pathlib.Path):
+    fc, entries = load(out)
+
+    def write(rel, text):
+        path = out / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8", newline="\n")
+
+    for d in GENERATED_DIRS:
+        shutil.rmtree(out / d, ignore_errors=True)
+
+    namespaces = {}  # ns -> dict(pre, defs {name: text}, density set, header)
+    for e in entries:
+        lines = (harness / e["harness_proof"]).read_text(encoding="utf-8").splitlines()
         pre, ns = preamble(lines)
-        defs = "\n".join(def_text(lines, d) for d in p["defs"])
-        helpers, doc, stmt, proof = theorem_parts(lines, p["decl"])
-        assert stmt.startswith(p["decl"])
-        for old, new in PORT_FIXES.get(n, []):
-            hits = (helpers + proof).count(old)
-            assert hits == 1, (n, old, hits)
-            helpers, proof = helpers.replace(old, new), proof.replace(old, new)
-        proof_name = p["decl"] + "_proof"
-        dens = density_block(p["density"])
+        assert ns == e["namespace"], f"{e['decl']}: harness file has namespace {ns}"
+        defs = {d: def_text(lines, d) for d in e["defs"]}
+        helpers, doc, stmt, proof = theorem_parts(lines, e["local"])
+        for fix in e["port_fixes"]:
+            hits = (helpers + proof).count(fix["old"])
+            assert hits == 1, (e["decl"], fix["old"], hits)
+            helpers, proof = helpers.replace(fix["old"], fix["new"]), proof.replace(fix["old"], fix["new"])
         year = re.search(r"Copyright (\d{4}) The Formal Conjectures Authors", "\n".join(lines[:5])).group(1)
-        header = FC_HEADER.format(n=n, commit=FC_COMMIT, year=year)
+        header = FC_HEADER.format(fc_file=e["fc_file"], commit=fc["commit"], year=year)
+        dens = density_block(e["density"])
+        proof_name = e["local"] + "_proof"
+        challenge, solution = mod_path(e["challenge_mod"]), mod_path(e["solution_mod"])
 
-        write(f"Challenge/Erdos{n}.lean", f"""{header}
+        n = namespaces.setdefault(ns, dict(pre=pre, defs={}, density=set(), header=header))
+        assert n["pre"] == pre, f"{e['decl']}: opens differ from other {ns} entries"
+        for name, text in defs.items():
+            assert n["defs"].get(name, text) == text, f"{ns}.{name} differs between entries"
+            n["defs"][name] = text
+        n["density"] |= set(e["density"])
+
+        write(challenge, f"""{header}
 module
 
 public import Mathlib
 
 /-!
-# {p['title']}
+# {e['title']}
 
 This is the statement a reader audits. It is
-`{ns}.{p['decl']}` from Formal Conjectures
-([`FormalConjectures/ErdosProblems/{n}.lean`]({FC_URL}/blob/{FC_COMMIT}/FormalConjectures/ErdosProblems/{n}.lean)),
+`{e['decl']}` from Formal Conjectures
+([`{e['fc_file']}`]({fc['url']}/blob/{fc['commit']}/{e['fc_file']})),
 with its definitions{' and the `Set` density definitions it uses (from `FormalConjecturesForMathlib/Data/Set/Density.lean`)' if dens else ''}
 copied verbatim so that this file imports only Mathlib. The `category` and `AMS` attributes are
-dropped. The proof is in `Solution/Erdos{n}.lean`; Comparator checks that it proves exactly this
+dropped. The proof is in `{solution}`; Comparator checks that it proves exactly this
 statement using only the standard axioms.
 -/
 
 @[expose] public section
 
 {dens}{pre}
-{defs}
+{chr(10).join(defs.values())}
 {doc}theorem {stmt} := by
   sorry
 
 end {ns}
 """)
 
-        dens_import = "public import ErdosLeanProofs.Density\n" if dens else ""
-        write(f"ErdosLeanProofs/Erdos{n}/Defs.lean", f"""{header}
+        write(mod_path(e["proof_mod"]), f"""{OWN_HEADER}
 module
 
-public import Mathlib
-{dens_import}
-/-! Definitions used by `Challenge/Erdos{n}.lean`, copied from it verbatim. -/
+public import {e['defs_mod']}
 
-@[expose] public section
-
-{pre}
-{defs}
-end {ns}
-""")
-
-        write(f"ErdosLeanProofs/Erdos{n}/Proof.lean", f"""{OWN_HEADER}
-module
-
-public import ErdosLeanProofs.Erdos{n}.Defs
-
-/-! Proof of `{ns}.{p['decl']}`, as written by the harness's prover (helper lemmas verbatim). -/
+/-! Proof of `{e['decl']}`, as written by the harness's prover (helper lemmas verbatim). -/
 
 public section
 
 {pre}
 {helpers}
-{doc}theorem {proof_name}{stmt[len(p['decl']):]} := by
+{doc}theorem {proof_name}{stmt[len(e['local']):]} := by
 {proof}
 end {ns}
 """)
 
-        write(f"Solution/Erdos{n}.lean", f"""{OWN_HEADER}
+        write(solution, f"""{OWN_HEADER}
 module
 
-public import ErdosLeanProofs.Erdos{n}.Proof
+public import {e['proof_mod']}
 
 /-!
-# Proved: {p['title']}
+# Proved: {e['title']}
 
-Restates the theorem of `Challenge/Erdos{n}.lean` (this module does not import it) and proves it
+Restates the theorem of `{challenge}` (this module does not import it) and proves it
 with `{ns}.{proof_name}`.
 -/
 
@@ -275,15 +251,36 @@ public section
 end {ns}
 """)
 
-        write(f"comparator/erdos{n}.json", json.dumps({
-            "challenge_module": f"Challenge.Erdos{n}",
-            "solution_module": f"Solution.Erdos{n}",
-            "theorem_names": [f"{ns}.{p['decl']}"],
+        write(f"comparator/{e['stem']}.json", json.dumps({
+            "challenge_module": e["challenge_mod"],
+            "solution_module": e["solution_mod"],
+            "theorem_names": [e["decl"]],
             "definition_names": [],
             "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
         }, indent=2) + "\n")
 
-    write("ErdosLeanProofs/Density.lean", f"""{FC_HEADER.format(n='*', commit=FC_COMMIT, year='2025').replace('FormalConjectures/ErdosProblems/*.lean', 'FormalConjecturesForMathlib/Data/Set/Density.lean')}
+    uses_density = any(n["density"] for n in namespaces.values())
+    for ns, n in namespaces.items():
+        dens_import = "public import ErdosLeanProofs.Density\n" if n["density"] else ""
+        defs = "\n".join(n["defs"].values())
+        write(mod_path(f"ErdosLeanProofs.{ns}.Defs"), f"""{n['header']}
+module
+
+public import Mathlib
+{dens_import}
+/-! Definitions used by the `{ns}` Challenge files, copied from them verbatim. -/
+
+@[expose] public section
+
+{n['pre']}
+{defs}
+end {ns}
+""")
+
+    if uses_density:
+        header = FC_HEADER.format(fc_file="FormalConjecturesForMathlib/Data/Set/Density.lean",
+                                  commit=fc["commit"], year="2025")
+        write("ErdosLeanProofs/Density.lean", f"""{header}
 module
 
 public import Mathlib
@@ -292,12 +289,33 @@ public import Mathlib
 
 @[expose] public section
 
-{density_block(['partialDensity', 'lowerDensity', 'HasDensity'])}""")
+{density_block(DENSITY_ORDER)}""")
 
-    mods = ["ErdosLeanProofs.Density"] + [f"ErdosLeanProofs.Erdos{n}.{m}" for n in PROBLEMS for m in ("Defs", "Proof")]
+    mods = (["ErdosLeanProofs.Density"] if uses_density else []) + \
+        [f"ErdosLeanProofs.{ns}.Defs" for ns in namespaces] + [e["proof_mod"] for e in entries]
     write("ErdosLeanProofs.lean", "module\n\n" + "".join(f"public import {m}\n" for m in mods))
-    print("wrote", OUT)
+
+    write("Audit.lean", "module\n\n" + "".join(f"import {e['solution_mod']}\n" for e in entries)
+          + f"\n/-! Axioms of each advertised theorem. Expect `[propext, Classical.choice, Quot.sound]` "
+            f"for all {len(entries)}. -/\n\n" + "".join(f"#print axioms {e['decl']}\n" for e in entries))
+
+    rows = ["| Problem | Declaration | Statement | Source | Statement checked | Earlier proof |",
+            "|---|---|---|---|---|---|"]
+    prior = ["| Declaration | Earlier proof | Merged | Lines there / here |", "|---|---|---|---|"]
+    for e in entries:
+        p = e.get("prior")
+        rows.append(f"| [{e['problem_label']}]({e['problem_url']}) | `{e['decl']}` | {e['summary']} | "
+                    f"{e['source_short']} | {'yes (agent)' if e.get('review') else 'not yet'} | "
+                    + (f"[{p['repo']}]({p['url']}), {p['date']} |" if p else "none found |"))
+        if p:
+            here = len((out / mod_path(e["proof_mod"])).read_text(encoding="utf-8").splitlines())
+            prior.append(f"| `{e['decl']}` | [{p['repo']} #{p['pr']}]({p['url']}) | {p['date']} | {p['lines']} / {here} |")
+    readme = (out / "README.md").read_text(encoding="utf-8")
+    readme = replace_between(readme, "catalog", "\n".join(rows) + "\n")
+    readme = replace_between(readme, "prior", "\n".join(prior) + "\n")
+    (out / "README.md").write_text(readme, encoding="utf-8", newline="\n")
+    print(f"wrote {len(entries)} entries in {len(namespaces)} namespaces to {out}")
 
 
 if __name__ == "__main__":
-    main()
+    main(pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]))

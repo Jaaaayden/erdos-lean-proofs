@@ -28,7 +28,7 @@ This is the statement a reader audits. It is
 ([`FormalConjectures/ErdosProblems/12.lean`](https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/12.lean)),
 with its definitions and the `Set` density definitions it uses (from `FormalConjecturesForMathlib/Data/Set/Density.lean`)
 copied verbatim so that this file imports only Mathlib. The `category` and `AMS` attributes are
-dropped. The proof is in `Solution/Erdos12.lean`; Comparator checks that it proves exactly this
+dropped. The proof is in `Solution/Erdos12/erdos_sarkozy_density_0.lean`; Comparator checks that it proves exactly this
 statement using only the standard axioms.
 -/
 

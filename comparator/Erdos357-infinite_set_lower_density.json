@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge.Erdos357",
-  "solution_module": "Solution.Erdos357",
+  "challenge_module": "Challenge.Erdos357.infinite_set_lower_density",
+  "solution_module": "Solution.Erdos357.infinite_set_lower_density",
   "theorem_names": [
     "Erdos357.erdos_357.variants.infinite_set_lower_density"
   ],

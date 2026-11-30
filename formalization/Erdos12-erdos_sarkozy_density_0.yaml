@@ -45,8 +45,9 @@ related_formalizations:
     relationship: other
     note: >-
       Formal Conjectures states Erdos12.erdos_12.variants.erdos_sarkozy_density_0 with a
-      sorry proof and marks it research solved with no formal proof. Challenge/Erdos12.lean
-      copies that statement and its definitions verbatim, without the category attributes.
+      sorry proof and marks it research solved with no formal proof.
+      Challenge/Erdos12/erdos_sarkozy_density_0.lean copies that statement and its
+      definitions verbatim, without the category attributes.
   - id: "https://github.com/lefttosolve2/open-math-agents/blob/390f1d0ddbd1aae9fb694cd62e88932ae628da6f/proofs/Erdos12.erdos_12.variants.erdos_sarkozy_density_0.lean"
     relationship: independent
     note: >-
@@ -87,7 +88,7 @@ automation:
       tool_setup: >-
         Ported the accepted proof from the Formal Conjectures toolchain (Lean v4.33.1) to
         Lean v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
-      prompting_notes: "The human asked for the verified proofs to be packaged for Palomar."
+      prompting_notes: "The human asked for the verified proofs to be packaged in Palomar's layout."
   spend_usd: "subscription-based"
   notes: >-
     A human chose the problem set (Formal Conjectures statements marked research solved with
@@ -121,9 +122,9 @@ alignment:
   statements:
     - source: "If A is infinite and no distinct a, b, c in A have a | b + c with b, c > a, then A has natural density 0."
       lean: Erdos12.erdos_12.variants.erdos_sarkozy_density_0
-      module: Solution.Erdos12
+      module: Solution.Erdos12.erdos_sarkozy_density_0
       status: proved
-      note: "Statement and definitions as in Formal Conjectures; see Challenge/Erdos12.lean."
+      note: "Statement and definitions as in Formal Conjectures; see Challenge/Erdos12/erdos_sarkozy_density_0.lean."
 
 acknowledgements: >-
   Formal Conjectures (statements and definitions, Apache-2.0); Mathlib; the Palomar

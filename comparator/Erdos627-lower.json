@@ -1,8 +1,8 @@
 {
-  "challenge_module": "Challenge.Erdos856",
-  "solution_module": "Solution.Erdos856",
+  "challenge_module": "Challenge.Erdos627.lower",
+  "solution_module": "Solution.Erdos627.lower",
   "theorem_names": [
-    "Erdos856.erdos_856.variants.erdos_upper"
+    "Erdos627.erdos_627.variants.lower"
   ],
   "definition_names": [],
   "permitted_axioms": [

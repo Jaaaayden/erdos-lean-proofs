@@ -43,8 +43,8 @@ related_formalizations:
     note: >-
       Formal Conjectures states Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k
       with a sorry proof and marks it research solved with no formal proof.
-      Challenge/Erdos413.lean copies that statement and its definitions verbatim, without
-      the category attributes.
+      Challenge/Erdos413/bigOmega_largest_barrier_lt_100k.lean copies that statement and its
+      definitions verbatim, without the category attributes.
   - id: "https://github.com/lefttosolve2/open-math-agents/blob/5e8a98ebb43947b764adbb5fd9cd48b376c2f8f8/proofs/Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k.lean"
     relationship: independent
     note: >-
@@ -85,7 +85,7 @@ automation:
       tool_setup: >-
         Ported the accepted proof from the Formal Conjectures toolchain (Lean v4.33.1) to
         Lean v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
-      prompting_notes: "The human asked for the verified proofs to be packaged for Palomar."
+      prompting_notes: "The human asked for the verified proofs to be packaged in Palomar's layout."
   spend_usd: "subscription-based"
   notes: >-
     A human chose the problem set (Formal Conjectures statements marked research solved with
@@ -111,9 +111,9 @@ alignment:
   statements:
     - source: "The largest Ω-barrier below 10^5 is 99840."
       lean: Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k
-      module: Solution.Erdos413
+      module: Solution.Erdos413.bigOmega_largest_barrier_lt_100k
       status: proved
-      note: "Statement and definitions as in Formal Conjectures; see Challenge/Erdos413.lean."
+      note: "Statement and definitions as in Formal Conjectures; see Challenge/Erdos413/bigOmega_largest_barrier_lt_100k.lean."
 
 acknowledgements: >-
   Formal Conjectures (statements and definitions, Apache-2.0); Mathlib; the Palomar

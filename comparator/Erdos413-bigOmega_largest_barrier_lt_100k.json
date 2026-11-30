@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge.Erdos413",
-  "solution_module": "Solution.Erdos413",
+  "challenge_module": "Challenge.Erdos413.bigOmega_largest_barrier_lt_100k",
+  "solution_module": "Solution.Erdos413.bigOmega_largest_barrier_lt_100k",
   "theorem_names": [
     "Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k"
   ],

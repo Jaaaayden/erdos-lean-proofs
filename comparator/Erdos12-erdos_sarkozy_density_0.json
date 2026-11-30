@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge.Erdos12",
-  "solution_module": "Solution.Erdos12",
+  "challenge_module": "Challenge.Erdos12.erdos_sarkozy_density_0",
+  "solution_module": "Solution.Erdos12.erdos_sarkozy_density_0",
   "theorem_names": [
     "Erdos12.erdos_12.variants.erdos_sarkozy_density_0"
   ],

@@ -60,10 +60,12 @@ jobs:
           set -o pipefail
           lake env lean Audit.lean | tee axioms.log
           python3 - <<'PY'
-          import pathlib, re
+          import json, pathlib, re
+          expected = sorted(n for c in pathlib.Path("comparator").glob("*.json")
+                            for n in json.loads(c.read_text())["theorem_names"])
           text = pathlib.Path("axioms.log").read_text()
           found = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text)
-          assert len(found) == 5, found
+          assert sorted(name for name, _ in found) == expected, (found, expected)
           for name, axioms in found:
               got = sorted(a.strip() for a in axioms.split(","))
               assert got == ["Classical.choice", "Quot.sound", "propext"], (name, got)

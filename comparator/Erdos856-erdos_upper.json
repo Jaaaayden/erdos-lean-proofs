@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Erdos856.erdos_upper",
+  "solution_module": "Solution.Erdos856.erdos_upper",
+  "theorem_names": [
+    "Erdos856.erdos_856.variants.erdos_upper"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

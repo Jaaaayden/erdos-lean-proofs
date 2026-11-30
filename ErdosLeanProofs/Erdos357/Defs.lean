@@ -21,7 +21,7 @@ module
 public import Mathlib
 public import ErdosLeanProofs.Density
 
-/-! Definitions used by `Challenge/Erdos357.lean`, copied from it verbatim. -/
+/-! Definitions used by the `Erdos357` Challenge files, copied from them verbatim. -/
 
 @[expose] public section
 

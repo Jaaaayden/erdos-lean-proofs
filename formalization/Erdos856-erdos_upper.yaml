@@ -44,8 +44,8 @@ related_formalizations:
     relationship: other
     note: >-
       Formal Conjectures states Erdos856.erdos_856.variants.erdos_upper with a sorry proof
-      and marks it research solved with no formal proof. Challenge/Erdos856.lean copies that
-      statement and its definitions verbatim, without the category attributes.
+      and marks it research solved with no formal proof. Challenge/Erdos856/erdos_upper.lean
+      copies that statement and its definitions verbatim, without the category attributes.
   - id: "https://github.com/lefttosolve2/open-math-agents/blob/9a92c7e829cd5720c50ac3ff7bd1d8548d9c138d/proofs/Erdos856.erdos_856.variants.erdos_upper.lean"
     relationship: independent
     note: >-
@@ -85,7 +85,7 @@ automation:
       tool_setup: >-
         Ported the accepted proof from the Formal Conjectures toolchain (Lean v4.33.1) to
         Lean v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
-      prompting_notes: "The human asked for the verified proofs to be packaged for Palomar."
+      prompting_notes: "The human asked for the verified proofs to be packaged in Palomar's layout."
   spend_usd: "subscription-based"
   notes: >-
     A human chose the problem set (Formal Conjectures statements marked research solved with
@@ -117,9 +117,9 @@ alignment:
   statements:
     - source: "For each k ≥ 3 there is C > 0 with f_k(N) ≤ C log N / log log N for all large N."
       lean: Erdos856.erdos_856.variants.erdos_upper
-      module: Solution.Erdos856
+      module: Solution.Erdos856.erdos_upper
       status: proved
-      note: "Statement and definitions as in Formal Conjectures; see Challenge/Erdos856.lean."
+      note: "Statement and definitions as in Formal Conjectures; see Challenge/Erdos856/erdos_upper.lean."
 
 acknowledgements: >-
   Formal Conjectures (statements and definitions, Apache-2.0); Mathlib; the Palomar
