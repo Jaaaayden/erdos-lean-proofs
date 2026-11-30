@@ -7,12 +7,10 @@ verbatim from Formal Conjectures. The proofs were written by an AI prover and ar
 Lean's kernel and by [Comparator](https://github.com/leanprover/comparator). The collection grows
 as the harness finds more.
 
-> I hope to slowly but surely improve this harness, not only in the hopes of discovering something
-> cool, but to also just look at and appreciate what's out there in the world of mathematics.
-> Shockingly, some of these conjectures are quite intuitive to understand despite their immense
-> complexity to prove.
->
-> — Jaaaayden
+I hope to slowly but surely improve this harness, not only in the hopes of discovering something
+cool, but to also just look at and appreciate what's out there in the world of mathematics.
+Shockingly, some of these conjectures are quite intuitive to understand despite their immense
+complexity to prove.
 
 "This harness" is the automated Lean proving harness that wrote every proof here (see
 [How the proofs are made](#how-the-proofs-are-made)).
@@ -22,16 +20,16 @@ as the harness finds more.
 <!-- catalog:start -->
 | Problem | Declaration | Statement | Source | Statement checked | Earlier proof |
 |---|---|---|---|---|---|
-| [Erdős problem 12](https://www.erdosproblems.com/12) | `Erdos12.erdos_12.variants.erdos_sarkozy_density_0` | A set with no distinct a, b, c such that a ∣ b + c and b, c > a has natural density 0 | Erdős–Sárközy 1970 | yes (agent) | [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents/blob/390f1d0ddbd1aae9fb694cd62e88932ae628da6f/proofs/Erdos12.erdos_12.variants.erdos_sarkozy_density_0.lean), 2026-11-27 |
-| [Erdős problem 357](https://www.erdosproblems.com/357) | `Erdos357.erdos_357.variants.infinite_set_lower_density` | A sequence whose consecutive sums are all distinct has lower density 0 | cited in FC as Hegyvári 1986 | not yet | [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents/blob/978df88f7644f9b52ee54b524fc7a0f2afc52a73/proofs/Erdos357.erdos_357.variants.infinite_set_lower_density.lean), 2026-11-26 |
-| [Erdős problem 413](https://www.erdosproblems.com/413) | `Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k` | The largest Ω-barrier below 10⁵ is 99840 | Selfridge (computation) | not yet | [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents/blob/5e8a98ebb43947b764adbb5fd9cd48b376c2f8f8/proofs/Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k.lean), 2026-11-26 |
-| [Erdős problem 627](https://www.erdosproblems.com/627) | `Erdos627.erdos_627.variants.lower` | max χ(G)/ω(G) over n-vertex graphs ≥ (1/4 − ε) n / (log₂ n)² | Erdős 1967 | not yet | [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents/blob/0e46dd695a39d0de3dcd8357677f2683e813629b/proofs/Erdos627.erdos_627.variants.lower.lean), 2026-11-27 |
-| [Erdős problem 856](https://www.erdosproblems.com/856) | `Erdos856.erdos_856.variants.erdos_upper` | f_k(N) ≪ log N / log log N for lcm-pattern-free harmonic sums | Erdős 1970 | yes (agent) | [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents/blob/9a92c7e829cd5720c50ac3ff7bd1d8548d9c138d/proofs/Erdos856.erdos_856.variants.erdos_upper.lean), 2026-11-27 |
+| [Erdős problem 12](https://www.erdosproblems.com/12) | `Erdos12.erdos_12.variants.erdos_sarkozy_density_0` | A set with no distinct a, b, c such that a ∣ b + c and b, c > a has natural density 0 | Erdős–Sárközy 1970 | yes (agent) | [lefttosolve2/open-math-agents #2761](https://github.com/lefttosolve2/open-math-agents/blob/390f1d0ddbd1aae9fb694cd62e88932ae628da6f/proofs/Erdos12.erdos_12.variants.erdos_sarkozy_density_0.lean), 2026-11-27 |
+| [Erdős problem 357](https://www.erdosproblems.com/357) | `Erdos357.erdos_357.variants.infinite_set_lower_density` | A sequence whose consecutive sums are all distinct has lower density 0 | cited in FC as Hegyvári 1986 | not yet | [lefttosolve2/open-math-agents #436](https://github.com/lefttosolve2/open-math-agents/blob/978df88f7644f9b52ee54b524fc7a0f2afc52a73/proofs/Erdos357.erdos_357.variants.infinite_set_lower_density.lean), 2026-11-26 |
+| [Erdős problem 413](https://www.erdosproblems.com/413) | `Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k` | The largest Ω-barrier below 10⁵ is 99840 | Selfridge (computation) | not yet | [lefttosolve2/open-math-agents #58](https://github.com/lefttosolve2/open-math-agents/blob/5e8a98ebb43947b764adbb5fd9cd48b376c2f8f8/proofs/Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k.lean), 2026-11-26 |
+| [Erdős problem 627](https://www.erdosproblems.com/627) | `Erdos627.erdos_627.variants.lower` | max χ(G)/ω(G) over n-vertex graphs ≥ (1/4 − ε) n / (log₂ n)² | Erdős 1967 | not yet | [lefttosolve2/open-math-agents #964](https://github.com/lefttosolve2/open-math-agents/blob/0e46dd695a39d0de3dcd8357677f2683e813629b/proofs/Erdos627.erdos_627.variants.lower.lean), 2026-11-27 |
+| [Erdős problem 856](https://www.erdosproblems.com/856) | `Erdos856.erdos_856.variants.erdos_upper` | f_k(N) ≪ log N / log log N for lcm-pattern-free harmonic sums | Erdős 1970 | yes (agent) | [lefttosolve2/open-math-agents #1907](https://github.com/lefttosolve2/open-math-agents/blob/9a92c7e829cd5720c50ac3ff7bd1d8548d9c138d/proofs/Erdos856.erdos_856.variants.erdos_upper.lean), 2026-11-27 |
 <!-- catalog:end -->
 
 So far these are known results, not new mathematics, and most are not first formalizations:
-"Earlier proof" links proofs of the same declarations that landed first (see
-[Prior formalizations](#prior-formalizations)). Formal Conjectures,
+"Earlier proof" links proofs of the same declarations that landed first, each checked there against
+`type_of% @<declaration>`. Formal Conjectures,
 [erdosproblems.com](https://www.erdosproblems.com) and the
 [Palomar registry](https://palomar-registry.org) listed none of them (searched 2026-11-29).
 
@@ -89,21 +87,6 @@ python3 scripts/check-lean-sources.py # Palomar's module-header and file-size ru
 ./scripts/verify-comparator.sh        # Comparator on every comparator/*.json (needs bwrap)
 ruby scripts/validate-formalization.rb formalization/Erdos627-lower.yaml   # per entry
 ```
-
-## Prior formalizations
-
-Earlier proofs of the same Formal Conjectures declarations, each checked there against
-`type_of% @<declaration>`:
-
-<!-- prior:start -->
-| Declaration | Earlier proof | Merged | Lines there / here |
-|---|---|---|---|
-| `Erdos12.erdos_12.variants.erdos_sarkozy_density_0` | [lefttosolve2/open-math-agents #2761](https://github.com/lefttosolve2/open-math-agents/blob/390f1d0ddbd1aae9fb694cd62e88932ae628da6f/proofs/Erdos12.erdos_12.variants.erdos_sarkozy_density_0.lean) | 2026-11-27 | 143 / 317 |
-| `Erdos357.erdos_357.variants.infinite_set_lower_density` | [lefttosolve2/open-math-agents #436](https://github.com/lefttosolve2/open-math-agents/blob/978df88f7644f9b52ee54b524fc7a0f2afc52a73/proofs/Erdos357.erdos_357.variants.infinite_set_lower_density.lean) | 2026-11-26 | 127 / 233 |
-| `Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k` | [lefttosolve2/open-math-agents #58](https://github.com/lefttosolve2/open-math-agents/blob/5e8a98ebb43947b764adbb5fd9cd48b376c2f8f8/proofs/Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k.lean) | 2026-11-26 | 33 / 326 |
-| `Erdos627.erdos_627.variants.lower` | [lefttosolve2/open-math-agents #964](https://github.com/lefttosolve2/open-math-agents/blob/0e46dd695a39d0de3dcd8357677f2683e813629b/proofs/Erdos627.erdos_627.variants.lower.lean) | 2026-11-27 | 88 / 346 |
-| `Erdos856.erdos_856.variants.erdos_upper` | [lefttosolve2/open-math-agents #1907](https://github.com/lefttosolve2/open-math-agents/blob/9a92c7e829cd5720c50ac3ff7bd1d8548d9c138d/proofs/Erdos856.erdos_856.variants.erdos_upper.lean) | 2026-11-27 | 105 / 269 |
-<!-- prior:end -->
 
 ## How the proofs are made
 
