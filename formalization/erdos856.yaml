@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 856: Erdős's upper bound for lcm-pattern-free harmonic sums"
+  description: >-
+    A Lean proof of the bound f_k(N) ≪ log N / log log N for each k ≥ 3, which Erdős's 1970
+    argument gives (he states f_k(N) = o(log N)), where f_k(N) is the largest harmonic sum
+    of a set A ⊆ {1, …, N} with no k distinct elements sharing the same pairwise least
+    common multiple. The exact order of f_k(N) is the subject of Erdős problem 856.
+  authors:
+    - "Jaaaayden"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaaaayden"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: [11B75, 11A05]
+
+sources:
+  - title: "Some extremal problems in combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Mathematical Essays Dedicated to A. J. Macintyre (1970), 123–133, p. 127"
+    relationship: independently-proves
+    note: >-
+      The Lean proof was written by an AI prover from the formal statement alone. The Lean
+      proof follows the argument Erdős gives on p. 127.
+    author_endorsement: n/a
+  - title: "Erdős problem 856"
+    type: "web page"
+    id: "https://www.erdosproblems.com/856"
+    location: "https://www.erdosproblems.com/856"
+    relationship: background
+    contributors:
+      - name: "Thomas Bloom"
+        role: "editor of the Erdős Problems website"
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/856.lean"
+    relationship: other
+    note: >-
+      Formal Conjectures states Erdos856.erdos_856.variants.erdos_upper with a sorry proof
+      and marks it research solved with no formal proof. Challenge/Erdos856.lean copies that
+      statement and its definitions verbatim, without the category attributes.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/9a92c7e829cd5720c50ac3ff7bd1d8548d9c138d/proofs/Erdos856.erdos_856.variants.erdos_upper.lean"
+    relationship: independent
+    note: >-
+      An earlier AI-produced proof of the same Formal Conjectures declaration, merged into
+      lefttosolve2/open-math-agents on 2026-11-27 (PR #1907). The proof here was found
+      independently, by a model with no tool or web access, and does not use it.
+
+status:
+  scope: >-
+    Complete proof of the single compared theorem Erdos856.erdos_856.variants.erdos_upper,
+    exactly as stated in Formal Conjectures. Other parts and variants of Erdős problem 856
+    are outside this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "harness-lean-verification, a private proving harness"
+      tool_setup: >-
+        Each model call had no tools. The harness sent the Formal Conjectures file and asked
+        for a complete proof, compiled the reply against a locked copy of the statement,
+        returned Lean's errors for at most one revision, and suggested Mathlib names for
+        unknown identifiers. The first call's proof was accepted. Acceptance required the
+        locked statement, standard axioms only, and a kernel replay of every new declaration
+        in a separate process.
+      cost:
+        wall_time: "1 model call, about 14 minutes of model time"
+        spend_usd: "subscription-based (about $2.04 at API prices)"
+        hardware: "local machine (Lean in WSL), model via subscription"
+      prompting_notes: "Statement-only prompt; no informal proof or paper was supplied."
+    - method: agent
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the accepted proof from the Formal Conjectures toolchain (Lean v4.33.1) to
+        Lean v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
+      prompting_notes: "The human asked for the verified proofs to be packaged for Palomar."
+  spend_usd: "subscription-based"
+  notes: >-
+    A human chose the problem set (Formal Conjectures statements marked research solved with
+    no formal proof), ran the harness and requested this packaging. No human wrote proof
+    code.
+
+fidelity:
+  divergences: >-
+    None in substance. The definitions match Er70 and erdosproblems.com/856: k distinct
+    elements with the same pairwise lcm, A ⊆ {1, …, N}, k ≥ 3. Er70 p. 127 literally states
+    the weaker f_k(N) = o(log N); the bound ≪_k log N / log log N is what Erdős's displayed
+    argument proves and is how erdosproblems.com and Formal Conjectures state it, so the
+    formal statement is slightly stronger than Er70's literal text.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "a separate Claude Opus 5.5 agent"
+  notes: >-
+    Automated checks: the harness verifier, a kernel replay, a re-check from a fresh clone,
+    and this repository's build and Comparator run. A separate AI agent checked the
+    statement against the scan of Er70 p. 127 and erdosproblems.com/856. The proof is
+    Erdős's argument: t = a·p has fewer than k solutions, so (∑ 1/a)(∑_{p ≤ N} 1/p) ≤ (k −
+    1) H(N²), and log log N ≤ 2 ∑_{p ≤ N} 1/p via an Euler product, giving C = 6k. No
+    degenerate case is used. No human review yet.
+
+alignment:
+  namespace: Erdos856
+  statements:
+    - source: "For each k ≥ 3 there is C > 0 with f_k(N) ≤ C log N / log log N for all large N."
+      lean: Erdos856.erdos_856.variants.erdos_upper
+      module: Solution.Erdos856
+      status: proved
+      note: "Statement and definitions as in Formal Conjectures; see Challenge/Erdos856.lean."
+
+acknowledgements: >-
+  Formal Conjectures (statements and definitions, Apache-2.0); Mathlib; the Palomar
+  template.

@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 12: sets without a | b + c have natural density zero"
+  description: >-
+    A Lean proof that every infinite set A of natural numbers with no distinct a, b, c in A
+    satisfying a | b + c and b, c > a has natural density 0. This is the theorem of Erdős
+    and Sárközy recorded as a solved variant of Erdős problem 12, whose main questions
+    remain open.
+  authors:
+    - "Jaaaayden"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaaaayden"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: [11B05, 11B75]
+
+sources:
+  - title: "On the divisibility properties of sequences of integers"
+    authors:
+      - "Paul Erdős"
+      - "András Sárközy"
+    type: "paper"
+    location: "Proc. London Math. Soc. (3) (1970), 97–101"
+    relationship: independently-proves
+    note: >-
+      The Lean proof was written by an AI prover from the formal statement alone. The Lean
+      proof uses the same mechanism as eq. (11) of the paper, by a more elementary route.
+    author_endorsement: not-contacted
+  - title: "Erdős problem 12"
+    type: "web page"
+    id: "https://www.erdosproblems.com/12"
+    location: "https://www.erdosproblems.com/12"
+    relationship: background
+    contributors:
+      - name: "Thomas Bloom"
+        role: "editor of the Erdős Problems website"
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/12.lean"
+    relationship: other
+    note: >-
+      Formal Conjectures states Erdos12.erdos_12.variants.erdos_sarkozy_density_0 with a
+      sorry proof and marks it research solved with no formal proof. Challenge/Erdos12.lean
+      copies that statement and its definitions verbatim, without the category attributes.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/390f1d0ddbd1aae9fb694cd62e88932ae628da6f/proofs/Erdos12.erdos_12.variants.erdos_sarkozy_density_0.lean"
+    relationship: independent
+    note: >-
+      An earlier AI-produced proof of the same Formal Conjectures declaration, merged into
+      lefttosolve2/open-math-agents on 2026-11-27 (PR #2761). The proof here was found
+      independently, by a model with no tool or web access, and does not use it.
+
+status:
+  scope: >-
+    Complete proof of the single compared theorem
+    Erdos12.erdos_12.variants.erdos_sarkozy_density_0, exactly as stated in Formal
+    Conjectures. Other parts and variants of Erdős problem 12 are outside this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "harness-lean-verification, a private proving harness"
+      tool_setup: >-
+        Each model call had no tools. The harness sent the Formal Conjectures file and asked
+        for a complete proof, compiled the reply against a locked copy of the statement,
+        returned Lean's errors for at most one revision, and suggested Mathlib names for
+        unknown identifiers. The first call's proof failed to compile; the harness returned
+        Lean's errors and the second call's revision was accepted. Acceptance required the
+        locked statement, standard axioms only, and a kernel replay of every new declaration
+        in a separate process.
+      cost:
+        wall_time: "2 model calls, about 26 minutes of model time"
+        spend_usd: "subscription-based (about $3.64 at API prices)"
+        hardware: "local machine (Lean in WSL), model via subscription"
+      prompting_notes: "Statement-only prompt; no informal proof or paper was supplied."
+    - method: agent
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the accepted proof from the Formal Conjectures toolchain (Lean v4.33.1) to
+        Lean v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
+      prompting_notes: "The human asked for the verified proofs to be packaged for Palomar."
+  spend_usd: "subscription-based"
+  notes: >-
+    A human chose the problem set (Formal Conjectures statements marked research solved with
+    no formal proof), ran the harness and requested this packaging. No human wrote proof
+    code.
+
+fidelity:
+  divergences: >-
+    None of substance. IsGood encodes 'no distinct a, b, c with a | b + c and b, c > a'; a
+    is distinct from b and c because a < b and a < c. HasDensity 0 is natural density 0,
+    matching the theorem of ErSa70 (p. 98), whose proof shows upper density 0. Working in ℕ
+    is harmless: 0 is inert, and 1 ∈ A forces A to be finite. If 'two larger terms' were
+    read as allowing b = c, the formal statement would be slightly stronger than the paper.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "a separate Claude Opus 5.5 agent"
+  notes: >-
+    Automated checks: the harness verifier, a kernel replay, a re-check from a fresh clone,
+    and this repository's build and Comparator run. A separate AI agent checked the
+    statement against the full text of ErSa70 (theorem on p. 98; eq. (11) uses distinct
+    pairs) and erdosproblems.com/12, and checked in Lean that 0 ∈ A is inert and 1 ∈ A
+    forces A finite. The proof halves the density by induction over nested arithmetic
+    progressions, pairing residue classes j and 2n₀ − j modulo an element of A: more
+    elementary than the paper's sieve argument, with no definitional loophole. No human
+    review yet.
+
+alignment:
+  namespace: Erdos12
+  statements:
+    - source: "If A is infinite and no distinct a, b, c in A have a | b + c with b, c > a, then A has natural density 0."
+      lean: Erdos12.erdos_12.variants.erdos_sarkozy_density_0
+      module: Solution.Erdos12
+      status: proved
+      note: "Statement and definitions as in Formal Conjectures; see Challenge/Erdos12.lean."
+
+acknowledgements: >-
+  Formal Conjectures (statements and definitions, Apache-2.0); Mathlib; the Palomar
+  template.

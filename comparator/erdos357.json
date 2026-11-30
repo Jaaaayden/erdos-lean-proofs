@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Erdos357",
+  "solution_module": "Solution.Erdos357",
+  "theorem_names": [
+    "Erdos357.erdos_357.variants.infinite_set_lower_density"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
