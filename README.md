@@ -89,17 +89,6 @@ Earlier proofs of the same Formal Conjectures declarations, each checked there a
 
 They are shorter (33–143 lines, against 233–346 in each `Proof.lean` here). None is in the Palomar registry.
 
-## Submitting to Palomar
-
-Palomar records one Comparator configuration per submission, so each problem is submitted
-separately through the [submission form](https://submit.palomar-registry.org/): repository and
-full commit SHA, project path `.`, Comparator configuration `comparator/erdosN.json`, metadata
-`formalization/erdosN.yaml`. Palomar also judges research interest, and declines "duplicated or
-lightly repackaged work"; read its
-[policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) first. Each
-`formalization/erdosN.yaml` names the earlier open-math-agents proof under
-`related_formalizations`.
-
 ## How the proofs were made
 
 An automated harness gave Claude Opus 5.5 (`claude-opus-5-5`, high effort, no tools) each
