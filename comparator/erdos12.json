@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Erdos12",
+  "solution_module": "Solution.Erdos12",
+  "theorem_names": [
+    "Erdos12.erdos_12.variants.erdos_sarkozy_density_0"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

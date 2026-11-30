@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Erdos413",
+  "solution_module": "Solution.Erdos413",
+  "theorem_names": [
+    "Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
