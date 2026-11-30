@@ -28,7 +28,7 @@ This is the statement a reader audits. It is
 ([`FormalConjectures/ErdosProblems/856.lean`](https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/856.lean)),
 with its definitions
 copied verbatim so that this file imports only Mathlib. The `category` and `AMS` attributes are
-dropped. The proof is in `Solution/Erdos856.lean`; Comparator checks that it proves exactly this
+dropped. The proof is in `Solution/Erdos856/erdos_upper.lean`; Comparator checks that it proves exactly this
 statement using only the standard axioms.
 -/
 

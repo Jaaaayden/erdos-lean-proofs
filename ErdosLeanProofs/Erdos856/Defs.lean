@@ -20,7 +20,7 @@ module
 
 public import Mathlib
 
-/-! Definitions used by `Challenge/Erdos856.lean`, copied from it verbatim. -/
+/-! Definitions used by the `Erdos856` Challenge files, copied from them verbatim. -/
 
 @[expose] public section
 

@@ -7,12 +7,12 @@ Definitions copied from Formal Conjectures (Apache-2.0).
 -/
 module
 
-public import ErdosLeanProofs.Erdos357.Proof
+public import ErdosLeanProofs.Erdos357.infinite_set_lower_density
 
 /-!
 # Proved: Erdős Problem 357: distinct consecutive sums force lower density 0
 
-Restates the theorem of `Challenge/Erdos357.lean` (this module does not import it) and proves it
+Restates the theorem of `Challenge/Erdos357/infinite_set_lower_density.lean` (this module does not import it) and proves it
 with `Erdos357.erdos_357.variants.infinite_set_lower_density_proof`.
 -/
 

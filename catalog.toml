@@ -1,0 +1,274 @@
+# Every proof in this repository, one [[entry]] per Formal Conjectures declaration.
+# The files under Challenge/, Solution/, ErdosLeanProofs/, comparator/ and formalization/,
+# Audit.lean, ErdosLeanProofs.lean and the README's tables are generated from it:
+#
+#   python tools/gen_repo.py <harness repo> .   # Lean files, Audit.lean, README tables
+#   python tools/gen_meta.py .                  # formalization/*.yaml
+#
+# Fields
+#   decl, namespace   full declaration name and its Lean namespace (decl starts with namespace + ".")
+#   fc_file           the Formal Conjectures file it comes from
+#   harness_proof     the harness's accepted proof file, relative to the harness repo
+#   defs              definitions the statement uses, in dependency order, copied from fc_file
+#   density           Set density definitions it uses (partialDensity, lowerDensity, HasDensity)
+#   port_fixes        exact (old, new) edits needed on the newer toolchain; each must match once
+#   title, summary, source_short, problem_label, problem_url   README and module text
+#   [entry.meta]      formalization.yaml content; [entry.meta.paper] is the cited source
+#   [entry.prior]     an earlier proof of the same declaration, if one exists
+#   [entry.review]    a check of the statement against its source, if one was done
+
+[fc]
+commit = "f606af160664c5a10952e9a957b100a1cd45bbeb"  # formal-conjectures main, 2026-11-27
+url = "https://github.com/google-deepmind/formal-conjectures"
+
+# --- Erdős 12 -------------------------------------------------------------------------------
+
+[[entry]]
+decl = "Erdos12.erdos_12.variants.erdos_sarkozy_density_0"
+namespace = "Erdos12"
+fc_file = "FormalConjectures/ErdosProblems/12.lean"
+harness_proof = "results/proofs/E-hints-erdossolved40__Erdos12.erdos_12.variants.erdos_sarkozy_density_0.lean"
+defs = ["IsGood"]
+density = ["partialDensity", "HasDensity"]
+port_fixes = []
+title = "Erdős Problem 12: a good set has natural density 0"
+summary = "A set with no distinct a, b, c such that a ∣ b + c and b, c > a has natural density 0"
+source_short = "Erdős–Sárközy 1970"
+problem_label = "Erdős problem 12"
+problem_url = "https://www.erdosproblems.com/12"
+
+[entry.meta]
+name = "Erdős Problem 12: sets without a | b + c have natural density zero"
+description = """\
+  A Lean proof that every infinite set A of natural numbers with no distinct a, b, c in A \
+  satisfying a | b + c and b, c > a has natural density 0. This is the theorem of Erdős and \
+  Sárközy recorded as a solved variant of Erdős problem 12, whose main questions remain open."""
+arxiv = ["math.NT"]
+msc = ["11B05", "11B75"]
+informal = "If A is infinite and no distinct a, b, c in A have a | b + c with b, c > a, then A has natural density 0."
+calls = 2
+minutes = 26
+usd = 3.64
+
+[entry.meta.paper]
+title = "On the divisibility properties of sequences of integers"
+authors = ["Paul Erdős", "András Sárközy"]
+type = "paper"
+location = "Proc. London Math. Soc. (3) (1970), 97–101"
+endorsement = "not-contacted"
+
+[entry.prior]
+repo = "lefttosolve2/open-math-agents"
+url = "https://github.com/lefttosolve2/open-math-agents/blob/390f1d0ddbd1aae9fb694cd62e88932ae628da6f/proofs/Erdos12.erdos_12.variants.erdos_sarkozy_density_0.lean"
+date = "2026-11-27"
+pr = 2761
+lines = 143
+
+[entry.review]
+divergences = """\
+  None of substance. IsGood encodes 'no distinct a, b, c with a | b + c and b, c > a'; a is \
+  distinct from b and c because a < b and a < c. HasDensity 0 is natural density 0, matching \
+  the theorem of ErSa70 (p. 98), whose proof shows upper density 0. Working in ℕ is harmless: \
+  0 is inert, and 1 ∈ A forces A to be finite. If 'two larger terms' were read as allowing \
+  b = c, the formal statement would be slightly stronger than the paper."""
+notes = """\
+  A separate AI agent checked the statement against the full text of ErSa70 (theorem on p. 98; \
+  eq. (11) uses distinct pairs) and erdosproblems.com/12, and checked in Lean that 0 ∈ A is inert \
+  and 1 ∈ A forces A finite. The proof halves the density by induction over nested arithmetic \
+  progressions, pairing residue classes j and 2n₀ − j modulo an element of A: more elementary \
+  than the paper's sieve argument, with no definitional loophole. No human review yet."""
+source_note = "The Lean proof uses the same mechanism as eq. (11) of the paper, by a more elementary route."
+
+# --- Erdős 357 ------------------------------------------------------------------------------
+
+[[entry]]
+decl = "Erdos357.erdos_357.variants.infinite_set_lower_density"
+namespace = "Erdos357"
+fc_file = "FormalConjectures/ErdosProblems/357.lean"
+harness_proof = "results/proofs/E-hints-erdossolved40__Erdos357.erdos_357.variants.infinite_set_lower_density.lean"
+defs = ["HasDistinctSums"]
+density = ["partialDensity", "lowerDensity"]
+port_fixes = []
+title = "Erdős Problem 357: distinct consecutive sums force lower density 0"
+summary = "A sequence whose consecutive sums are all distinct has lower density 0"
+source_short = "cited in FC as Hegyvári 1986"
+problem_label = "Erdős problem 357"
+problem_url = "https://www.erdosproblems.com/357"
+
+[entry.meta]
+name = "Erdős Problem 357: distinct consecutive sums force lower density zero"
+description = """\
+  A Lean proof that a strictly increasing sequence of natural numbers whose sums of \
+  consecutive terms are all distinct has lower density 0. Formal Conjectures records this \
+  as a solved variant of Erdős problem 357; whether such a sequence must have density 0 is open."""
+arxiv = ["math.NT"]
+msc = ["11B05", "11B75"]
+informal = "If A is infinite and all finite sums of consecutive terms of A are distinct, then A has lower density 0."
+calls = 1
+minutes = 10
+usd = 1.50
+
+[entry.meta.paper]
+title = "On consecutive sums in sequences"
+authors = ["Norbert Hegyvári"]
+type = "paper"
+location = "Acta Math. Hungar. (1986), 193–200"
+endorsement = "not-contacted"
+note_extra = " Formal Conjectures cites this paper for problem 357; which source first proved this variant has not been checked."
+
+[entry.prior]
+repo = "lefttosolve2/open-math-agents"
+url = "https://github.com/lefttosolve2/open-math-agents/blob/978df88f7644f9b52ee54b524fc7a0f2afc52a73/proofs/Erdos357.erdos_357.variants.infinite_set_lower_density.lean"
+date = "2026-11-26"
+pr = 436
+lines = 127
+
+# --- Erdős 413 ------------------------------------------------------------------------------
+
+[[entry]]
+decl = "Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k"
+namespace = "Erdos413"
+fc_file = "FormalConjectures/ErdosProblems/413.lean"
+harness_proof = "results/proofs/E-hints-erdossolved40__Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k.lean"
+defs = ["IsBarrier"]
+density = []
+port_fixes = []
+title = "Erdős Problem 413: the largest Ω-barrier below 10⁵ is 99840"
+summary = "The largest Ω-barrier below 10⁵ is 99840"
+source_short = "Selfridge (computation)"
+problem_label = "Erdős problem 413"
+problem_url = "https://www.erdosproblems.com/413"
+
+[entry.meta]
+name = "Erdős Problem 413: the largest Ω-barrier below 10^5 is 99840"
+description = """\
+  A Lean proof, by kernel-checked computation without native_decide, that 99840 is the largest \
+  n below 100000 with m + Ω(m) ≤ n for every m < n, where Ω counts prime factors with \
+  multiplicity. This is Selfridge's computation recorded under Erdős problem 413."""
+arxiv = ["math.NT"]
+msc = ["11A25", "11Y55"]
+informal = "The largest Ω-barrier below 10^5 is 99840."
+calls = 1
+minutes = 12
+usd = 1.72
+
+[entry.meta.paper]
+title = "Erdős problem 413 (Selfridge's computation of Ω-barriers)"
+authors = []
+type = "web page"
+location = "https://www.erdosproblems.com/413"
+endorsement = "n/a"
+note_extra = " The problem page reports Selfridge's computation; the original source of the computation has not been located."
+
+[entry.prior]
+repo = "lefttosolve2/open-math-agents"
+url = "https://github.com/lefttosolve2/open-math-agents/blob/5e8a98ebb43947b764adbb5fd9cd48b376c2f8f8/proofs/Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k.lean"
+date = "2026-11-26"
+pr = 58
+lines = 33
+
+# --- Erdős 627 ------------------------------------------------------------------------------
+
+[[entry]]
+decl = "Erdos627.erdos_627.variants.lower"
+namespace = "Erdos627"
+fc_file = "FormalConjectures/ErdosProblems/627.lean"
+harness_proof = "results/proofs/E-hints-erdossolved40__Erdos627.erdos_627.variants.lower.lean"
+defs = ["maxChromaticCliqueRatio"]
+density = []
+port_fixes = []
+title = "Erdős Problem 627: Erdős's lower bound for the maximum χ/ω ratio"
+summary = "max χ(G)/ω(G) over n-vertex graphs ≥ (1/4 − ε) n / (log₂ n)²"
+source_short = "Erdős 1967"
+problem_label = "Erdős problem 627"
+problem_url = "https://www.erdosproblems.com/627"
+
+[entry.meta]
+name = "Erdős Problem 627: Erdős's lower bound for the maximum ratio χ/ω"
+description = """\
+  A Lean proof of Erdős's 1967 lower bound: the maximum of χ(G)/ω(G) over graphs on n vertices \
+  is at least (1/4 − ε) n / (log₂ n)² for every ε > 0 and all large n. The proof is the counting \
+  form of Erdős's random-graph argument. Whether the normalised ratio has a limit (problem 627) is open."""
+arxiv = ["math.CO"]
+msc = ["05C15", "05C69", "05D40"]
+informal = "For every ε > 0 and all large n, f(n) ≥ (1/4 − ε) n / (log₂ n)², where f(n) is the maximum of χ(G)/ω(G) over graphs on n vertices."
+calls = 2
+minutes = 13
+usd = 2.05
+
+[entry.meta.paper]
+title = "Some remarks on chromatic graphs"
+authors = ["Paul Erdős"]
+type = "paper"
+location = "Colloq. Math. (1967), 253–256"
+endorsement = "n/a"
+note_extra = " The Lean proof uses the counting (first-moment) form of the random-graph argument."
+
+[entry.prior]
+repo = "lefttosolve2/open-math-agents"
+url = "https://github.com/lefttosolve2/open-math-agents/blob/0e46dd695a39d0de3dcd8357677f2683e813629b/proofs/Erdos627.erdos_627.variants.lower.lean"
+date = "2026-11-27"
+pr = 964
+lines = 88
+
+# --- Erdős 856 ------------------------------------------------------------------------------
+
+[[entry]]
+decl = "Erdos856.erdos_856.variants.erdos_upper"
+namespace = "Erdos856"
+fc_file = "FormalConjectures/ErdosProblems/856.lean"
+harness_proof = "results/proofs/E-hints-erdossolved40__Erdos856.erdos_856.variants.erdos_upper.lean"
+defs = ["HasEqualLcmTuple", "f"]
+density = []
+title = "Erdős Problem 856: Erdős's upper bound for lcm-pattern-free harmonic sums"
+summary = "f_k(N) ≪ log N / log log N for lcm-pattern-free harmonic sums"
+source_short = "Erdős 1970"
+problem_label = "Erdős problem 856"
+problem_url = "https://www.erdosproblems.com/856"
+
+# Finset.prod_le_prod is now the ordered-monoid lemma; the ordered-semiring one is prod_le_prod₀.
+[[entry.port_fixes]]
+old = "    apply Finset.prod_le_prod\n"
+new = "    apply Finset.prod_le_prod₀\n"
+
+[entry.meta]
+name = "Erdős Problem 856: Erdős's upper bound for lcm-pattern-free harmonic sums"
+description = """\
+  A Lean proof of the bound f_k(N) ≪ log N / log log N for each k ≥ 3, which Erdős's 1970 \
+  argument gives (he states f_k(N) = o(log N)), where f_k(N) is the largest harmonic sum of a \
+  set A ⊆ {1, …, N} with no k distinct elements sharing the same pairwise least common \
+  multiple. The exact order of f_k(N) is the subject of Erdős problem 856."""
+arxiv = ["math.NT"]
+msc = ["11B75", "11A05"]
+informal = "For each k ≥ 3 there is C > 0 with f_k(N) ≤ C log N / log log N for all large N."
+calls = 1
+minutes = 14
+usd = 2.04
+
+[entry.meta.paper]
+title = "Some extremal problems in combinatorial number theory"
+authors = ["Paul Erdős"]
+type = "paper"
+location = "Mathematical Essays Dedicated to A. J. Macintyre (1970), 123–133, p. 127"
+endorsement = "n/a"
+
+[entry.prior]
+repo = "lefttosolve2/open-math-agents"
+url = "https://github.com/lefttosolve2/open-math-agents/blob/9a92c7e829cd5720c50ac3ff7bd1d8548d9c138d/proofs/Erdos856.erdos_856.variants.erdos_upper.lean"
+date = "2026-11-27"
+pr = 1907
+lines = 105
+
+[entry.review]
+divergences = """\
+  None in substance. The definitions match Er70 and erdosproblems.com/856: k distinct elements \
+  with the same pairwise lcm, A ⊆ {1, …, N}, k ≥ 3. Er70 p. 127 literally states the weaker \
+  f_k(N) = o(log N); the bound ≪_k log N / log log N is what Erdős's displayed argument proves \
+  and is how erdosproblems.com and Formal Conjectures state it, so the formal statement is \
+  slightly stronger than Er70's literal text."""
+notes = """\
+  A separate AI agent checked the statement against the scan of Er70 p. 127 and \
+  erdosproblems.com/856. The proof is Erdős's argument: t = a·p has fewer than k solutions, so \
+  (∑ 1/a)(∑_{p ≤ N} 1/p) ≤ (k − 1) H(N²), and log log N ≤ 2 ∑_{p ≤ N} 1/p via an Euler product, \
+  giving C = 6k. No degenerate case is used. No human review yet."""
+source_note = "The Lean proof follows the argument Erdős gives on p. 127."

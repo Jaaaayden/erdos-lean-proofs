@@ -2,12 +2,12 @@ module
 
 public import ErdosLeanProofs.Density
 public import ErdosLeanProofs.Erdos12.Defs
-public import ErdosLeanProofs.Erdos12.Proof
 public import ErdosLeanProofs.Erdos357.Defs
-public import ErdosLeanProofs.Erdos357.Proof
 public import ErdosLeanProofs.Erdos413.Defs
-public import ErdosLeanProofs.Erdos413.Proof
 public import ErdosLeanProofs.Erdos627.Defs
-public import ErdosLeanProofs.Erdos627.Proof
 public import ErdosLeanProofs.Erdos856.Defs
-public import ErdosLeanProofs.Erdos856.Proof
+public import ErdosLeanProofs.Erdos12.erdos_sarkozy_density_0
+public import ErdosLeanProofs.Erdos357.infinite_set_lower_density
+public import ErdosLeanProofs.Erdos413.bigOmega_largest_barrier_lt_100k
+public import ErdosLeanProofs.Erdos627.lower
+public import ErdosLeanProofs.Erdos856.erdos_upper
