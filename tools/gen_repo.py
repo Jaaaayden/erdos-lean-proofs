@@ -301,18 +301,13 @@ public import Mathlib
 
     rows = ["| Problem | Declaration | Statement | Source | Statement checked | Earlier proof |",
             "|---|---|---|---|---|---|"]
-    prior = ["| Declaration | Earlier proof | Merged | Lines there / here |", "|---|---|---|---|"]
     for e in entries:
         p = e.get("prior")
         rows.append(f"| [{e['problem_label']}]({e['problem_url']}) | `{e['decl']}` | {e['summary']} | "
                     f"{e['source_short']} | {'yes (agent)' if e.get('review') else 'not yet'} | "
-                    + (f"[{p['repo']}]({p['url']}), {p['date']} |" if p else "none found |"))
-        if p:
-            here = len((out / mod_path(e["proof_mod"])).read_text(encoding="utf-8").splitlines())
-            prior.append(f"| `{e['decl']}` | [{p['repo']} #{p['pr']}]({p['url']}) | {p['date']} | {p['lines']} / {here} |")
+                    + (f"[{p['repo']} #{p['pr']}]({p['url']}), {p['date']} |" if p else "none found |"))
     readme = (out / "README.md").read_text(encoding="utf-8")
     readme = replace_between(readme, "catalog", "\n".join(rows) + "\n")
-    readme = replace_between(readme, "prior", "\n".join(prior) + "\n")
     (out / "README.md").write_text(readme, encoding="utf-8", newline="\n")
     print(f"wrote {len(entries)} entries in {len(namespaces)} namespaces to {out}")
 
