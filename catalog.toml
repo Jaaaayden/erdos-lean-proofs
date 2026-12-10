@@ -1,4 +1,4 @@
-# Every proof in this repository, one [[entry]] per Formal Conjectures declaration.
+# Every proof in this repository, one [[entry]] per declaration.
 # The files under Challenge/, Solution/, ErdosLeanProofs/, comparator/ and formalization/,
 # Audit.lean, ErdosLeanProofs.lean and the README's tables are generated from it:
 #
@@ -16,6 +16,15 @@
 #   [entry.meta]      formalization.yaml content; [entry.meta.paper] is the cited source
 #   [entry.prior]     an earlier proof of the same declaration, if one exists
 #   [entry.review]    a check of the statement against its source, if one was done
+#
+# Entries from other sources (see "Statements from other sources" below) also have
+#   source            key of a [sources.<key>] table: where the statement and definitions come from
+#   def_modules       its definition modules in dependency order, kept as sources/<key>/….lean.txt
+#   statement_file    the source file that states the theorem, under the source's `prefix`
+#   statement_url     a link to that statement for readers
+#   wrap              optional: a namespace for the proof file, when two proofs share helper names
+#   hold              optional: why the proof is not built here yet; the entry is then only listed
+#                     in the README
 
 [fc]
 commit = "f606af160664c5a10952e9a957b100a1cd45bbeb"  # formal-conjectures main, 2026-11-27
@@ -272,3 +281,633 @@ notes = """\
   (∑ 1/a)(∑_{p ≤ N} 1/p) ≤ (k − 1) H(N²), and log log N ≤ 2 ∑_{p ≤ N} 1/p via an Euler product, \
   giving C = 6k. No degenerate case is used. No human review yet."""
 source_note = "The Lean proof follows the argument Erdős gives on p. 127."
+
+# === Statements from other sources ==========================================================
+# Research lemmas with their own definitions. Each entry names a [sources.<key>] table; its
+# definition modules are kept verbatim under that table's `dir`.
+
+[sources.solved-conjectures]
+name = "solved-conjectures"
+url = "https://github.com/1337isnot1337/solved-conjectures"
+commit = "c55315795107a6066f6203446ec8d0b6c2398fc2"  # main, 2026-12-10
+prefix = "integrations/prove2me"
+dir = "sources/solved-conjectures"
+license = "MIT"
+status_note = "Its inventory lists the result as written but not formalized in Lean (checked 2026-12-10)."
+notice = """
+Statement and definitions copied from the Prove2Me missions of solved-conjectures
+({url}, {prefix} at commit {commit}).
+MIT License, Copyright (c) 2026 Repository contributors; the licence text is in
+third_party/solved-conjectures/LICENSE.
+"""
+
+[sources.formalpedia]
+name = "Formalpedia"
+url = "https://github.com/prove2me/formalpedia"
+commit = "ae112ddd4a365c65eb50214072c3fa24ff4a7f95"  # main, 2026-12-10
+prefix = "envs/0df444a"
+dir = "sources/formalpedia"
+license = "Apache-2.0"
+status_note = "Its page on prove2.me showed it open, with no proof, on 2026-12-10."
+notice = """
+Statement and definitions copied from Formalpedia, the public export of prove2.me
+({url}, {prefix} at commit {commit}).
+Licensed under the Apache License, Version 2.0, by their authors, who are named in each
+block's header comment.
+"""
+
+# --- Liang's slice-period conjecture --------------------------------------------------------
+
+[[entry]]
+decl = "Prove2MeLiang03102.exact_periods"
+namespace = "Prove2MeLiang03102"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R1-agent-missions-open12__Prove2MeLiang03102.exact_periods.lean"
+def_modules = ["Definitions.Def_Prove2MeLiang03102"]
+statement_file = "missions/liang-slice-period/exact-periods.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/integrations/prove2me/missions/liang-slice-period/exact-periods.lean"
+title = "Liang's 0.3102 slice with one heap fixed at two: least periods 4 and 5"
+summary = "In the three-heap slice of game 0.3102 with one heap fixed at two, the least diagonal period is 4 and the least edge period is 5"
+source_short = "written proof in solved-conjectures; conjecture from Liang, arXiv:2611.29198"
+problem_label = "Liang's slice-period conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/c55315795107a6066f6203446ec8d0b6c2398fc2/results/liang-slice-period"
+
+[entry.meta]
+name = "Liang's 0.3102 slice: least diagonal period four and least edge period five"
+description = """\
+  A Lean proof that, in the three-heap slice of the game 0.3102 with one heap fixed at \
+  two, the least positive bulk diagonal period of the outcomes is 4 and the least positive \
+  eventual edge period is 5. Liang's Conjecture 4.3 asks for eventual diagonal period five in \
+  every three-heap slice; this slice does not have it."""
+arxiv = ["math.CO"]
+msc = ["91A46"]
+informal = "For the fixed heap two, the least positive bulk diagonal period is four, uniformly over gaps, and along the edge with smaller variable heap two the least positive eventual gap period is five."
+sessions = 1
+minutes = 6
+usd = 1.13
+tool_calls = 31
+
+[entry.meta.paper]
+title = "Liang's slice-period conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/results/liang-slice-period/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Kai Liang, arXiv:2611.29198v1, Conjecture 4.3 and Definition 4.2"
+url = "https://arxiv.org/abs/2611.29198v1"
+
+[entry.review]
+divergences = """\
+  None found. The statement was compared with Definition 4.2 and Conjecture 4.3 of Liang's \
+  paper and with an independent brute-force computation of the slice. The theorem is not the \
+  negation of Conjecture 4.3 as a formula: the conflict is the corollary that 5 is not a \
+  diagonal period, which follows from the least period being 4."""
+notes = """\
+  A separate AI agent compared the Lean definitions and statement with the paper (arXiv HTML) \
+  and with a brute-force table of the slice. The same proof, ported to Lean v4.35.0, is \
+  offered upstream as solved-conjectures pull request 1310. No human review yet."""
+source_note = "The Lean proof checks a packed outcome table on a 3 × 32 × 32 box by kernel computation and extends it by shift lemmas; the written proof uses an exact recurrence transfer."
+
+[[entry]]
+decl = "Prove2MeLiang03102.bulk_formula_and_failure"
+namespace = "Prove2MeLiang03102"
+source = "solved-conjectures"
+harness_proof = "results/proofs/G1-agent-missions-liang-goal__Prove2MeLiang03102.bulk_formula_and_failure.lean"
+def_modules = ["Definitions.Def_Prove2MeLiang03102"]
+wrap = "BulkFormula"
+statement_file = "missions/liang-slice-period/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/integrations/prove2me/missions/liang-slice-period/goal.lean"
+title = "Liang's 0.3102 slice with one heap fixed at two: the losing positions, and period five fails"
+summary = "For m ≥ 12 the position (2, m, m+g) loses exactly when g = 2 and m ≡ 0, 1 (mod 4), or g ≥ 3 and g ≡ 2 (mod 5); period five fails at arbitrarily large positions"
+source_short = "written proof in solved-conjectures; conjecture from Liang, arXiv:2611.29198"
+problem_label = "Liang's slice-period conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/c55315795107a6066f6203446ec8d0b6c2398fc2/results/liang-slice-period"
+
+[entry.meta]
+name = "Liang's 0.3102 slice: exact losing positions and failure of period five"
+description = """\
+  A Lean proof of the outcome formula for the three-heap slice of the game 0.3102 with \
+  one heap fixed at two: for m at least 12, the position (2, m, m+g) is losing exactly when \
+  g = 2 and m is 0 or 1 modulo 4, or g is at least 3 and congruent to 2 modulo 5. As a \
+  consequence, for every k at least 3 the position (2, 4k+1, 4k+3) is losing and \
+  (2, 4k+6, 4k+8) is winning, so diagonal period five fails at arbitrarily large positions."""
+arxiv = ["math.CO"]
+msc = ["91A46"]
+informal = "When the smaller variable heap m is at least 12, the position with fixed heap two and gap g loses precisely if g = 2 and m is 0 or 1 modulo four, or if g ≥ 3 and g is 2 modulo five; every k ≥ 3 gives a losing position at (4k+1, 4k+3) and a winning one after adding five to both."
+sessions = 1
+minutes = 1
+usd = 0.16
+tool_calls = 6
+run_note = "The session started from the accepted proof of Prove2MeLiang03102.exact_periods and added the two formulas."
+
+[entry.meta.paper]
+title = "Liang's slice-period conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/results/liang-slice-period/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Kai Liang, arXiv:2611.29198v1, Conjecture 4.3 and Definition 4.2"
+url = "https://arxiv.org/abs/2611.29198v1"
+
+# --- Erdős–Hajnal–Szemerédi independence-ratio problem --------------------------------------
+
+[[entry]]
+decl = "Prove2MeErdosHajnalVectorColoring.finite_vector_bound"
+hold = "the proof uses Mathlib's positive-semidefinite kernel lemmas (`RKHS.posSemidef_tfae`), which were restated; 4 errors"
+namespace = "Prove2MeErdosHajnalVectorColoring"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R1-agent-missions-open12__Prove2MeErdosHajnalVectorColoring.finite_vector_bound.lean"
+def_modules = ["Definitions.Def_Prove2MeErdosHajnalVectorColoring"]
+statement_file = "missions/erdos-hajnal-szemeredi-independence/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/integrations/prove2me/missions/erdos-hajnal-szemeredi-independence/goal.lean"
+title = "Bounded vector chromatic number on finite subgraphs gives a countable colouring"
+summary = "A graph whose vertex set injects into ℝ, and whose finite induced subgraphs all have a vector t-colouring for one fixed t, has a proper colouring by natural numbers"
+source_short = "written proof in solved-conjectures; problem of Erdős–Hajnal–Szemerédi 1982"
+problem_label = "Erdős–Hajnal–Szemerédi independence-ratio problem"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/c55315795107a6066f6203446ec8d0b6c2398fc2/results/erdos-hajnal-szemeredi-independence"
+
+[entry.meta]
+name = "Countable colouring from bounded vector chromatic number of finite subgraphs"
+description = """\
+  A Lean proof that a graph whose vertex set injects into the reals, and whose finite \
+  induced subgraphs all admit a vector t-colouring for one fixed real t greater than 1, has a \
+  proper colouring by natural numbers. This rules out one kind of example for the \
+  Erdős–Hajnal–Szemerédi independence-ratio problem; the problem itself, about Hall ratios, \
+  remains open."""
+arxiv = ["math.CO"]
+msc = ["05C15", "05C63"]
+informal = "Let the vertex set inject into the reals. If one real t > 1 permits a vector t-colouring of every finite induced subgraph, then the whole graph admits a proper colouring by natural numbers."
+sessions = 1
+minutes = 9
+usd = 1.85
+tool_calls = 47
+
+[entry.meta.paper]
+title = "Erdős–Hajnal–Szemerédi independence-ratio problem: the countable-coloring criterion (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/results/erdos-hajnal-szemeredi-independence/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Erdős, Hajnal and Szemerédi, 1982 (paper 1982-11 in the Erdős archive)"
+url = "https://users.renyi.hu/~p_erdos/1982-11.pdf"
+
+[entry.review]
+divergences = """\
+  Faithful with caveats. The statement is the countable-colouring criterion of the written \
+  proof, with 'cardinality at most the continuum' expressed as an injection of the vertex set \
+  into ℝ. It is not the open question of the source paper."""
+notes = """\
+  A separate AI agent compared the Lean statement and definitions with the written proof in \
+  solved-conjectures and looked for loopholes in the file. It did not recheck proof steps. No \
+  human review yet."""
+source_note = "It has not been compared step by step with the written proof."
+
+# --- Multicolor Steiner triple system sail problem ------------------------------------------
+
+[[entry]]
+decl = "Prove2MeMulticolorSteinerSails.linear_threshold"
+namespace = "Prove2MeMulticolorSteinerSails"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R1-agent-missions-open12__Prove2MeMulticolorSteinerSails.linear_threshold.lean"
+def_modules = ["Definitions.Def_Prove2MeMulticolorSteinerSails"]
+statement_file = "missions/multicolor-steiner-sail/linear-threshold.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/integrations/prove2me/missions/multicolor-steiner-sail/linear-threshold.lean"
+title = "Sail-free t-coloured linear triple systems: n ≤ C · a^(2 − 2^(−t))"
+summary = "For fixed t there is C with n ≤ C · a^(2 − 2^(−t)) for every linear triple system on n points with independence number at most a and a t-colouring of its blocks with no monochromatic sail"
+source_short = "written proof in solved-conjectures; question of Granath–Gyárfás–Hardee–Watson–Wu"
+problem_label = "Multicolor Steiner triple system sail problem"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/c55315795107a6066f6203446ec8d0b6c2398fc2/results/multicolor-steiner-sail"
+
+[entry.meta]
+name = "Independence-number bound for sail-free coloured linear triple systems"
+description = """\
+  A Lean proof that for every fixed t at least 1 there is a constant C such that a linear \
+  triple system on n points with independence number at most a, whose blocks have a \
+  t-colouring with no monochromatic sail, satisfies n ≤ C · a^(2 − 2^(−t)). This is a \
+  supporting lemma of the written result on the multicolor sail question; the question for \
+  arbitrary Steiner triple systems remains open."""
+arxiv = ["math.CO"]
+msc = ["05B07", "05D10"]
+informal = "For every fixed t ≥ 1 there exists C > 0 so that if a linear triple system on n vertices has independence number at most a and a t-colouring with no monochromatic sail, then n ≤ C · a^(2 − 2^(−t))."
+sessions = 1
+minutes = 9
+usd = 1.49
+tool_calls = 42
+
+[entry.meta.paper]
+title = "Multicolor Steiner triple system sail problem: uniformly random systems and positive sail density (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/results/multicolor-steiner-sail/random-systems.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Granath, Gyárfás, Hardee, Watson and Wu, the multicolor sail question"
+url = "https://users.renyi.hu/~gyarfas/Cikkek/182_jcd1.pdf"
+
+[entry.review]
+divergences = """\
+  Faithful with caveats. The statement is a supporting lemma of the written proof, not the \
+  open multicolor question of the source paper."""
+notes = """\
+  A separate AI agent compared the Lean statement and definitions with the written proof in \
+  solved-conjectures and looked for loopholes in the file. It did not recheck proof steps. No \
+  human review yet."""
+source_note = "It has not been compared step by step with the written proof."
+
+# --- de Berg–Sadhukhan–Spieksma's stable domination threshold -------------------------------
+
+[[entry]]
+decl = "Prove2MeStableDominationThreshold.degree_two_scheme"
+namespace = "Prove2MeStableDominationThreshold"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R1-agent-missions-open12__Prove2MeStableDominationThreshold.degree_two_scheme.lean"
+def_modules = ["Definitions.Def_Prove2MeStableDominationThreshold"]
+statement_file = "missions/de-berg-sadhukhan-spieksma-stable-domination-threshold/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/integrations/prove2me/missions/de-berg-sadhukhan-spieksma-stable-domination-threshold/goal.lean"
+title = "Dominating set under vertex arrivals at maximum degree two: bounded recourse for every ε"
+summary = "For every ε > 0 a deterministic strategy keeps a dominating set within (1 + ε) of optimum on graphs of maximum degree two, with a number of changes per arrival bounded independently of the graph"
+source_short = "written proof in solved-conjectures; question of de Berg–Sadhukhan–Spieksma, arXiv:2412.13358"
+problem_label = "de Berg–Sadhukhan–Spieksma's stable domination threshold"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/c55315795107a6066f6203446ec8d0b6c2398fc2/results/de-berg-sadhukhan-spieksma-stable-domination-threshold"
+
+[entry.meta]
+name = "A stable approximation scheme for dominating set at maximum degree two"
+description = """\
+  A Lean proof that, in the vertex-arrival model, for every positive ε some deterministic \
+  strategy maintains a dominating set of size at most (1 + ε) times the optimum on every \
+  graph of maximum degree two, with recourse bounded by a constant that does not depend on \
+  the number of vertices. This is the positive half of the written threshold result; the \
+  lower bound at maximum degree three is not formalized here."""
+arxiv = ["cs.DS", "math.CO"]
+msc = ["68W27", "05C69"]
+informal = "For every positive ε a deterministic strategy maintains a dominating set of size at most (1 + ε) times optimum on every prefix of maximum degree two, with a bound on the number of membership changes independent of the number of vertices."
+sessions = 1
+minutes = 12
+usd = 2.26
+tool_calls = 67
+
+[entry.meta.paper]
+title = "de Berg–Sadhukhan–Spieksma's stable domination threshold: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/results/de-berg-sadhukhan-spieksma-stable-domination-threshold/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "de Berg, Sadhukhan and Spieksma, arXiv:2412.13358v1, concluding remarks"
+url = "https://arxiv.org/abs/2412.13358v1"
+
+[entry.review]
+divergences = """\
+  Faithful with caveats. The statement is the degree-two half of the written threshold \
+  result, with the strategy and its recourse as defined in the mission's definitions."""
+notes = """\
+  A separate AI agent compared the Lean statement and definitions with the written proof in \
+  solved-conjectures and looked for loopholes in the file. It did not recheck proof steps. No \
+  human review yet."""
+source_note = "It has not been compared step by step with the written proof."
+
+# --- Erdős's bounded blocking-set problem ---------------------------------------------------
+
+[[entry]]
+decl = "Prove2MeErdosBlockingTranslationPlanes.spread_plane_bound"
+namespace = "Prove2MeErdosBlockingTranslationPlanes"
+source = "solved-conjectures"
+harness_proof = "results/proofs/D5-agent-missions-open-deep8__Prove2MeErdosBlockingTranslationPlanes.spread_plane_bound.lean"
+def_modules = ["Definitions.Def_Prove2MeErdosBlockingTranslationPlanes"]
+statement_file = "missions/erdos-bounded-blocking-set/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/integrations/prove2me/missions/erdos-bounded-blocking-set/goal.lean"
+title = "Translation planes from spreads: a blocking set meeting every line a bounded number of times"
+summary = "For a spread of e-dimensional subspaces of a 2e-dimensional space over a field of order p^d, some point set meets every line of the translation plane at least once and at most a bound depending only on p and e when d ≥ e + 1"
+source_short = "written proof in solved-conjectures; a case of Erdős problem 1159"
+problem_label = "Erdős's bounded blocking-set problem (a case of Erdős problem 1159)"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/c55315795107a6066f6203446ec8d0b6c2398fc2/results/erdos-bounded-blocking-set"
+
+[entry.meta]
+name = "A uniform secant bound for blocking sets in translation planes of a spread"
+description = """\
+  A Lean proof that for a finite field of order p^d and a spread of e-dimensional subspaces \
+  of a 2e-dimensional vector space, the translation plane of the spread has a point set \
+  meeting every line, the line at infinity included, at least once and at most \
+  1 + p^e (p^(e+1) − 1)/(p − 1) times when d ≥ e + 1, and at most p^(e²) + 1 times otherwise. \
+  The bound has content only for d ≥ e + 1; for smaller d it is at least the size of a line. \
+  This is a partial case of Erdős problem 1159, which remains open."""
+arxiv = ["math.CO"]
+msc = ["51E21", "51A40"]
+informal = "For a finite field of order p^d and a spread of e-dimensional subspaces of a 2e-dimensional vector space, there is a set of projective points meeting every completed line at least once and at most the stated bound: 1 + p^e (p^(e+1) − 1)/(p − 1) for d ≥ e + 1, and p^(e²) + 1 otherwise."
+sessions = 1
+minutes = 5
+usd = 1.14
+session_minutes = 45
+tool_calls = 17
+run_note = "The session started from the unfinished proof file of one earlier 30-minute session, which had one step left."
+
+[entry.meta.paper]
+title = "Erdős's bounded blocking-set problem: spread construction and secant bound (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/results/erdos-bounded-blocking-set/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Erdős problem 1159"
+url = "https://www.erdosproblems.com/1159"
+
+[entry.review]
+divergences = """\
+  Faithful with caveats. The statement equals the written theorem together with its remark. \
+  It has content only for d ≥ e + 1 (and for e = 1 with d ≥ 3): for d ≤ e the bound is at \
+  least a whole line, and the proof takes the line at infinity. That a spread exists for \
+  every e, so that the theorem is not vacuous, is standard and is not proved in the file. \
+  Upstream marks the written proof 'independent review pending'."""
+notes = """\
+  A separate AI agent compared the Lean statement and definitions with the written proof in \
+  solved-conjectures and looked for loopholes in the file. It did not recheck proof steps. No \
+  human review yet."""
+source_note = "It has not been compared step by step with the written proof."
+
+# --- Chaudhary–Khmiri–Mazhouda conjecture ---------------------------------------------------
+
+[[entry]]
+decl = "Prove2MeChaudharyKhmiriMazhouda.local_derivative_bound"
+hold = "at least 7 errors in its 3,808 lines after Mathlib changes"
+namespace = "Prove2MeChaudharyKhmiriMazhouda"
+source = "solved-conjectures"
+harness_proof = "results/proofs/D5-agent-missions-open-deep8__Prove2MeChaudharyKhmiriMazhouda.local_derivative_bound.lean"
+def_modules = ["Definitions.Def_Prove2MeChaudharyKhmiriMazhouda"]
+statement_file = "missions/chaudhary-khmiri-mazhouda/local-derivative-bound.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/integrations/prove2me/missions/chaudhary-khmiri-mazhouda/local-derivative-bound.lean"
+title = "A logarithmic-derivative bound at 1 for the shifted completed L-function of the character mod 3"
+summary = "For the completed L-function F of the odd character mod 3 shifted by 8i: F(1) ≠ 0 and Re(F′/F + (F′/F)′)(1) < −3/2"
+source_short = "written proof in solved-conjectures; conjecture of Chaudhary–Khmiri–Mazhouda"
+problem_label = "Chaudhary–Khmiri–Mazhouda conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/c55315795107a6066f6203446ec8d0b6c2398fc2/results/chaudhary-khmiri-mazhouda"
+
+[entry.meta]
+name = "A certified logarithmic-derivative bound for a shifted Dirichlet L-function"
+description = """\
+  A Lean proof that the completed L-function F(s) of the odd Dirichlet character modulo 3, \
+  shifted by 8i, is nonzero at s = 1 and that the real part of its logarithmic derivative \
+  plus the derivative of that logarithmic derivative at 1 is less than −3/2. This is the \
+  numerical core of the written disproof of the Chaudhary–Khmiri–Mazhouda monotonicity \
+  claim for Li coefficients; the link from this bound to the Li coefficients is not \
+  formalized here."""
+arxiv = ["math.NT"]
+msc = ["11M06", "11M26", "11Y35"]
+informal = "The completed shifted function is nonzero at 1, and the real part of its logarithmic derivative plus the first derivative of that logarithmic derivative at 1 is strictly less than −3/2."
+sessions = 2
+minutes = 45
+usd = 8.98
+session_minutes = 45
+tool_calls = 189
+run_note = "The sessions started from the unfinished proof file of one earlier 30-minute session, which had four steps left."
+
+[entry.meta.paper]
+title = "Chaudhary–Khmiri–Mazhouda conjecture: full proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/results/chaudhary-khmiri-mazhouda/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Chaudhary, Khmiri and Mazhouda, A note on the behavior of the Li coefficients for automorphic L-functions, p. 116"
+url = "https://files.ele-math.com/articles/jca-28-07.pdf"
+
+[entry.review]
+divergences = """\
+  Faithful. The statement is the mission's supporting item, not its goal: it proves the \
+  bound at the point, and the link to the Li coefficients is a separate item that is not \
+  formalized. A junk value of `deriv` would make the claim false, and the file proves the \
+  differentiability it needs. The auditor did not fetch the source paper."""
+notes = """\
+  A separate AI agent compared the Lean statement and definitions with the written proof in \
+  solved-conjectures and looked for loopholes in the file. It did not recheck proof steps. \
+  The Lean margin is thin: the two parts are bounded by 0.72 and −2.22, where the written \
+  proof has about −1.66 in total. No human review yet."""
+source_note = "The method differs from the written proof: a 32-term Dirichlet polynomial with a finite-difference tail and Cauchy estimates, where the written proof uses Euler–Maclaurin summation and a Python interval certificate."
+
+# --- Formalpedia: Cui–Liang–Sun–Toh ----------------------------------------------------------
+
+[[entry]]
+decl = "DNNProj.lemma_1"
+namespace = "DNNProj"
+source = "formalpedia"
+harness_proof = "results/proofs/R2-agent-formalpedia17__DNNProj.lemma_1.lean"
+def_modules = [
+  "Definitions.hex_bb.hex_18.Def_DNNProj_Basics",
+  "Definitions.hex_96.hex_fe.Def_TensorAHPE_IsProperClosedConvex",
+  "Definitions.hex_85.hex_3a.Def_DNNProj_Problem9",
+]
+statement_file = "Theorems/hex_4a/hex_c2/Thm_DNNProj_lemma_1.lean"
+statement_url = "https://prove2.me/theorems/4ac2783d-09c1-4fa5-bd9e-9a1d1ddded45"
+title = "Cui–Liang–Sun–Toh, Lemma 1: ℱx is the same for all optimal solutions"
+summary = "Under the paper's standing assumptions, ℱx takes the same value at every optimal solution x of problem (9)"
+source_short = "Cui–Liang–Sun–Toh, arXiv:2009.11272v2, Lemma 1"
+problem_label = "DNNProj.lemma_1 on prove2.me"
+problem_url = "https://prove2.me/theorems/4ac2783d-09c1-4fa5-bd9e-9a1d1ddded45"
+
+[entry.meta]
+name = "Invariance of ℱx over the solution set of a linearly constrained convex problem"
+description = """\
+  A Lean proof of Lemma 1 of Cui, Liang, Sun and Toh, 'On Degenerate Doubly Nonnegative \
+  Projection Problems': under the standing assumptions of their Section 3.1, the value ℱx is \
+  the same for all optimal solutions x of problem (9). The statement was formalized by a \
+  Formalpedia contributor and was open on prove2.me."""
+arxiv = ["math.OC"]
+msc = ["90C25", "90C22"]
+informal = "Under the standing assumptions of §3.1, ℱx′ = ℱx″ for any two optimal solutions x′, x″ of problem (9)."
+sessions = 1
+minutes = 3
+usd = 0.65
+tool_calls = 24
+
+[entry.meta.paper]
+title = "On Degenerate Doubly Nonnegative Projection Problems"
+authors = ["Ying Cui", "Ling Liang", "Defeng Sun", "Kim-Chuan Toh"]
+type = "paper"
+location = "arXiv:2009.11272v2, Lemma 1, p. 8"
+endorsement = "not-contacted"
+
+[entry.review]
+divergences = """\
+  Faithful with a minor caveat. The paper does not define 'essentially smooth and \
+  essentially locally strictly convex' for h; the Formalpedia statement reads it without the \
+  steepness condition, which makes the Lean hypothesis slightly weaker and the theorem \
+  slightly more general. The statement's own header lists its other encoding choices."""
+notes = """\
+  A separate AI agent compared the Lean statement and definitions with the paper (arXiv HTML) \
+  and looked for loopholes in the file. It did not recheck proof steps. No human review yet."""
+source_note = "It has not been compared step by step with the paper's proof."
+
+# --- Formalpedia: Cai–Yang–Lee–Wang ----------------------------------------------------------
+
+[[entry]]
+decl = "NeuralTD.Convergence.lemma_4_5"
+hold = "at least 7 errors after changes to Mathlib's measure theory (a renamed lemma, instances that are no longer found)"
+namespace = "NeuralTD.Convergence"
+source = "formalpedia"
+harness_proof = "results/proofs/R2-agent-formalpedia17__NeuralTD.Convergence.lemma_4_5.lean"
+def_modules = ["Definitions.hex_aa.hex_02.Def_NeuralTD_Convergence_Setting"]
+statement_file = "Theorems/hex_4d/hex_82/Thm_NeuralTD_Convergence_lemma_4_5.lean"
+statement_url = "https://prove2.me/theorems/4d826b7a-7d0f-44fd-88be-1748f3b17330"
+title = "Cai–Yang–Lee–Wang, Lemma 4.5: the stochastic semigradient has bounded variance"
+summary = "For neural TD learning, E‖g(t) − ḡ(t)‖² ≤ 12 + 12B² + 3r̄² at every step t"
+source_short = "Cai–Yang–Lee–Wang, arXiv:1905.10027v2, Lemma 4.5"
+problem_label = "NeuralTD.Convergence.lemma_4_5 on prove2.me"
+problem_url = "https://prove2.me/theorems/4d826b7a-7d0f-44fd-88be-1748f3b17330"
+
+[entry.meta]
+name = "Variance bound for the stochastic semigradient of neural TD learning"
+description = """\
+  A Lean proof of Lemma 4.5 of Cai, Yang, Lee and Wang, 'Neural Temporal-Difference and \
+  Q-Learning Provably Converge to Global Optima', with the explicit constant of its proof: \
+  the expected squared distance between the stochastic semigradient g(t) and its population \
+  version is at most 12 + 12B² + 3r̄² at every step t. The statement was formalized by a \
+  Formalpedia contributor and was open on prove2.me."""
+arxiv = ["cs.LG", "math.OC"]
+msc = ["68T05", "62L20"]
+informal = "E_init,μ[‖g(t) − ḡ(t)‖²] ≤ σ_g² for every step t, with σ_g² = 12 + 12B² + 3r̄²."
+sessions = 1
+minutes = 21
+usd = 2.88
+tool_calls = 91
+
+[entry.meta.paper]
+title = "Neural Temporal-Difference and Q-Learning Provably Converge to Global Optima"
+authors = ["Qi Cai", "Zhuoran Yang", "Jason D. Lee", "Zhaoran Wang"]
+type = "paper"
+location = "arXiv:1905.10027v2, Lemma 4.5, p. 11 (proof in Appendix B.2)"
+endorsement = "not-contacted"
+
+[entry.review]
+divergences = """\
+  Faithful with a minor caveat: the Lean statement carries hypotheses that the proof does \
+  not use."""
+notes = """\
+  A separate AI agent compared the Lean statement and definitions with the paper (arXiv HTML \
+  and excerpts) and looked for loopholes in the file. It did not recheck proof steps. No \
+  human review yet."""
+source_note = "It has not been compared step by step with the paper's proof."
+
+# --- Formalpedia: Ezeunala–Jha–Jiang ---------------------------------------------------------
+
+[[entry]]
+decl = "QMCBeyondHK.claim_3_3"
+hold = "it builds and its axioms are standard, but Comparator cannot match it: its definitions include a lemma (`isLowOrder_finite`) whose proof uses `omega`, and the compiled proof names a private helper that differs between the Challenge module and the proof's copy of the definitions"
+namespace = "QMCBeyondHK"
+source = "formalpedia"
+harness_proof = "results/proofs/R2-agent-formalpedia17__QMCBeyondHK.claim_3_3.lean"
+def_modules = [
+  "Definitions.hex_b2.hex_6f.Def_QMCBeyondHK_cube",
+  "Definitions.hex_f0.hex_9f.Def_QMCBeyondHK_haar",
+  "Definitions.hex_e1.hex_6c.Def_QMCBeyondHK_lowOrder",
+  "Definitions.hex_cb.hex_14.Def_QMCBeyondHK_haarRun",
+  "Definitions.hex_e6.hex_86.Def_QMCBeyondHK_swapMap",
+]
+statement_file = "Theorems/hex_ed/hex_b7/Thm_QMCBeyondHK_claim_3_3.lean"
+statement_url = "https://prove2.me/theorems/edb7b53f-b2e7-45f6-871b-dea194fd8f7c"
+title = "Ezeunala–Jha–Jiang, Claim 3.3: Haar thinning commutes with the half-swap map"
+summary = "Running the Haar-thinning algorithm on a stream mapped by the half-swap T keeps the image under T of the original run's points, and the discrepancies transform by χ and ρ"
+source_short = "Ezeunala–Jha–Jiang, arXiv:2609.10921, Claim 3.3"
+problem_label = "QMCBeyondHK.claim_3_3 on prove2.me"
+problem_url = "https://prove2.me/theorems/edb7b53f-b2e7-45f6-871b-dea194fd8f7c"
+
+[entry.meta]
+name = "Haar thinning commutes with the half-swap map"
+description = """\
+  A Lean proof of Claim 3.3 of Ezeunala, Jha and Jiang, 'Quasi-Monte Carlo Beyond \
+  Hardy–Krause II: (1 + ε)n Samples Suffice': the Haar-thinning run on the stream mapped by \
+  the half-swap map T retains exactly the image under T of the points the original run \
+  retains, and each low-order Haar discrepancy of the new run equals χ(Γ) times the \
+  discrepancy of the original run at ρ(Γ). The statement was formalized by a Formalpedia \
+  contributor and was open on prove2.me."""
+arxiv = ["math.NA", "cs.DS"]
+msc = ["65C05", "11K38"]
+informal = "A′_t = T(A_t) and φ′_t(Γ) = χ(Γ) φ_t(ρ(Γ)) for every low-order Haar index Γ and every step t ≤ n."
+sessions = 1
+minutes = 1
+usd = 0.25
+tool_calls = 3
+
+[entry.meta.paper]
+title = "Quasi-Monte Carlo Beyond Hardy–Krause II: (1 + ε)n Samples Suffice"
+authors = ["Ezeunala", "Jha", "Jiang"]
+type = "paper"
+location = "arXiv:2609.10921, Claim 3.3, eq. (11), p. 11"
+endorsement = "not-contacted"
+
+[entry.review]
+divergences = """\
+  Faithful with a minor caveat: the Lean statement carries hypotheses that the proof does \
+  not use. The statement is deterministic, for every input stream with samples in the unit \
+  cube, as its formalization note says."""
+notes = """\
+  A separate AI agent compared the Lean statement and definitions with the paper (arXiv HTML \
+  and excerpts) and looked for loopholes in the file. It did not recheck proof steps. No \
+  human review yet."""
+source_note = "It has not been compared step by step with the paper's proof."
+
+# --- Formalpedia: Castro-Silva–Golovnev–Gur–Wolf ---------------------------------------------
+
+[[entry]]
+decl = "QuadBogolyubov.lemma_D_8"
+hold = "one of its definitions (`rkOn`) no longer elaborates on the newer Mathlib, so the statement cannot be copied unchanged"
+namespace = "QuadBogolyubov"
+source = "formalpedia"
+harness_proof = "results/proofs/R2-agent-formalpedia17__QuadBogolyubov.lemma_D_8.lean"
+def_modules = [
+  "Definitions.hex_2c.hex_5d.Def_QuadBogolyubov_IsQuadraticPoly",
+  "Definitions.hex_6c.hex_67.Def_QuadBogolyubov_QuadVariety",
+  "Definitions.hex_04.hex_60.Def_QuadBogolyubov_HasRankAtLeast",
+  "Definitions.hex_c3.hex_8c.Def_QuadBogolyubov_IsRooted",
+  "Definitions.hex_9e.hex_ec.Def_QuadBogolyubov_cubeSet",
+  "Definitions.hex_3b.hex_6d.Def_QuadBogolyubov_gowersU3",
+]
+statement_file = "Theorems/hex_db/hex_8b/Thm_QuadBogolyubov_lemma_D_8.lean"
+statement_url = "https://prove2.me/theorems/db8bacd1-54ab-421c-bb22-b82f822b4971"
+title = "Castro-Silva–Golovnev–Gur–Wolf, Lemma D.8: the number of Gowers cubes in a high-rank quadratic variety"
+summary = "A rooted quadratic variety W of high rank in 𝔽₂ⁿ contains (1 + O(η)) · 2^(4n − 7d) Gowers cubes, and ‖1_W‖⁸ in the U³ norm is (1 + O(η)) · 2^(−7d)"
+source_short = "Castro-Silva–Golovnev–Gur–Wolf, Lemma D.8"
+problem_label = "QuadBogolyubov.lemma_D_8 on prove2.me"
+problem_url = "https://prove2.me/theorems/db8bacd1-54ab-421c-bb22-b82f822b4971"
+
+[entry.meta]
+name = "Counting Gowers cubes in a high-rank quadratic variety"
+description = """\
+  A Lean proof of Lemma D.8 of Castro-Silva, Golovnev, Gur and Wolf, 'A Quadratic Bogolyubov \
+  Theorem and Quantum Worst-Case to Average-Case Reductions': there are absolute constants C \
+  and K such that a rooted quadratic variety W of rank at least C (d + log₂(1/η)) contains \
+  2^(4n − 7d) Gowers cubes up to a relative error K η, and the eighth power of the U³ norm \
+  of its indicator is 2^(−7d) up to the same relative error. The statement was formalized by \
+  a Formalpedia contributor and was open on prove2.me."""
+arxiv = ["math.CO"]
+msc = ["11B30", "11T06"]
+informal = "For a rooted quadratic variety W of sufficiently high rank, |Ω(W)| = (1 + O(η)) 2^(4n − 7d) and ‖1_W‖⁸_{U³} = (1 + O(η)) 2^(−7d)."
+sessions = 1
+minutes = 17
+usd = 3.45
+tool_calls = 89
+
+[entry.meta.paper]
+title = "A Quadratic Bogolyubov Theorem and Quantum Worst-Case to Average-Case Reductions"
+authors = ["Castro-Silva", "Golovnev", "Gur", "Wolf"]
+type = "paper"
+location = "Lemma D.8, p. 55 of the manuscript cited by the Formalpedia statement"
+endorsement = "not-contacted"
+
+[entry.review]
+divergences = """\
+  Faithful with minor caveats. The statement's formalization note fixes how the paper's \
+  asymptotic notation is read: X = (1 + O(η)) Y is |X − Y| ≤ K η Y with absolute constants C \
+  and K chosen first."""
+notes = """\
+  A separate AI agent compared the Lean statement and definitions with excerpts of the paper \
+  and looked for loopholes in the file. It did not recheck proof steps. No human review yet."""
+source_note = "It has not been compared step by step with the paper's proof."

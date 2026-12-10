@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeLiang03102.exact_periods",
+  "solution_module": "Solution.Prove2MeLiang03102.exact_periods",
+  "theorem_names": [
+    "Prove2MeLiang03102.exact_periods"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

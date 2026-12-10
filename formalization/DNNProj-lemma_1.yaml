@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Invariance of ℱx over the solution set of a linearly constrained convex problem"
+  description: >-
+    A Lean proof of Lemma 1 of Cui, Liang, Sun and Toh, 'On Degenerate Doubly Nonnegative
+    Projection Problems': under the standing assumptions of their Section 3.1, the value ℱx
+    is the same for all optimal solutions x of problem (9). The statement was formalized by
+    a Formalpedia contributor and was open on prove2.me.
+  authors:
+    - "Jaaaayden"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaaaayden"
+
+classification:
+  arxiv: [math.OC]
+  msc2020: [90C25, 90C22]
+
+sources:
+  - title: "On Degenerate Doubly Nonnegative Projection Problems"
+    authors:
+      - "Ying Cui"
+      - "Ling Liang"
+      - "Defeng Sun"
+      - "Kim-Chuan Toh"
+    type: "paper"
+    location: "arXiv:2009.11272v2, Lemma 1, p. 8"
+    relationship: independently-proves
+    note: >-
+      The Lean proof was written by an AI prover from the formal statement and its
+      definitions; the written proof was not supplied. It has not been compared step by step
+      with the paper's proof.
+    author_endorsement: not-contacted
+  - title: "DNNProj.lemma_1 on prove2.me"
+    type: "web page"
+    id: "https://prove2.me/theorems/4ac2783d-09c1-4fa5-bd9e-9a1d1ddded45"
+    location: "https://prove2.me/theorems/4ac2783d-09c1-4fa5-bd9e-9a1d1ddded45"
+    relationship: background
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://prove2.me/theorems/4ac2783d-09c1-4fa5-bd9e-9a1d1ddded45"
+    relationship: other
+    note: >-
+      Formalpedia states DNNProj.lemma_1 with a sorry proof. Its page on prove2.me showed it
+      open, with no proof, on 2026-12-10. Challenge/DNNProj/lemma_1.lean copies that
+      statement and the definition modules it uses, with only their import lines removed.
+
+status:
+  scope: >-
+    Complete proof of the single compared theorem DNNProj.lemma_1, exactly as stated in
+    Formalpedia. Other statements about the same result are outside this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "harness-lean-verification, a private proving harness"
+      tool_setup: >-
+        The prover worked in one session of at most 30 minutes inside a workspace, through
+        the harness's tools only: a check tool that compiles its proof file as the grader
+        assembles it, a scratch tool for throwaway Lean code, a search over Mathlib names,
+        file tools for the workspace, and a Python tool in a sandbox without network access.
+        It had no shell and no web access. After each session the harness's verifier graded
+        the proof file: the locked statement, standard axioms only, and a kernel replay of
+        every new declaration in a separate process.
+      cost:
+        wall_time: "1 session, about 3 minutes of model time, 24 tool calls"
+        spend_usd: "subscription-based (about $0.65 at API prices)"
+        hardware: "local machine (Lean in WSL), model via subscription"
+      prompting_notes: "The prompt gave the statement and its definitions; no informal proof or paper was supplied."
+    - method: agent
+      models: ["Claude Fable 5.2 (claude-fable-5-2)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the accepted proof from the harness's toolchain (Lean v4.33.1) to Lean
+        v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
+      prompting_notes: "The human asked for the verified proofs to be added to this repository."
+  spend_usd: "subscription-based"
+  notes: >-
+    A human chose the statement sources, ran the harness and requested this packaging. No
+    human wrote proof code.
+
+fidelity:
+  divergences: >-
+    Faithful with a minor caveat. The paper does not define 'essentially smooth and
+    essentially locally strictly convex' for h; the Formalpedia statement reads it without
+    the steepness condition, which makes the Lean hypothesis slightly weaker and the theorem
+    slightly more general. The statement's own header lists its other encoding choices.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "a separate Claude Opus 5.5 agent"
+  notes: >-
+    Automated checks: the harness verifier, a kernel replay, a re-check from a fresh clone,
+    and this repository's build and Comparator run. A separate AI agent compared the Lean
+    statement and definitions with the paper (arXiv HTML) and looked for loopholes in the
+    file. It did not recheck proof steps. No human review yet.
+
+alignment:
+  namespace: DNNProj
+  statements:
+    - source: "Under the standing assumptions of §3.1, ℱx′ = ℱx″ for any two optimal solutions x′, x″ of problem (9)."
+      lean: DNNProj.lemma_1
+      module: Solution.DNNProj.lemma_1
+      status: proved
+      note: "Statement and definitions as in Formalpedia; see Challenge/DNNProj/lemma_1.lean."
+
+acknowledgements: >-
+  Formalpedia (statements and definitions, Apache-2.0); Mathlib; the Palomar template.

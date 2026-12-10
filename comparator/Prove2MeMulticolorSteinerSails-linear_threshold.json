@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeMulticolorSteinerSails.linear_threshold",
+  "solution_module": "Solution.Prove2MeMulticolorSteinerSails.linear_threshold",
+  "theorem_names": [
+    "Prove2MeMulticolorSteinerSails.linear_threshold"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
