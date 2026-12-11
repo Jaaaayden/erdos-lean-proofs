@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A stable approximation scheme for dominating set at maximum degree two"
+  description: >-
+    A Lean proof that, in the vertex-arrival model, for every positive ε some deterministic
+    strategy maintains a dominating set of size at most (1 + ε) times the optimum on every
+    graph of maximum degree two, with recourse bounded by a constant that does not depend on
+    the number of vertices. This is the positive half of the written threshold result; the
+    lower bound at maximum degree three is not formalized here.
+  authors:
+    - "Jaaaayden"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaaaayden"
+
+classification:
+  arxiv: [cs.DS, math.CO]
+  msc2020: [68W27, 05C69]
+
+sources:
+  - title: "de Berg–Sadhukhan–Spieksma's stable domination threshold: written proof (solved-conjectures)"
+    type: "web page"
+    location: "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/results/de-berg-sadhukhan-spieksma-stable-domination-threshold/PROOF.md"
+    relationship: independently-proves
+    note: >-
+      The Lean proof was written by an AI prover from the formal statement and its
+      definitions; the written proof was not supplied. It has not been compared step by step
+      with the written proof.
+    author_endorsement: not-contacted
+  - title: "de Berg, Sadhukhan and Spieksma, arXiv:2412.13358v1, concluding remarks"
+    type: "paper"
+    location: "https://arxiv.org/abs/2412.13358v1"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "De Berg–Sadhukhan–Spieksma's stable domination threshold"
+    type: "web page"
+    id: "https://github.com/1337isnot1337/solved-conjectures/tree/c55315795107a6066f6203446ec8d0b6c2398fc2/results/de-berg-sadhukhan-spieksma-stable-domination-threshold"
+    location: "https://github.com/1337isnot1337/solved-conjectures/tree/c55315795107a6066f6203446ec8d0b6c2398fc2/results/de-berg-sadhukhan-spieksma-stable-domination-threshold"
+    relationship: background
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/integrations/prove2me/missions/de-berg-sadhukhan-spieksma-stable-domination-threshold/goal.lean"
+    relationship: other
+    note: >-
+      solved-conjectures states Prove2MeStableDominationThreshold.degree_two_scheme with a
+      sorry proof. Its inventory lists the result as written but not formalized in Lean
+      (checked 2026-12-10).
+      Challenge/Prove2MeStableDominationThreshold/degree_two_scheme.lean copies that
+      statement and the definition modules it uses, with only their import lines removed.
+
+status:
+  scope: >-
+    Complete proof of the single compared theorem
+    Prove2MeStableDominationThreshold.degree_two_scheme, exactly as stated in
+    solved-conjectures. Other statements about the same result are outside this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "harness-lean-verification, a private proving harness"
+      tool_setup: >-
+        The prover worked in one session of at most 30 minutes inside a workspace, through
+        the harness's tools only: a check tool that compiles its proof file as the grader
+        assembles it, a scratch tool for throwaway Lean code, a search over Mathlib names,
+        file tools for the workspace, and a Python tool in a sandbox without network access.
+        It had no shell and no web access. After each session the harness's verifier graded
+        the proof file: the locked statement, standard axioms only, and a kernel replay of
+        every new declaration in a separate process.
+      cost:
+        wall_time: "1 session, about 12 minutes of model time, 67 tool calls"
+        spend_usd: "subscription-based (about $2.26 at API prices)"
+        hardware: "local machine (Lean in WSL), model via subscription"
+      prompting_notes: "The prompt gave the statement and its definitions; no informal proof or paper was supplied."
+    - method: agent
+      models: ["Claude Fable 5.2 (claude-fable-5-2)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the accepted proof from the harness's toolchain (Lean v4.33.1) to Lean
+        v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
+      prompting_notes: "The human asked for the verified proofs to be added to this repository."
+  spend_usd: "subscription-based"
+  notes: >-
+    A human chose the statement sources, ran the harness and requested this packaging. No
+    human wrote proof code.
+
+fidelity:
+  divergences: >-
+    Faithful with caveats. The statement is the degree-two half of the written threshold
+    result, with the strategy and its recourse as defined in the mission's definitions.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "a separate Claude Opus 5.5 agent"
+  notes: >-
+    Automated checks: the harness verifier, a kernel replay, a re-check from a fresh clone,
+    and this repository's build and Comparator run. A separate AI agent compared the Lean
+    statement and definitions with the written proof in solved-conjectures and looked for
+    loopholes in the file. It did not recheck proof steps. No human review yet.
+
+alignment:
+  namespace: Prove2MeStableDominationThreshold
+  statements:
+    - source: "For every positive ε a deterministic strategy maintains a dominating set of size at most (1 + ε) times optimum on every prefix of maximum degree two, with a bound on the number of membership changes independent of the number of vertices."
+      lean: Prove2MeStableDominationThreshold.degree_two_scheme
+      module: Solution.Prove2MeStableDominationThreshold.degree_two_scheme
+      status: proved
+      note: "Statement and definitions as in solved-conjectures; see Challenge/Prove2MeStableDominationThreshold/degree_two_scheme.lean."
+
+acknowledgements: >-
+  solved-conjectures (statements and definitions, MIT); Mathlib; the Palomar template.

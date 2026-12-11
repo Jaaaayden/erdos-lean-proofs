@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Liang's 0.3102 slice: exact losing positions and failure of period five"
+  description: >-
+    A Lean proof of the outcome formula for the three-heap slice of the game 0.3102 with one
+    heap fixed at two: for m at least 12, the position (2, m, m+g) is losing exactly when g
+    = 2 and m is 0 or 1 modulo 4, or g is at least 3 and congruent to 2 modulo 5. As a
+    consequence, for every k at least 3 the position (2, 4k+1, 4k+3) is losing and (2, 4k+6,
+    4k+8) is winning, so diagonal period five fails at arbitrarily large positions.
+  authors:
+    - "Jaaaayden"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaaaayden"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [91A46]
+
+sources:
+  - title: "Liang's slice-period conjecture: written proof (solved-conjectures)"
+    type: "web page"
+    location: "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/results/liang-slice-period/PROOF.md"
+    relationship: independently-proves
+    note: >-
+      The Lean proof was written by an AI prover from the formal statement and its
+      definitions; the written proof was not supplied. It has not been compared step by step
+      with the source's argument.
+    author_endorsement: not-contacted
+  - title: "Kai Liang, arXiv:2611.29198v1, Conjecture 4.3 and Definition 4.2"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.29198v1"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Liang's slice-period conjecture"
+    type: "web page"
+    id: "https://github.com/1337isnot1337/solved-conjectures/tree/c55315795107a6066f6203446ec8d0b6c2398fc2/results/liang-slice-period"
+    location: "https://github.com/1337isnot1337/solved-conjectures/tree/c55315795107a6066f6203446ec8d0b6c2398fc2/results/liang-slice-period"
+    relationship: background
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/integrations/prove2me/missions/liang-slice-period/goal.lean"
+    relationship: other
+    note: >-
+      solved-conjectures states Prove2MeLiang03102.bulk_formula_and_failure with a sorry
+      proof. Its inventory lists the result as written but not formalized in Lean (checked
+      2026-12-10). Challenge/Prove2MeLiang03102/bulk_formula_and_failure.lean copies that
+      statement and the definition modules it uses, with only their import lines removed.
+
+status:
+  scope: >-
+    Complete proof of the single compared theorem
+    Prove2MeLiang03102.bulk_formula_and_failure, exactly as stated in solved-conjectures.
+    Other statements about the same result are outside this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "harness-lean-verification, a private proving harness"
+      tool_setup: >-
+        The prover worked in one session of at most 30 minutes inside a workspace, through
+        the harness's tools only: a check tool that compiles its proof file as the grader
+        assembles it, a scratch tool for throwaway Lean code, a search over Mathlib names,
+        file tools for the workspace, and a Python tool in a sandbox without network access.
+        It had no shell and no web access. The session started from the accepted proof of
+        Prove2MeLiang03102.exact_periods and added the two formulas. After each session the
+        harness's verifier graded the proof file: the locked statement, standard axioms
+        only, and a kernel replay of every new declaration in a separate process.
+      cost:
+        wall_time: "1 session, about 1 minute of model time, 6 tool calls"
+        spend_usd: "subscription-based (about $0.16 at API prices)"
+        hardware: "local machine (Lean in WSL), model via subscription"
+      prompting_notes: "The prompt gave the statement and its definitions; no informal proof or paper was supplied."
+    - method: agent
+      models: ["Claude Fable 5.2 (claude-fable-5-2)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the accepted proof from the harness's toolchain (Lean v4.33.1) to Lean
+        v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
+      prompting_notes: "The human asked for the verified proofs to be added to this repository."
+  spend_usd: "subscription-based"
+  notes: >-
+    A human chose the statement sources, ran the harness and requested this packaging. No
+    human wrote proof code.
+
+fidelity:
+  divergences: >-
+    None in the Lean statement relative to solved-conjectures, which is copied with its
+    definitions. The statement has not yet been checked line by line against the cited
+    source.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Automated checks: the harness verifier, a kernel replay, a re-check from a fresh clone,
+    and this repository's build and Comparator run. The statement has not been reviewed
+    against the source. No human review yet.
+
+alignment:
+  namespace: Prove2MeLiang03102
+  statements:
+    - source: "When the smaller variable heap m is at least 12, the position with fixed heap two and gap g loses precisely if g = 2 and m is 0 or 1 modulo four, or if g ≥ 3 and g is 2 modulo five; every k ≥ 3 gives a losing position at (4k+1, 4k+3) and a winning one after adding five to both."
+      lean: Prove2MeLiang03102.bulk_formula_and_failure
+      module: Solution.Prove2MeLiang03102.bulk_formula_and_failure
+      status: proved
+      note: "Statement and definitions as in solved-conjectures; see Challenge/Prove2MeLiang03102/bulk_formula_and_failure.lean."
+
+acknowledgements: >-
+  solved-conjectures (statements and definitions, MIT); Mathlib; the Palomar template.

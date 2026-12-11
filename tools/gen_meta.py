@@ -136,12 +136,125 @@ acknowledgements: {block("Formal Conjectures (statements and definitions, Apache
 """
 
 
+def external_yaml(src, e):
+    """An entry whose statement is not from Formal Conjectures (catalog field `source`)."""
+    m, pap, rev, origin = e["meta"], e["meta"]["paper"], e.get("review"), e["meta"].get("origin")
+    decl, challenge = e["decl"], mod_path(e["challenge_mod"])
+    authors = "\n".join(f"      - {q(a)}" for a in pap["authors"])
+    authors = f"    authors:\n{authors}\n" if pap["authors"] else ""
+    note = ("The Lean proof was written by an AI prover from the formal statement and its definitions; "
+            "the written proof was not supplied. "
+            + (rev["source_note"] if rev else "It has not been compared step by step with the source's argument."))
+    origin_yaml = (f"""  - title: {q(origin['title'])}
+    type: "paper"
+    location: "{origin['url']}"
+    relationship: background
+    author_endorsement: not-contacted
+""" if origin else "")
+    divergences = rev["divergences"] if rev else (
+        f"None in the Lean statement relative to {src['name']}, which is copied with its definitions. The "
+        "statement has not yet been checked line by line against the cited source.")
+    review_notes = ("Automated checks: the harness verifier, a kernel replay, a re-check from a fresh "
+                    "clone, and this repository's build and Comparator run. "
+                    + (rev["notes"] if rev else "The statement has not been reviewed against the source. No human review yet."))
+    sessions, limit = m["sessions"], m.get("session_minutes", 30)
+    setup = (f"The prover worked in {'one session' if sessions == 1 else f'{sessions} sessions'} of at most "
+             f"{limit} minutes inside a workspace, through the harness's tools only: a check tool that "
+             "compiles its proof file as the grader assembles it, a scratch tool for throwaway Lean code, a "
+             "search over Mathlib names, file tools for the workspace, and a Python tool in a sandbox "
+             "without network access. It had no shell and no web access. "
+             + (m["run_note"] + " " if m.get("run_note") else "")
+             + "After each session the harness's verifier graded the proof file: the locked statement, "
+               "standard axioms only, and a kernel replay of every new declaration in a separate process.")
+    return f"""# yaml-language-server: $schema={SCHEMA}
+version: "v0.4"
+
+project:
+  name: {q(m['name'])}
+  description: {block(m['description'], 4)}
+  authors:
+    - "Jaaaayden"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaaaayden"
+
+classification:
+  arxiv: [{', '.join(m['arxiv'])}]
+  msc2020: [{', '.join(m['msc'])}]
+
+sources:
+  - title: {q(pap['title'])}
+{authors}    type: {q(pap['type'])}
+    location: {q(pap['location'])}
+    relationship: independently-proves
+    note: {block(note, 6)}
+    author_endorsement: {pap['endorsement']}
+{origin_yaml}  - title: {q(e['problem_label'][0].upper() + e['problem_label'][1:])}
+    type: "web page"
+    id: "{e['problem_url']}"
+    location: "{e['problem_url']}"
+    relationship: background
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "{e['statement_url']}"
+    relationship: other
+    note: {block(f"{src['name']} states {decl} with a sorry proof. {src['status_note']} {challenge} copies that statement and the definition modules it uses, with only their import lines removed.", 6)}
+
+status:
+  scope: {block(f"Complete proof of the single compared theorem {decl}, exactly as stated in {src['name']}. Other statements about the same result are outside this submission.", 4)}
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "harness-lean-verification, a private proving harness"
+      tool_setup: {block(setup, 8)}
+      cost:
+        wall_time: "{sessions} session{'s' if sessions > 1 else ''}, about {m['minutes']} minute{'s' if m['minutes'] > 1 else ''} of model time, {m['tool_calls']} tool calls"
+        spend_usd: "subscription-based (about ${m['usd']:.2f} at API prices)"
+        hardware: "local machine (Lean in WSL), model via subscription"
+      prompting_notes: "The prompt gave the statement and its definitions; no informal proof or paper was supplied."
+    - method: agent
+      models: ["Claude Fable 5.2 (claude-fable-5-2)"]
+      framework: "Claude Code"
+      tool_setup: {block("Ported the accepted proof from the harness's toolchain (Lean v4.33.1) to Lean v4.35.0-rc2 and its Mathlib, and packaged it in this repository.", 8)}
+      prompting_notes: "The human asked for the verified proofs to be added to this repository."
+  spend_usd: "subscription-based"
+  notes: {block("A human chose the statement sources, ran the harness and requested this packaging. No human wrote proof code.", 4)}
+
+fidelity:
+  divergences: {block(divergences, 4)}
+
+review:
+  status: "{'agent-reviewed' if rev else 'self-assessed'}"
+  reviewers:
+    - "{'a separate Claude Opus 5.5 agent' if rev else 'none'}"
+  notes: {block(review_notes, 4)}
+
+alignment:
+  namespace: {e['namespace']}
+  statements:
+    - source: {q(m['informal'])}
+      lean: {decl}
+      module: {e['solution_mod']}
+      status: proved
+      note: "Statement and definitions as in {src['name']}; see {challenge}."
+
+acknowledgements: {block(f"{src['name']} (statements and definitions, {src['license']}); Mathlib; the Palomar template.", 2)}
+"""
+
+
 def main(out: pathlib.Path):
     fc, entries = load(out)
     shutil.rmtree(out / "formalization", ignore_errors=True)
     (out / "formalization").mkdir()
     for e in entries:
-        (out / "formalization" / f"{e['stem']}.yaml").write_text(entry_yaml(fc, e), encoding="utf-8", newline="\n")
+        text = external_yaml(fc["sources"][e["source"]], e) if e.get("source") else entry_yaml(fc, e)
+        (out / "formalization" / f"{e['stem']}.yaml").write_text(text, encoding="utf-8", newline="\n")
     print(f"wrote {len(entries)} formalization files")
 
 

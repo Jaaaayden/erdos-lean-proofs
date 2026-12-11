@@ -17,7 +17,10 @@ def mod_path(module: str) -> str:
 
 def load(root: pathlib.Path):
     data = tomllib.loads((root / "catalog.toml").read_text(encoding="utf-8"))
-    entries = data["entry"]
+    # An entry with `hold = "<reason>"` is verified in the harness but not built here yet; it is
+    # only listed in the README.
+    data["fc"]["held"] = [e for e in data["entry"] if e.get("hold")]
+    entries = [e for e in data["entry"] if not e.get("hold")]
     seen = {}
     for e in entries:
         ns, decl = e["namespace"], e["decl"]
@@ -36,4 +39,8 @@ def load(root: pathlib.Path):
         e["stem"] = f"{ns.replace('.', '-')}-{last}"
         e.setdefault("port_fixes", [])
         e.setdefault("density", [])
+        if src := e.get("source"):
+            assert src in data.get("sources", {}), f"{decl}: no [sources.{src}] table"
+            assert e.get("def_modules"), f"{decl}: def_modules is required with a source"
+    data["fc"]["sources"] = data.get("sources", {})
     return data["fc"], entries

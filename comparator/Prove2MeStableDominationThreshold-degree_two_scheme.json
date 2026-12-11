@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeStableDominationThreshold.degree_two_scheme",
+  "solution_module": "Solution.Prove2MeStableDominationThreshold.degree_two_scheme",
+  "theorem_names": [
+    "Prove2MeStableDominationThreshold.degree_two_scheme"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

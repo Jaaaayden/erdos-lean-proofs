@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Liang's 0.3102 slice: least diagonal period four and least edge period five"
+  description: >-
+    A Lean proof that, in the three-heap slice of the game 0.3102 with one heap fixed at
+    two, the least positive bulk diagonal period of the outcomes is 4 and the least positive
+    eventual edge period is 5. Liang's Conjecture 4.3 asks for eventual diagonal period five
+    in every three-heap slice; this slice does not have it.
+  authors:
+    - "Jaaaayden"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaaaayden"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [91A46]
+
+sources:
+  - title: "Liang's slice-period conjecture: written proof (solved-conjectures)"
+    type: "web page"
+    location: "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/results/liang-slice-period/PROOF.md"
+    relationship: independently-proves
+    note: >-
+      The Lean proof was written by an AI prover from the formal statement and its
+      definitions; the written proof was not supplied. The Lean proof checks a packed
+      outcome table on a 3 × 32 × 32 box by kernel computation and extends it by shift
+      lemmas; the written proof uses an exact recurrence transfer.
+    author_endorsement: not-contacted
+  - title: "Kai Liang, arXiv:2611.29198v1, Conjecture 4.3 and Definition 4.2"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.29198v1"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Liang's slice-period conjecture"
+    type: "web page"
+    id: "https://github.com/1337isnot1337/solved-conjectures/tree/c55315795107a6066f6203446ec8d0b6c2398fc2/results/liang-slice-period"
+    location: "https://github.com/1337isnot1337/solved-conjectures/tree/c55315795107a6066f6203446ec8d0b6c2398fc2/results/liang-slice-period"
+    relationship: background
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/integrations/prove2me/missions/liang-slice-period/exact-periods.lean"
+    relationship: other
+    note: >-
+      solved-conjectures states Prove2MeLiang03102.exact_periods with a sorry proof. Its
+      inventory lists the result as written but not formalized in Lean (checked 2026-12-10).
+      Challenge/Prove2MeLiang03102/exact_periods.lean copies that statement and the
+      definition modules it uses, with only their import lines removed.
+
+status:
+  scope: >-
+    Complete proof of the single compared theorem Prove2MeLiang03102.exact_periods, exactly
+    as stated in solved-conjectures. Other statements about the same result are outside this
+    submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "harness-lean-verification, a private proving harness"
+      tool_setup: >-
+        The prover worked in one session of at most 30 minutes inside a workspace, through
+        the harness's tools only: a check tool that compiles its proof file as the grader
+        assembles it, a scratch tool for throwaway Lean code, a search over Mathlib names,
+        file tools for the workspace, and a Python tool in a sandbox without network access.
+        It had no shell and no web access. After each session the harness's verifier graded
+        the proof file: the locked statement, standard axioms only, and a kernel replay of
+        every new declaration in a separate process.
+      cost:
+        wall_time: "1 session, about 6 minutes of model time, 31 tool calls"
+        spend_usd: "subscription-based (about $1.13 at API prices)"
+        hardware: "local machine (Lean in WSL), model via subscription"
+      prompting_notes: "The prompt gave the statement and its definitions; no informal proof or paper was supplied."
+    - method: agent
+      models: ["Claude Fable 5.2 (claude-fable-5-2)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the accepted proof from the harness's toolchain (Lean v4.33.1) to Lean
+        v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
+      prompting_notes: "The human asked for the verified proofs to be added to this repository."
+  spend_usd: "subscription-based"
+  notes: >-
+    A human chose the statement sources, ran the harness and requested this packaging. No
+    human wrote proof code.
+
+fidelity:
+  divergences: >-
+    None found. The statement was compared with Definition 4.2 and Conjecture 4.3 of Liang's
+    paper and with an independent brute-force computation of the slice. The theorem is not
+    the negation of Conjecture 4.3 as a formula: the conflict is the corollary that 5 is not
+    a diagonal period, which follows from the least period being 4.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "a separate Claude Opus 5.5 agent"
+  notes: >-
+    Automated checks: the harness verifier, a kernel replay, a re-check from a fresh clone,
+    and this repository's build and Comparator run. A separate AI agent compared the Lean
+    definitions and statement with the paper (arXiv HTML) and with a brute-force table of
+    the slice. The same proof, ported to Lean v4.35.0, is offered upstream as
+    solved-conjectures pull request 1310. No human review yet.
+
+alignment:
+  namespace: Prove2MeLiang03102
+  statements:
+    - source: "For the fixed heap two, the least positive bulk diagonal period is four, uniformly over gaps, and along the edge with smaller variable heap two the least positive eventual gap period is five."
+      lean: Prove2MeLiang03102.exact_periods
+      module: Solution.Prove2MeLiang03102.exact_periods
+      status: proved
+      note: "Statement and definitions as in solved-conjectures; see Challenge/Prove2MeLiang03102/exact_periods.lean."
+
+acknowledgements: >-
+  solved-conjectures (statements and definitions, MIT); Mathlib; the Palomar template.

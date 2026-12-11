@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeLiang03102.bulk_formula_and_failure",
+  "solution_module": "Solution.Prove2MeLiang03102.bulk_formula_and_failure",
+  "theorem_names": [
+    "Prove2MeLiang03102.bulk_formula_and_failure"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.DNNProj.lemma_1",
+  "solution_module": "Solution.DNNProj.lemma_1",
+  "theorem_names": [
+    "DNNProj.lemma_1"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

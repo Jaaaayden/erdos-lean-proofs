@@ -11,6 +11,9 @@ and per namespace ErdosLeanProofs/<Namespace>/Defs.lean, the union of its entrie
 Definition text is copied once from the harness's proof file (a copy of the Formal Conjectures
 file), so Challenge and Defs match exactly. Challenge/, Solution/, comparator/ and
 ErdosLeanProofs/ are wiped and rewritten: don't edit them by hand.
+
+Entries with a `source` are statements from outside Formal Conjectures; `gen_external.py` writes
+their files, from definition modules kept under `sources/`.
 """
 import json
 import pathlib
@@ -19,6 +22,7 @@ import shutil
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import gen_external  # noqa: E402
 from catalog import load, mod_path  # noqa: E402
 
 FC_HEADER = """/-
@@ -165,7 +169,9 @@ def main(harness: pathlib.Path, out: pathlib.Path):
 
     namespaces = {}  # ns -> dict(pre, defs {name: text}, density set, header)
     for e in entries:
-        lines = (harness / e["harness_proof"]).read_text(encoding="utf-8").splitlines()
+        if e.get("source"):
+            continue  # not from Formal Conjectures: gen_external writes it below
+        lines =(harness / e["harness_proof"]).read_text(encoding="utf-8").splitlines()
         pre, ns = preamble(lines)
         assert ns == e["namespace"], f"{e['decl']}: harness file has namespace {ns}"
         defs = {d: def_text(lines, d) for d in e["defs"]}
@@ -259,6 +265,10 @@ end {ns}
             "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
         }, indent=2) + "\n")
 
+    ext_namespaces = gen_external.generate(harness, out, entries, fc["sources"], write)
+    clash = set(namespaces) & set(ext_namespaces)
+    assert not clash, f"namespaces used by both kinds of entry: {clash}"
+
     uses_density = any(n["density"] for n in namespaces.values())
     for ns, n in namespaces.items():
         dens_import = "public import ErdosLeanProofs.Density\n" if n["density"] else ""
@@ -292,7 +302,7 @@ public import Mathlib
 {density_block(DENSITY_ORDER)}""")
 
     mods = (["ErdosLeanProofs.Density"] if uses_density else []) + \
-        [f"ErdosLeanProofs.{ns}.Defs" for ns in namespaces] + [e["proof_mod"] for e in entries]
+        [f"ErdosLeanProofs.{ns}.Defs" for ns in [*namespaces, *ext_namespaces]] + [e["proof_mod"] for e in entries]
     write("ErdosLeanProofs.lean", "module\n\n" + "".join(f"public import {m}\n" for m in mods))
 
     write("Audit.lean", "module\n\n" + "".join(f"import {e['solution_mod']}\n" for e in entries)
@@ -301,15 +311,21 @@ public import Mathlib
 
     rows = ["| Problem | Declaration | Statement | Source | Statement checked | Earlier proof |",
             "|---|---|---|---|---|---|"]
+    lemma_rows = ["| Result | Declaration | Statement | Source | Statement checked | Earlier Lean proof |",
+                  "|---|---|---|---|---|---|"]
     for e in entries:
         p = e.get("prior")
-        rows.append(f"| [{e['problem_label']}]({e['problem_url']}) | `{e['decl']}` | {e['summary']} | "
-                    f"{e['source_short']} | {'yes (agent)' if e.get('review') else 'not yet'} | "
-                    + (f"[{p['repo']} #{p['pr']}]({p['url']}), {p['date']} |" if p else "none found |"))
+        (lemma_rows if e.get("source") else rows).append(
+            f"| [{e['problem_label']}]({e['problem_url']}) | `{e['decl']}` | {e['summary']} | "
+            f"{e['source_short']} | {'yes (agent)' if e.get('review') else 'not yet'} | "
+            + (f"[{p['repo']} #{p['pr']}]({p['url']}), {p['date']} |" if p else "none found |"))
     readme = (out / "README.md").read_text(encoding="utf-8")
     readme = replace_between(readme, "catalog", "\n".join(rows) + "\n")
+    readme = replace_between(readme, "lemmas", "\n".join(lemma_rows) + "\n")
+    held = [f"- `{e['decl']}` ({e['problem_label']}): {e['hold']}" for e in fc["held"]]
+    readme = replace_between(readme, "held", "\n".join(held or ["- none"]) + "\n")
     (out / "README.md").write_text(readme, encoding="utf-8", newline="\n")
-    print(f"wrote {len(entries)} entries in {len(namespaces)} namespaces to {out}")
+    print(f"wrote {len(entries)} entries in {len(namespaces) + len(ext_namespaces)} namespaces to {out}")
 
 
 if __name__ == "__main__":
