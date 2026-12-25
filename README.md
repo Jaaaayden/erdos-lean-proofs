@@ -133,6 +133,13 @@ the same time, and which came first is not known: `exact_attainment`, `unstable_
 `sharp_cut_bound` and `extremal_density`. A proof missing from this list may still exist: no
 single place records them all (see [Adding a proof](#adding-a-proof)).
 
+### Contributed statement
+
+[Formal Conjectures #8677](https://github.com/google-deepmind/formal-conjectures/pull/8677) (open)
+adds the solved range 1 < α < 2 of [Erdős problem 1184](https://www.erdosproblems.com/1184) as
+`erdos_1184.variants.alpha_lt_two`. It has a written derivation from known results and no Lean
+proof yet, so it is not in the table.
+
 ### Held back
 
 These are verified in the harness on Lean v4.33.1 but are not built here, for the reason given:
