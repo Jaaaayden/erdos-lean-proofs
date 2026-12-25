@@ -26,7 +26,7 @@ sources:
     relationship: independently-proves
     note: >-
       The Lean proof was written by an AI prover from the formal statement and its
-      definitions; the written proof was not supplied. It has not been compared step by step
+      definitions. The written proof was not supplied. It has not been compared step by step
       with the source's argument.
     author_endorsement: not-contacted
   - title: "Kai Liang, arXiv:2611.29198v1, Conjecture 4.3 and Definition 4.2"
@@ -77,7 +77,7 @@ automation:
         wall_time: "1 session, about 1 minute of model time, 6 tool calls"
         spend_usd: "subscription-based (about $0.16 at API prices)"
         hardware: "local machine (Lean in WSL), model via subscription"
-      prompting_notes: "The prompt gave the statement and its definitions; no informal proof or paper was supplied."
+      prompting_notes: "The prompt gave the statement and its definitions. No informal proof or paper was supplied."
     - method: agent
       models: ["Claude Fable 5.2 (claude-fable-5-2)"]
       framework: "Claude Code"

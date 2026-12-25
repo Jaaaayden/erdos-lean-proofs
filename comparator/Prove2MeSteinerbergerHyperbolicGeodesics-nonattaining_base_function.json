@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeSteinerbergerHyperbolicGeodesics.nonattaining_base_function",
+  "solution_module": "Solution.Prove2MeSteinerbergerHyperbolicGeodesics.nonattaining_base_function",
+  "theorem_names": [
+    "Prove2MeSteinerbergerHyperbolicGeodesics.nonattaining_base_function"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

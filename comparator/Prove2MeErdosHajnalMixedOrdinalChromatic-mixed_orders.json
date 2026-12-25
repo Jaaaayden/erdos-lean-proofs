@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeErdosHajnalMixedOrdinalChromatic.mixed_orders",
+  "solution_module": "Solution.Prove2MeErdosHajnalMixedOrdinalChromatic.mixed_orders",
+  "theorem_names": [
+    "Prove2MeErdosHajnalMixedOrdinalChromatic.mixed_orders"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

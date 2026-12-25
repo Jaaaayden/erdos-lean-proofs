@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeStackSortingPassCount.count_at_most_n_minus_five",
+  "solution_module": "Solution.Prove2MeStackSortingPassCount.count_at_most_n_minus_five",
+  "theorem_names": [
+    "Prove2MeStackSortingPassCount.count_at_most_n_minus_five"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

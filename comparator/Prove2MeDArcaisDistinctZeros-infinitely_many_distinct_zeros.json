@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeDArcaisDistinctZeros.infinitely_many_distinct_zeros",
+  "solution_module": "Solution.Prove2MeDArcaisDistinctZeros.infinitely_many_distinct_zeros",
+  "theorem_names": [
+    "Prove2MeDArcaisDistinctZeros.infinitely_many_distinct_zeros"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

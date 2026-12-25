@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeStableDominationThreshold.subcubic_barrier",
+  "solution_module": "Solution.Prove2MeStableDominationThreshold.subcubic_barrier",
+  "theorem_names": [
+    "Prove2MeStableDominationThreshold.subcubic_barrier"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

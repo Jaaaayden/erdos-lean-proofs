@@ -1,6 +1,6 @@
 /-
 Statement and definitions copied from the Prove2Me missions of solved-conjectures
-(https://github.com/1337isnot1337/solved-conjectures, integrations/prove2me at commit c55315795107a6066f6203446ec8d0b6c2398fc2).
+(https://github.com/1337isnot1337/solved-conjectures, integrations/prove2me at commit 1dc36524a2f8437779a91262b16cadeaba917b78).
 MIT License, Copyright (c) 2026 Repository contributors; the licence text is in
 third_party/solved-conjectures/LICENSE.
 -/

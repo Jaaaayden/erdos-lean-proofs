@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeBuilderBlockerGeneralPosition.both_starters",
+  "solution_module": "Solution.Prove2MeBuilderBlockerGeneralPosition.both_starters",
+  "theorem_names": [
+    "Prove2MeBuilderBlockerGeneralPosition.both_starters"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

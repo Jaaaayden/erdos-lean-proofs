@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeWangYangXiFixedIndexOscillation.fixed_index_oscillation",
+  "solution_module": "Solution.Prove2MeWangYangXiFixedIndexOscillation.fixed_index_oscillation",
+  "theorem_names": [
+    "Prove2MeWangYangXiFixedIndexOscillation.fixed_index_oscillation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

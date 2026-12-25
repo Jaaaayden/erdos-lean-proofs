@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeProjectiveRigidity.projective_equivalence",
+  "solution_module": "Solution.Prove2MeProjectiveRigidity.projective_equivalence",
+  "theorem_names": [
+    "Prove2MeProjectiveRigidity.projective_equivalence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

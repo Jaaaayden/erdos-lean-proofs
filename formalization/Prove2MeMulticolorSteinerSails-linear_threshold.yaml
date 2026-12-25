@@ -26,7 +26,7 @@ sources:
     relationship: independently-proves
     note: >-
       The Lean proof was written by an AI prover from the formal statement and its
-      definitions; the written proof was not supplied. It has not been compared step by step
+      definitions. The written proof was not supplied. It has not been compared step by step
       with the written proof.
     author_endorsement: not-contacted
   - title: "Granath, Gyárfás, Hardee, Watson and Wu, the multicolor sail question"
@@ -77,7 +77,7 @@ automation:
         wall_time: "1 session, about 9 minutes of model time, 42 tool calls"
         spend_usd: "subscription-based (about $1.49 at API prices)"
         hardware: "local machine (Lean in WSL), model via subscription"
-      prompting_notes: "The prompt gave the statement and its definitions; no informal proof or paper was supplied."
+      prompting_notes: "The prompt gave the statement and its definitions. No informal proof or paper was supplied."
     - method: agent
       models: ["Claude Fable 5.2 (claude-fable-5-2)"]
       framework: "Claude Code"

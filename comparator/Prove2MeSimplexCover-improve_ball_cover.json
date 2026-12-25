@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeSimplexCover.improve_ball_cover",
+  "solution_module": "Solution.Prove2MeSimplexCover.improve_ball_cover",
+  "theorem_names": [
+    "Prove2MeSimplexCover.improve_ball_cover"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

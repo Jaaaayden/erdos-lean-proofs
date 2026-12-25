@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeLiTinyGrowth.unbounded_quarter_power_ratio",
+  "solution_module": "Solution.Prove2MeLiTinyGrowth.unbounded_quarter_power_ratio",
+  "theorem_names": [
+    "Prove2MeLiTinyGrowth.unbounded_quarter_power_ratio"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

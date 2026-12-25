@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeSteinerbergerDelayPeriods.all_nonresonant_periods",
+  "solution_module": "Solution.Prove2MeSteinerbergerDelayPeriods.all_nonresonant_periods",
+  "theorem_names": [
+    "Prove2MeSteinerbergerDelayPeriods.all_nonresonant_periods"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

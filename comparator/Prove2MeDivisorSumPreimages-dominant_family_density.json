@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeDivisorSumPreimages.dominant_family_density",
+  "solution_module": "Solution.Prove2MeDivisorSumPreimages.dominant_family_density",
+  "theorem_names": [
+    "Prove2MeDivisorSumPreimages.dominant_family_density"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

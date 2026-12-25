@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MePermanentFace.cohesive_below_threshold",
+  "solution_module": "Solution.Prove2MePermanentFace.cohesive_below_threshold",
+  "theorem_names": [
+    "Prove2MePermanentFace.cohesive_below_threshold"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

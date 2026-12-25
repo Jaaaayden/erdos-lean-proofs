@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeErdosHajnalMixedOrdinalChromatic.pure_powers",
+  "solution_module": "Solution.Prove2MeErdosHajnalMixedOrdinalChromatic.pure_powers",
+  "theorem_names": [
+    "Prove2MeErdosHajnalMixedOrdinalChromatic.pure_powers"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

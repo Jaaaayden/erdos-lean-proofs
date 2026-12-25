@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeParasharRigidity.triangular",
+  "solution_module": "Solution.Prove2MeParasharRigidity.triangular",
+  "theorem_names": [
+    "Prove2MeParasharRigidity.triangular"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

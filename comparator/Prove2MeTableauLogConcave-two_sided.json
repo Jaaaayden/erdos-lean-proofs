@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeTableauLogConcave.two_sided",
+  "solution_module": "Solution.Prove2MeTableauLogConcave.two_sided",
+  "theorem_names": [
+    "Prove2MeTableauLogConcave.two_sided"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

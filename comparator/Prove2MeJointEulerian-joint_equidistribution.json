@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeJointEulerian.joint_equidistribution",
+  "solution_module": "Solution.Prove2MeJointEulerian.joint_equidistribution",
+  "theorem_names": [
+    "Prove2MeJointEulerian.joint_equidistribution"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

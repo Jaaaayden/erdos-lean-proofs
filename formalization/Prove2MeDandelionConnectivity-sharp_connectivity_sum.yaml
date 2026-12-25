@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Dandelion minimum among connected complementary pairs"
+  description: >-
+    A Lean proof of this statement: At every order n≥4 and for every simple graph G with
+    both G and its complement connected, the sum of second-smallest combinatorial Laplacian
+    eigenvalues is at least the sum for the n-vertex dandelion and its complement. Equality
+    holds exactly when G or its complement is a generalized dandelion. This covers every n ≥
+    4 and every graph G such that G and its complement are connected, which includes the
+    diameter-three case of Conjecture 2, with the equality case: equality holds exactly for
+    generalized dandelions and their complements. The sharp bound 2-√2 on the larger
+    connectivity is not part of the statement.
+  authors:
+    - "Jaaaayden"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaaaayden"
+
+classification:
+  arxiv: [math.CO, math.SP]
+  msc2020: [05C50, 15A42]
+
+sources:
+  - title: "Barrett–Evans–Hall–Kempton’s dandelion conjecture: written proof (solved-conjectures)"
+    type: "web page"
+    location: "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/barrett-evans-hall-kempton-dandelion/CONNECTED-EXTENSION.md"
+    relationship: independently-proves
+    note: >-
+      The Lean proof was written by an AI prover from the formal statement and its
+      definitions. The prover was also given the written proof. It has not been compared
+      step by step with the written proof.
+    author_endorsement: not-contacted
+  - title: "Barrett, Evans, Hall and Kempton, arXiv:2201.04225, Conjecture 2 and Lemma 4.2"
+    type: "paper"
+    location: "https://arxiv.org/pdf/2201.04225"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Barrett–Evans–Hall–Kempton’s dandelion conjecture"
+    type: "web page"
+    id: "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/barrett-evans-hall-kempton-dandelion"
+    location: "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/barrett-evans-hall-kempton-dandelion"
+    relationship: background
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/barrett-evans-hall-kempton-dandelion/goal.lean"
+    relationship: other
+    note: >-
+      solved-conjectures states Prove2MeDandelionConnectivity.sharp_connectivity_sum with a
+      sorry proof. This proof was merged there in pull request #2884
+      (https://github.com/1337isnot1337/solved-conjectures/pull/2884).
+      Challenge/Prove2MeDandelionConnectivity/sharp_connectivity_sum.lean copies that
+      statement and the definition modules it uses, with only their import lines removed.
+
+status:
+  scope: >-
+    Complete proof of the single compared theorem
+    Prove2MeDandelionConnectivity.sharp_connectivity_sum, exactly as stated in
+    solved-conjectures. Other statements about the same result are outside this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.6 (claude-opus-5-6)"]
+      framework: "harness-lean-verification, a private proving harness"
+      tool_setup: >-
+        The prover worked in 4 sessions of at most 45 minutes inside a workspace, through
+        the harness's tools only: a check tool that compiles its proof file as the grader
+        assembles it, a scratch tool for throwaway Lean code, a search over Mathlib names,
+        file tools for the workspace, and a Python tool in a sandbox without network access.
+        It had no shell and no web access. After each session the harness's verifier graded
+        the proof file: the locked statement, standard axioms only, and a kernel replay of
+        every new declaration in a separate process.
+      cost:
+        wall_time: "4 sessions, about 135 minutes of model time, 212 tool calls"
+        spend_usd: "subscription-based (about $18.38 at API prices)"
+        hardware: "Lean on a local machine and a remote server, model via subscription"
+      prompting_notes: "The prompt gave the statement and its definitions. The source's written proof was supplied as a file; no paper was."
+    - method: agent
+      models: ["Claude Opus 5.6 (claude-opus-5-6)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the accepted proof from the harness's toolchain (Lean v4.33.1) to Lean
+        v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
+      prompting_notes: "The human asked for the verified proofs to be added to this repository."
+  spend_usd: "subscription-based"
+  notes: >-
+    A human chose the statement sources, ran the harness and requested this packaging. No
+    human wrote proof code.
+
+fidelity:
+  divergences: >-
+    This covers every n ≥ 4 and every graph G such that G and its complement are connected,
+    which includes the diameter-three case of Conjecture 2, with the equality case: equality
+    holds exactly for generalized dandelions and their complements. The sharp bound 2-√2 on
+    the larger connectivity is not part of the statement.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "a separate Claude Opus agent"
+  notes: >-
+    Automated checks: the harness verifier, a kernel replay, a re-check, the checker of
+    solved-conjectures, and this repository's build and Comparator run. A separate AI agent
+    compared the Lean statement and its definitions with the mission text and the source.
+    The maintainer of solved-conjectures merged the proof after their own check against the
+    mission statement. No human has reviewed it for this repository yet.
+
+alignment:
+  namespace: Prove2MeDandelionConnectivity
+  statements:
+    - source: "At every order n≥4 and for every simple graph G with both G and its complement connected, the sum of second-smallest combinatorial Laplacian eigenvalues is at least the sum for the n-vertex dandelion and its complement. Equality holds exactly when G or its complement is a generalized dandelion."
+      lean: Prove2MeDandelionConnectivity.sharp_connectivity_sum
+      module: Solution.Prove2MeDandelionConnectivity.sharp_connectivity_sum
+      status: proved
+      note: "Statement and definitions as in solved-conjectures; see Challenge/Prove2MeDandelionConnectivity/sharp_connectivity_sum.lean."
+
+acknowledgements: >-
+  solved-conjectures (statements and definitions, MIT); Mathlib; the Palomar template.

@@ -9,10 +9,14 @@ For every catalog entry with a `source` (held ones included):
     whitespace.
 Needs network access to raw.githubusercontent.com. Exits 1 on any difference.
 """
+import concurrent.futures
+import functools
 import pathlib
 import re
 import sys
+import time
 import tomllib
+import urllib.error
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -20,11 +24,26 @@ from catalog import mod_path  # noqa: E402
 from gen_external import parts  # noqa: E402
 
 
-def fetch(src, rel):
+def raw_url(src, rel):
     repo = src["url"].removeprefix("https://github.com/")
-    url = f"https://raw.githubusercontent.com/{repo}/{src['commit']}/{src['prefix']}/{rel}"
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "check-sources"}), timeout=60) as r:
-        return r.read().decode("utf-8").replace("\r\n", "\n")
+    return f"https://raw.githubusercontent.com/{repo}/{src['commit']}/{src['prefix']}/{rel}"
+
+
+@functools.cache
+def download(url):
+    """The file at `url`; the server's own errors (5xx) and dropped connections are retried."""
+    for wait in (1, 3, 9, 20, 40, None):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "check-sources"}), timeout=60) as r:
+                return r.read().decode("utf-8").replace("\r\n", "\n")
+        except (urllib.error.URLError, TimeoutError) as error:
+            if wait is None or getattr(error, "code", 500) < 500:
+                raise
+            time.sleep(wait)
+
+
+def fetch(src, rel):
+    return download(raw_url(src, rel))
 
 
 def code(text):
@@ -40,6 +59,10 @@ def squash(text):
 
 def main(harness: pathlib.Path, out: pathlib.Path):
     data = tomllib.loads((out / "catalog.toml").read_text(encoding="utf-8"))
+    external = [(data["sources"][e["source"]], e) for e in data["entry"] if e.get("source")]
+    urls = {raw_url(s, rel) for s, e in external for rel in [*map(mod_path, e["def_modules"]), e["statement_file"]]}
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        list(pool.map(download, urls))  # fills the cache; an error is raised here
     bad, seen = 0, set()
     for e in data["entry"]:
         if not e.get("source"):

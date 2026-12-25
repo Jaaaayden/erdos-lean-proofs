@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeLargestTerminalAvoidance.explicit_leading_term",
+  "solution_module": "Solution.Prove2MeLargestTerminalAvoidance.explicit_leading_term",
+  "theorem_names": [
+    "Prove2MeLargestTerminalAvoidance.explicit_leading_term"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

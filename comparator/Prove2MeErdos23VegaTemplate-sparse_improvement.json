@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeErdos23VegaTemplate.sparse_improvement",
+  "solution_module": "Solution.Prove2MeErdos23VegaTemplate.sparse_improvement",
+  "theorem_names": [
+    "Prove2MeErdos23VegaTemplate.sparse_improvement"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

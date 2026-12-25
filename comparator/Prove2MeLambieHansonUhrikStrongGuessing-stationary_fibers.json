@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeLambieHansonUhrikStrongGuessing.stationary_fibers",
+  "solution_module": "Solution.Prove2MeLambieHansonUhrikStrongGuessing.stationary_fibers",
+  "theorem_names": [
+    "Prove2MeLambieHansonUhrikStrongGuessing.stationary_fibers"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

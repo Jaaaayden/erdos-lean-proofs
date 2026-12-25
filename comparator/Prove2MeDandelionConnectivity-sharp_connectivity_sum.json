@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeDandelionConnectivity.sharp_connectivity_sum",
+  "solution_module": "Solution.Prove2MeDandelionConnectivity.sharp_connectivity_sum",
+  "theorem_names": [
+    "Prove2MeDandelionConnectivity.sharp_connectivity_sum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

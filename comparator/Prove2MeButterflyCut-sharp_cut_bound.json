@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeButterflyCut.sharp_cut_bound",
+  "solution_module": "Solution.Prove2MeButterflyCut.sharp_cut_bound",
+  "theorem_names": [
+    "Prove2MeButterflyCut.sharp_cut_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeSoukupInducedMatchingShortOrders.induced_matching",
+  "solution_module": "Solution.Prove2MeSoukupInducedMatchingShortOrders.induced_matching",
+  "theorem_names": [
+    "Prove2MeSoukupInducedMatchingShortOrders.induced_matching"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

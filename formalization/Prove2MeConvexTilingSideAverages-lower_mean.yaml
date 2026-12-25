@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lower average at most six and infinitely many low-sided polygons"
+  description: >-
+    A Lean proof of this statement: For every such tiling, arbitrarily large centered disks
+    have average geometric side count at most 6+ε for each ε>0. Every tile has finitely many
+    extreme vertices, and infinitely many tiles have at most six geometric sides. This is
+    the lower limit for geometric sides. Lángi and Wang count edges split at junctions,
+    which can be more, so the statement is weaker than their question.
+  authors:
+    - "Jaaaayden"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaaaayden"
+
+classification:
+  arxiv: [math.MG]
+  msc2020: [52C20, 52A10]
+
+sources:
+  - title: "Lángi–Wang’s disk-average question for convex tilings: written proof (solved-conjectures)"
+    type: "web page"
+    location: "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/langi-wang-convex-tiling/PROOF.md"
+    relationship: independently-proves
+    note: >-
+      The Lean proof was written by an AI prover from the formal statement and its
+      definitions. The prover was also given the written proof. It has not been compared
+      step by step with the written proof.
+    author_endorsement: not-contacted
+  - title: "Lángi and Wang, The Honeycomb Conjecture in Normed Planes and an Alpha-Convex Variant of a Theorem of Dowker, journal Question 5.1, arXiv v4 Question 5.6"
+    type: "paper"
+    location: "https://arxiv.org/pdf/2406.10622v4"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Lángi–Wang’s disk-average question for convex tilings"
+    type: "web page"
+    id: "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/langi-wang-convex-tiling"
+    location: "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/langi-wang-convex-tiling"
+    relationship: background
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/langi-wang-convex-tiling/goal.lean"
+    relationship: other
+    note: >-
+      solved-conjectures states Prove2MeConvexTilingSideAverages.lower_mean with a sorry
+      proof. This proof was merged there in pull request #2860
+      (https://github.com/1337isnot1337/solved-conjectures/pull/2860).
+      Challenge/Prove2MeConvexTilingSideAverages/lower_mean.lean copies that statement and
+      the definition modules it uses, with only their import lines removed.
+
+status:
+  scope: >-
+    Complete proof of the single compared theorem
+    Prove2MeConvexTilingSideAverages.lower_mean, exactly as stated in solved-conjectures.
+    Other statements about the same result are outside this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.6 (claude-opus-5-6)"]
+      framework: "harness-lean-verification, a private proving harness"
+      tool_setup: >-
+        The prover worked in one session of at most 45 minutes inside a workspace, through
+        the harness's tools only: a check tool that compiles its proof file as the grader
+        assembles it, a scratch tool for throwaway Lean code, a search over Mathlib names,
+        file tools for the workspace, and a Python tool in a sandbox without network access.
+        It had no shell and no web access. After each session the harness's verifier graded
+        the proof file: the locked statement, standard axioms only, and a kernel replay of
+        every new declaration in a separate process.
+      cost:
+        wall_time: "1 session, about 6 minutes of model time, 15 tool calls"
+        spend_usd: "subscription-based (about $1.28 at API prices)"
+        hardware: "Lean on a local machine and a remote server, model via subscription"
+      prompting_notes: "The prompt gave the statement and its definitions. The source's written proof was supplied as a file; no paper was."
+    - method: agent
+      models: ["Claude Opus 5.6 (claude-opus-5-6)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the accepted proof from the harness's toolchain (Lean v4.33.1) to Lean
+        v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
+      prompting_notes: "The human asked for the verified proofs to be added to this repository."
+  spend_usd: "subscription-based"
+  notes: >-
+    A human chose the statement sources, ran the harness and requested this packaging. No
+    human wrote proof code.
+
+fidelity:
+  divergences: >-
+    This is the lower limit for geometric sides. Lángi and Wang count edges split at
+    junctions, which can be more, so the statement is weaker than their question.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "a separate Claude Opus agent"
+  notes: >-
+    Automated checks: the harness verifier, a kernel replay, a re-check, the checker of
+    solved-conjectures, and this repository's build and Comparator run. A separate AI agent
+    compared the Lean statement and its definitions with the mission text and the source.
+    The maintainer of solved-conjectures merged the proof after their own check against the
+    mission statement. No human has reviewed it for this repository yet.
+
+alignment:
+  namespace: Prove2MeConvexTilingSideAverages
+  statements:
+    - source: "For every such tiling, arbitrarily large centered disks have average geometric side count at most 6+ε for each ε>0. Every tile has finitely many extreme vertices, and infinitely many tiles have at most six geometric sides."
+      lean: Prove2MeConvexTilingSideAverages.lower_mean
+      module: Solution.Prove2MeConvexTilingSideAverages.lower_mean
+      status: proved
+      note: "Statement and definitions as in solved-conjectures; see Challenge/Prove2MeConvexTilingSideAverages/lower_mean.lean."
+
+acknowledgements: >-
+  solved-conjectures (statements and definitions, MIT); Mathlib; the Palomar template.

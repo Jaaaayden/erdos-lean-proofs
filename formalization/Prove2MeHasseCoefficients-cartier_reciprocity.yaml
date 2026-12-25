@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Coefficient reciprocity in the genus-two family of Bogo and Li"
+  description: >-
+    A Lean proof of this statement: In prime characteristic p other than 2 or 17, let cₖ be
+    the coefficient of Xᵏ in the family quintic raised to (p−1)/2. Its coefficients in the
+    parameter are symmetric about degree (5(p−1)/2−k)/2 and vanish beyond twice this degree.
+    This is the scaling symmetry of the coefficients of f^((p−1)/2). It is elementary, and
+    the hypotheses on p and u are not used. Hasse invariants and the conjecture itself are
+    not part of the statement.
+  authors:
+    - "Jaaaayden"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaaaayden"
+
+classification:
+  arxiv: [math.NT, math.AG]
+  msc2020: [11G20, 14H40]
+
+sources:
+  - title: "Bogo–Li’s self-reciprocity conjecture for partial Hasse polynomials of Π₁₇: written proof (solved-conjectures)"
+    type: "web page"
+    location: "https://github.com/1337isnot1337/solved-conjectures/blob/560269ba4213a56063f21a89806e8ffb75ffd936/results/bogo-li-pi17-partial-hasse/PROOF.md"
+    relationship: independently-proves
+    note: >-
+      The Lean proof was written by an AI prover from the formal statement and its
+      definitions. The prover was also given the written proof. It has not been compared
+      step by step with the written proof.
+    author_endorsement: not-contacted
+  - title: "Bogo and Li, Section 5.3"
+    type: "paper"
+    location: "https://arxiv.org/abs/2601.16944"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Bogo–Li’s self-reciprocity conjecture for partial Hasse polynomials of Π₁₇"
+    type: "web page"
+    id: "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/bogo-li-pi17-partial-hasse"
+    location: "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/bogo-li-pi17-partial-hasse"
+    relationship: background
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/bogo-li-pi17-partial-hasse/goal.lean"
+    relationship: other
+    note: >-
+      solved-conjectures states Prove2MeHasseCoefficients.cartier_reciprocity with a sorry
+      proof. This proof was merged there in pull request #2880
+      (https://github.com/1337isnot1337/solved-conjectures/pull/2880).
+      Challenge/Prove2MeHasseCoefficients/cartier_reciprocity.lean copies that statement and
+      the definition modules it uses, with only their import lines removed.
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/96322"
+    relationship: independent
+    note: >-
+      An earlier Lean proof, 2026-11-30, in lefttosolve2/open-math-agents. Marcus Buffett's
+      Lean proof of the same symmetry, for the normalized Cartier–Manin entries.
+
+status:
+  scope: >-
+    Complete proof of the single compared theorem
+    Prove2MeHasseCoefficients.cartier_reciprocity, exactly as stated in solved-conjectures.
+    Other statements about the same result are outside this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.6 (claude-opus-5-6)", "Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "harness-lean-verification, a private proving harness"
+      tool_setup: >-
+        The prover worked in one session of at most 45 minutes inside a workspace, through
+        the harness's tools only: a check tool that compiles its proof file as the grader
+        assembles it, a scratch tool for throwaway Lean code, a search over Mathlib names,
+        file tools for the workspace, and a Python tool in a sandbox without network access.
+        It had no shell and no web access. After each session the harness's verifier graded
+        the proof file: the locked statement, standard axioms only, and a kernel replay of
+        every new declaration in a separate process.
+      cost:
+        wall_time: "1 session, about 4 minutes of model time, 13 tool calls"
+        spend_usd: "subscription-based (about $0.56 at API prices)"
+        hardware: "Lean on a local machine and a remote server, model via subscription"
+      prompting_notes: "The prompt gave the statement and its definitions. The source's written proof was supplied as a file; no paper was."
+    - method: agent
+      models: ["Claude Opus 5.6 (claude-opus-5-6)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the accepted proof from the harness's toolchain (Lean v4.33.1) to Lean
+        v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
+      prompting_notes: "The human asked for the verified proofs to be added to this repository."
+  spend_usd: "subscription-based"
+  notes: >-
+    A human chose the statement sources, ran the harness and requested this packaging. No
+    human wrote proof code.
+
+fidelity:
+  divergences: >-
+    This is the scaling symmetry of the coefficients of f^((p−1)/2). It is elementary, and
+    the hypotheses on p and u are not used. Hasse invariants and the conjecture itself are
+    not part of the statement.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "a separate Claude Opus agent"
+  notes: >-
+    Automated checks: the harness verifier, a kernel replay, a re-check, the checker of
+    solved-conjectures, and this repository's build and Comparator run. A separate AI agent
+    compared the Lean statement and its definitions with the mission text and the source.
+    The maintainer of solved-conjectures merged the proof after their own check against the
+    mission statement. No human has reviewed it for this repository yet.
+
+alignment:
+  namespace: Prove2MeHasseCoefficients
+  statements:
+    - source: "In prime characteristic p other than 2 or 17, let cₖ be the coefficient of Xᵏ in the family quintic raised to (p−1)/2. Its coefficients in the parameter are symmetric about degree (5(p−1)/2−k)/2 and vanish beyond twice this degree."
+      lean: Prove2MeHasseCoefficients.cartier_reciprocity
+      module: Solution.Prove2MeHasseCoefficients.cartier_reciprocity
+      status: proved
+      note: "Statement and definitions as in solved-conjectures; see Challenge/Prove2MeHasseCoefficients/cartier_reciprocity.lean."
+
+acknowledgements: >-
+  solved-conjectures (statements and definitions, MIT); Mathlib; the Palomar template.

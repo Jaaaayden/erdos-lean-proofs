@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeFractionalGrid.exact_fractional_value",
+  "solution_module": "Solution.Prove2MeFractionalGrid.exact_fractional_value",
+  "theorem_names": [
+    "Prove2MeFractionalGrid.exact_fractional_value"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

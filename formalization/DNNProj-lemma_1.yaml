@@ -30,7 +30,7 @@ sources:
     relationship: independently-proves
     note: >-
       The Lean proof was written by an AI prover from the formal statement and its
-      definitions; the written proof was not supplied. It has not been compared step by step
+      definitions. The written proof was not supplied. It has not been compared step by step
       with the paper's proof.
     author_endorsement: not-contacted
   - title: "DNNProj.lemma_1 on prove2.me"
@@ -73,7 +73,7 @@ automation:
         wall_time: "1 session, about 3 minutes of model time, 24 tool calls"
         spend_usd: "subscription-based (about $0.65 at API prices)"
         hardware: "local machine (Lean in WSL), model via subscription"
-      prompting_notes: "The prompt gave the statement and its definitions; no informal proof or paper was supplied."
+      prompting_notes: "The prompt gave the statement and its definitions. No informal proof or paper was supplied."
     - method: agent
       models: ["Claude Fable 5.2 (claude-fable-5-2)"]
       framework: "Claude Code"

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeRandomSumsetAP.fixed_lengths",
+  "solution_module": "Solution.Prove2MeRandomSumsetAP.fixed_lengths",
+  "theorem_names": [
+    "Prove2MeRandomSumsetAP.fixed_lengths"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

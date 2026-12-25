@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hall ratio at most 4+ε with growing vector chromatic number"
+  description: >-
+    A Lean proof of this statement: There is an absolute c>0 so that for each ε>0 and all
+    sufficiently large n, some graph on at most n vertices has Hall ratio at most 4+ε and
+    has no vector t-coloring for any 1<t<c√log log n. This is the finite separation of Hall
+    ratio and vector chromatic number, not the 1982 independence question. It is a side
+    statement of its Prove2Me mission, not the goal.
+  authors:
+    - "Jaaaayden"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaaaayden"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C15, 05C72]
+
+sources:
+  - title: "Erdős–Hajnal–Szemerédi independence-ratio problem: written proof (solved-conjectures)"
+    type: "web page"
+    location: "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/erdos-hajnal-szemeredi-independence/PROOF.md"
+    relationship: independently-proves
+    note: >-
+      The Lean proof was written by an AI prover from the formal statement and its
+      definitions. The prover was also given the written proof. It has not been compared
+      step by step with the written proof.
+    author_endorsement: not-contacted
+  - title: "Erdős–Hajnal–Szemerédi, independence-ratio problem and the vector-coloring strengthening"
+    type: "paper"
+    location: "https://users.renyi.hu/~p_erdos/1982-11.pdf"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Erdős–Hajnal–Szemerédi independence-ratio problem"
+    type: "web page"
+    id: "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/erdos-hajnal-szemeredi-independence"
+    location: "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/erdos-hajnal-szemeredi-independence"
+    relationship: background
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/erdos-hajnal-szemeredi-independence/hall-separation.lean"
+    relationship: other
+    note: >-
+      solved-conjectures states Prove2MeErdosHajnalVectorColoring.hall_separation with a
+      sorry proof. This proof was merged there in pull request #2860
+      (https://github.com/1337isnot1337/solved-conjectures/pull/2860).
+      Challenge/Prove2MeErdosHajnalVectorColoring/hall_separation.lean copies that statement
+      and the definition modules it uses, with only their import lines removed.
+
+status:
+  scope: >-
+    Complete proof of the single compared theorem
+    Prove2MeErdosHajnalVectorColoring.hall_separation, exactly as stated in
+    solved-conjectures. Other statements about the same result are outside this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.6 (claude-opus-5-6)"]
+      framework: "harness-lean-verification, a private proving harness"
+      tool_setup: >-
+        The prover worked in one session of at most 45 minutes inside a workspace, through
+        the harness's tools only: a check tool that compiles its proof file as the grader
+        assembles it, a scratch tool for throwaway Lean code, a search over Mathlib names,
+        file tools for the workspace, and a Python tool in a sandbox without network access.
+        It had no shell and no web access. After each session the harness's verifier graded
+        the proof file: the locked statement, standard axioms only, and a kernel replay of
+        every new declaration in a separate process.
+      cost:
+        wall_time: "1 session, about 17 minutes of model time, 28 tool calls"
+        spend_usd: "subscription-based (about $3.81 at API prices)"
+        hardware: "Lean on a local machine and a remote server, model via subscription"
+      prompting_notes: "The prompt gave the statement and its definitions. The source's written proof was supplied as a file; no paper was."
+    - method: agent
+      models: ["Claude Opus 5.6 (claude-opus-5-6)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the accepted proof from the harness's toolchain (Lean v4.33.1) to Lean
+        v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
+      prompting_notes: "The human asked for the verified proofs to be added to this repository."
+  spend_usd: "subscription-based"
+  notes: >-
+    A human chose the statement sources, ran the harness and requested this packaging. No
+    human wrote proof code.
+
+fidelity:
+  divergences: >-
+    This is the finite separation of Hall ratio and vector chromatic number, not the 1982
+    independence question.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "a separate Claude Opus agent"
+  notes: >-
+    Automated checks: the harness verifier, a kernel replay, a re-check, the checker of
+    solved-conjectures, and this repository's build and Comparator run. A separate AI agent
+    compared the Lean statement and its definitions with the mission text and the source.
+    The maintainer of solved-conjectures merged the proof after their own check against the
+    mission statement. No human has reviewed it for this repository yet.
+
+alignment:
+  namespace: Prove2MeErdosHajnalVectorColoring
+  statements:
+    - source: "There is an absolute c>0 so that for each ε>0 and all sufficiently large n, some graph on at most n vertices has Hall ratio at most 4+ε and has no vector t-coloring for any 1<t<c√log log n."
+      lean: Prove2MeErdosHajnalVectorColoring.hall_separation
+      module: Solution.Prove2MeErdosHajnalVectorColoring.hall_separation
+      status: proved
+      note: "Statement and definitions as in solved-conjectures; see Challenge/Prove2MeErdosHajnalVectorColoring/hall_separation.lean."
+
+acknowledgements: >-
+  solved-conjectures (statements and definitions, MIT); Mathlib; the Palomar template.

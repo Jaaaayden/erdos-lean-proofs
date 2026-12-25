@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeConvexTilingSideAverages.lower_mean",
+  "solution_module": "Solution.Prove2MeConvexTilingSideAverages.lower_mean",
+  "theorem_names": [
+    "Prove2MeConvexTilingSideAverages.lower_mean"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
