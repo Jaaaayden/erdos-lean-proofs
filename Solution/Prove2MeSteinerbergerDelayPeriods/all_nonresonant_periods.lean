@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeSteinerbergerDelayPeriods.all_nonresonant_periods
+public import LeanResearchProofs.Prove2MeSteinerbergerDelayPeriods.all_nonresonant_periods
 
 /-!
 # Proved: Smooth counterexamples at every nonresonant period

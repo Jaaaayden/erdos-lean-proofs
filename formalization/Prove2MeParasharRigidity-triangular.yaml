@@ -54,6 +54,11 @@ related_formalizations:
       (https://github.com/1337isnot1337/solved-conjectures/pull/2880).
       Challenge/Prove2MeParasharRigidity/triangular.lean copies that statement and the
       definition modules it uses, with only their import lines removed.
+  - id: "https://prove2.me/theorems/1056f7c6-f3b3-5788-9e68-591be63810b8"
+    relationship: independent
+    note: >-
+      An earlier Lean proof, 2026-12-23, in Prove2Me. Submitted there by vincentmele and
+      accepted hours before this proof was finished.
 
 status:
   scope: >-

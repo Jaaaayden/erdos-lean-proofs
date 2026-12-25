@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeParasharRigidity.triangular
+public import LeanResearchProofs.Prove2MeParasharRigidity.triangular
 
 /-!
 # Proved: Two triangular rigidity statements for regular principal series

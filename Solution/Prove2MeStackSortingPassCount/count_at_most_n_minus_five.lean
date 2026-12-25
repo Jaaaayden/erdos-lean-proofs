@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeStackSortingPassCount.count_at_most_n_minus_five
+public import LeanResearchProofs.Prove2MeStackSortingPassCount.count_at_most_n_minus_five
 
 /-!
 # Proved: Exact formula at every order n≥8

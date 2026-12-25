@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeMulticolorSteinerSails.random_steiner_density
+public import LeanResearchProofs.Prove2MeMulticolorSteinerSails.random_steiner_density
 
 /-!
 # Proved: All colorings and all dense vertex subsets simultaneously

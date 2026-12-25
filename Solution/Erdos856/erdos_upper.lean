@@ -7,7 +7,7 @@ Definitions copied from Formal Conjectures (Apache-2.0).
 -/
 module
 
-public import ErdosLeanProofs.Erdos856.erdos_upper
+public import LeanResearchProofs.Erdos856.erdos_upper
 
 /-!
 # Proved: Erdős Problem 856: Erdős's upper bound for lcm-pattern-free harmonic sums

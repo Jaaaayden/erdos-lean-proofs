@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeHasseCoefficients.cartier_reciprocity
+public import LeanResearchProofs.Prove2MeHasseCoefficients.cartier_reciprocity
 
 /-!
 # Proved: Coefficient reciprocity in the genus-two family of Bogo and Li

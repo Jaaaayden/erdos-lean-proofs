@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeFractionalGrid.exact_fractional_value
+public import LeanResearchProofs.Prove2MeFractionalGrid.exact_fractional_value
 
 /-!
 # Proved: Exact square-grid value with the source parity thresholds

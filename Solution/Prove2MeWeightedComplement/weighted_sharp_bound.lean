@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeWeightedComplement.weighted_sharp_bound
+public import LeanResearchProofs.Prove2MeWeightedComplement.weighted_sharp_bound
 
 /-!
 # Proved: Sharp weighted inequality and classification below one

@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeStableDominationThreshold.subcubic_barrier
+public import LeanResearchProofs.Prove2MeStableDominationThreshold.subcubic_barrier
 
 /-!
 # Proved: Linear recourse at a fixed tolerance on bipartite subcubic inputs

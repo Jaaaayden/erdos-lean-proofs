@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 def proof_size(config: pathlib.Path) -> int:
     module = json.loads(config.read_text(encoding="utf-8"))["solution_module"]
-    return (ROOT / (module.replace("Solution.", "ErdosLeanProofs.", 1).replace(".", "/") + ".lean")).stat().st_size
+    return (ROOT / (module.replace("Solution.", "LeanResearchProofs.", 1).replace(".", "/") + ".lean")).stat().st_size
 
 
 def shard(index: int, of: int) -> list[pathlib.Path]:

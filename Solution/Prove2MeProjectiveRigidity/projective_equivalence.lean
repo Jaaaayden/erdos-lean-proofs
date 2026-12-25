@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeProjectiveRigidity.projective_equivalence
+public import LeanResearchProofs.Prove2MeProjectiveRigidity.projective_equivalence
 
 /-!
 # Proved: Projectivity from equality of all finite order-type laws

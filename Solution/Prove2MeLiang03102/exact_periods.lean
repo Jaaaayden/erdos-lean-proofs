@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeLiang03102.exact_periods
+public import LeanResearchProofs.Prove2MeLiang03102.exact_periods
 
 /-!
 # Proved: Liang's 0.3102 slice with one heap fixed at two: least periods 4 and 5

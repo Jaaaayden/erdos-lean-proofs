@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeIntervalRieszCapacityRatios.sharp_ratio
+public import LeanResearchProofs.Prove2MeIntervalRieszCapacityRatios.sharp_ratio
 
 /-!
 # Proved: The full one-dimensional range and both equality cases

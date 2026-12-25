@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeWangYangXiFixedIndexOscillation.fixed_index_oscillation
+public import LeanResearchProofs.Prove2MeWangYangXiFixedIndexOscillation.fixed_index_oscillation
 
 /-!
 # Proved: Infinite occurrences of each strict sign at every coefficient index

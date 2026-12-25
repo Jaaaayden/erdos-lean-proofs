@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeBraunBrueggeMatching.sharp_matching_bound
+public import LeanResearchProofs.Prove2MeBraunBrueggeMatching.sharp_matching_bound
 
 /-!
 # Proved: Bound and equality at the exact maximum matching size

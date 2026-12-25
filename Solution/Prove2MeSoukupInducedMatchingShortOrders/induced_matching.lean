@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeSoukupInducedMatchingShortOrders.induced_matching
+public import LeanResearchProofs.Prove2MeSoukupInducedMatchingShortOrders.induced_matching
 
 /-!
 # Proved: Every countable edge coloring contains an induced monochromatic infinite matching

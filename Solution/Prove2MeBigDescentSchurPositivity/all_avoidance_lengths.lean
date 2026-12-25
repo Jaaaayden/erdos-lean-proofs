@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeBigDescentSchurPositivity.all_avoidance_lengths
+public import LeanResearchProofs.Prove2MeBigDescentSchurPositivity.all_avoidance_lengths
 
 /-!
 # Proved: Nonnegative Schur expansion stable in the number of variables

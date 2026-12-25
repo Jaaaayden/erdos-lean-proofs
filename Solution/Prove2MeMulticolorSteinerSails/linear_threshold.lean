@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeMulticolorSteinerSails.linear_threshold
+public import LeanResearchProofs.Prove2MeMulticolorSteinerSails.linear_threshold
 
 /-!
 # Proved: Sail-free t-coloured linear triple systems: n ≤ C · a^(2 − 2^(−t))

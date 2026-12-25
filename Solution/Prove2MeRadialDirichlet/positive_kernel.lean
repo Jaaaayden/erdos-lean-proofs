@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeRadialDirichlet.positive_kernel
+public import LeanResearchProofs.Prove2MeRadialDirichlet.positive_kernel
 
 /-!
 # Proved: Strict positivity for all positive radii and the continuous value at zero

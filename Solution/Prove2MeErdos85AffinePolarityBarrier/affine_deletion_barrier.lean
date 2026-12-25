@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeErdos85AffinePolarityBarrier.affine_deletion_barrier
+public import LeanResearchProofs.Prove2MeErdos85AffinePolarityBarrier.affine_deletion_barrier
 
 /-!
 # Proved: Every regular four-cycle-free graph requires superlinear deletion distance

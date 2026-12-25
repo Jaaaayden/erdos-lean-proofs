@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeLambieHansonUhrikStrongGuessing.stationary_fibers
+public import LeanResearchProofs.Prove2MeLambieHansonUhrikStrongGuessing.stationary_fibers
 
 /-!
 # Proved: A single ladder system works for every bounded-parameter sequence and coloring

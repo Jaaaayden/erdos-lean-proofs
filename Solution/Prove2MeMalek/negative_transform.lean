@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeMalek.negative_transform
+public import LeanResearchProofs.Prove2MeMalek.negative_transform
 
 /-!
 # Proved: All-degree inequality for the negative endpoint transform

@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeTableauLogConcave.two_sided
+public import LeanResearchProofs.Prove2MeTableauLogConcave.two_sided
 
 /-!
 # Proved: How often do tableau counts fail log-concavity?

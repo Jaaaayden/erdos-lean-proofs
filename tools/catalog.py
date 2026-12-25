@@ -34,8 +34,8 @@ def load(root: pathlib.Path):
         seen[key] = decl
         e["challenge_mod"] = f"Challenge.{ns}.{last}"
         e["solution_mod"] = f"Solution.{ns}.{last}"
-        e["proof_mod"] = f"ErdosLeanProofs.{ns}.{last}"
-        e["defs_mod"] = f"ErdosLeanProofs.{ns}.Defs"
+        e["proof_mod"] = f"LeanResearchProofs.{ns}.{last}"
+        e["defs_mod"] = f"LeanResearchProofs.{ns}.Defs"
         e["stem"] = f"{ns.replace('.', '-')}-{last}"
         e.setdefault("port_fixes", [])
         e.setdefault("density", [])

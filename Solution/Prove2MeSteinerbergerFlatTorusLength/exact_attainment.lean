@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeSteinerbergerFlatTorusLength.exact_attainment
+public import LeanResearchProofs.Prove2MeSteinerbergerFlatTorusLength.exact_attainment
 
 /-!
 # Proved: Attainment for every continuous periodic function

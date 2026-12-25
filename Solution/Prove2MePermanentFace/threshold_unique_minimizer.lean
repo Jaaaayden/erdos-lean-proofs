@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MePermanentFace.threshold_unique_minimizer
+public import LeanResearchProofs.Prove2MePermanentFace.threshold_unique_minimizer
 
 /-!
 # Proved: Unique permanent minimizer at and above the threshold

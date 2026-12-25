@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeHanSphericalHarmonics.simultaneous_bases
+public import LeanResearchProofs.Prove2MeHanSphericalHarmonics.simultaneous_bases
 
 /-!
 # Proved: Simultaneous strong norm growth for a single choice of bases

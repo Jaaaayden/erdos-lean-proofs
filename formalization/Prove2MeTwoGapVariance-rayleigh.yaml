@@ -52,6 +52,11 @@ related_formalizations:
       (https://github.com/1337isnot1337/solved-conjectures/pull/2880).
       Challenge/Prove2MeTwoGapVariance/rayleigh.lean copies that statement and the
       definition modules it uses, with only their import lines removed.
+  - id: "https://prove2.me/theorems/724a6e0e-ff7c-5685-8b2d-a2d7161dba96"
+    relationship: independent
+    note: >-
+      An earlier Lean proof, 2026-12-23, in Prove2Me. Submitted there by vincentmele and
+      accepted hours before this proof was finished.
 
 status:
   scope: >-

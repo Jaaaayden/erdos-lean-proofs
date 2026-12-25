@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeErdosHajnalVectorColoring.hall_separation
+public import LeanResearchProofs.Prove2MeErdosHajnalVectorColoring.hall_separation
 
 /-!
 # Proved: Hall ratio at most 4+ε with growing vector chromatic number

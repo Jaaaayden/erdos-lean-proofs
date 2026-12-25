@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeTwinDeficit.sharp_deficit
+public import LeanResearchProofs.Prove2MeTwinDeficit.sharp_deficit
 
 /-!
 # Proved: Sharp Turán deficits for twin-free saturated graphs
