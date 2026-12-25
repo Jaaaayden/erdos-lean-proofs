@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeMatrixRingRecognition.recognition",
+  "solution_module": "Solution.Prove2MeMatrixRingRecognition.recognition",
+  "theorem_names": [
+    "Prove2MeMatrixRingRecognition.recognition"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

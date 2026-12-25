@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeBigDescentSchurPositivity.all_avoidance_lengths",
+  "solution_module": "Solution.Prove2MeBigDescentSchurPositivity.all_avoidance_lengths",
+  "theorem_names": [
+    "Prove2MeBigDescentSchurPositivity.all_avoidance_lengths"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

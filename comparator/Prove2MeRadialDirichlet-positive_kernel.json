@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeRadialDirichlet.positive_kernel",
+  "solution_module": "Solution.Prove2MeRadialDirichlet.positive_kernel",
+  "theorem_names": [
+    "Prove2MeRadialDirichlet.positive_kernel"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeIntervalRieszCapacityRatios.sharp_ratio",
+  "solution_module": "Solution.Prove2MeIntervalRieszCapacityRatios.sharp_ratio",
+  "theorem_names": [
+    "Prove2MeIntervalRieszCapacityRatios.sharp_ratio"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

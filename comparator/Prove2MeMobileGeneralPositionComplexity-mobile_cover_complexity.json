@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeMobileGeneralPositionComplexity.mobile_cover_complexity",
+  "solution_module": "Solution.Prove2MeMobileGeneralPositionComplexity.mobile_cover_complexity",
+  "theorem_names": [
+    "Prove2MeMobileGeneralPositionComplexity.mobile_cover_complexity"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

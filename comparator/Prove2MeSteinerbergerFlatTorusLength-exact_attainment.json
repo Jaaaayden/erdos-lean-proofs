@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeSteinerbergerFlatTorusLength.exact_attainment",
+  "solution_module": "Solution.Prove2MeSteinerbergerFlatTorusLength.exact_attainment",
+  "theorem_names": [
+    "Prove2MeSteinerbergerFlatTorusLength.exact_attainment"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeMalek.proper_degree_equality",
+  "solution_module": "Solution.Prove2MeMalek.proper_degree_equality",
+  "theorem_names": [
+    "Prove2MeMalek.proper_degree_equality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -319,9 +319,21 @@ public import Mathlib
             f"| [{e['problem_label']}]({e['problem_url']}) | `{e['decl']}` | {e['summary']} | "
             f"{e['source_short']} | {'yes (agent)' if e.get('review') else 'not yet'} | "
             + (f"[{p['repo']} #{p['pr']}]({p['url']}), {p['date']} |" if p else "none found |"))
+    # proofs also merged into solved-conjectures: a short table, one line each
+    merged = [e for e in entries if e.get("upstream_pr")]
+    lemma_rows = [r for r in lemma_rows if not any(f"`{e['decl']}`" in r for e in merged)]
+    merged_rows = ["| Result | Declaration | Statement | Statement source | Merged in |", "|---|---|---|---|---|"]
+    for e in merged:
+        src, p = fc["sources"][e["source"]], e.get("prior")
+        merged_rows.append(
+            f"| [{e['problem_label']}]({e['problem_url']}) | `{e['decl']}` | [{e['summary']}]({e['statement_url']}) | "
+            f"{e['source_short'].removeprefix('written proof in solved-conjectures; ')} | "
+            f"[#{e['upstream_pr']}]({src['url']}/pull/{e['upstream_pr']})"
+            + (f"; earlier Lean proof: [{p['repo']} #{p['pr']}]({p['url']}), {p['date']}" if p else "") + " |")
     readme = (out / "README.md").read_text(encoding="utf-8")
     readme = replace_between(readme, "catalog", "\n".join(rows) + "\n")
     readme = replace_between(readme, "lemmas", "\n".join(lemma_rows) + "\n")
+    readme = replace_between(readme, "merged", "\n".join(merged_rows) + "\n")
     held = [f"- `{e['decl']}` ({e['problem_label']}): {e['hold']}" for e in fc["held"]]
     readme = replace_between(readme, "held", "\n".join(held or ["- none"]) + "\n")
     (out / "README.md").write_text(readme, encoding="utf-8", newline="\n")

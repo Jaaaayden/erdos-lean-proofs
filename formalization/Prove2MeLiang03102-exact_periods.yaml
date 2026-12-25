@@ -25,7 +25,7 @@ sources:
     relationship: independently-proves
     note: >-
       The Lean proof was written by an AI prover from the formal statement and its
-      definitions; the written proof was not supplied. The Lean proof checks a packed
+      definitions. The written proof was not supplied. The Lean proof checks a packed
       outcome table on a 3 × 32 × 32 box by kernel computation and extends it by shift
       lemmas; the written proof uses an exact recurrence transfer.
     author_endorsement: not-contacted
@@ -76,7 +76,7 @@ automation:
         wall_time: "1 session, about 6 minutes of model time, 31 tool calls"
         spend_usd: "subscription-based (about $1.13 at API prices)"
         hardware: "local machine (Lean in WSL), model via subscription"
-      prompting_notes: "The prompt gave the statement and its definitions; no informal proof or paper was supplied."
+      prompting_notes: "The prompt gave the statement and its definitions. No informal proof or paper was supplied."
     - method: agent
       models: ["Claude Fable 5.2 (claude-fable-5-2)"]
       framework: "Claude Code"

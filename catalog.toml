@@ -11,7 +11,9 @@
 #   harness_proof     the harness's accepted proof file, relative to the harness repo
 #   defs              definitions the statement uses, in dependency order, copied from fc_file
 #   density           Set density definitions it uses (partialDensity, lowerDensity, HasDensity)
-#   port_fixes        exact (old, new) edits needed on the newer toolchain; each must match once
+#   port_fixes        exact (old, new) edits needed on the newer toolchain; each must match once,
+#                     or exactly `count` times
+#   expose_helpers    exposes the proof's helper definitions to other modules (tools/gen_external.py)
 #   title, summary, source_short, problem_label, problem_url   README and module text
 #   [entry.meta]      formalization.yaml content; [entry.meta.paper] is the cited source
 #   [entry.prior]     an earlier proof of the same declaration, if one exists
@@ -289,7 +291,7 @@ source_note = "The Lean proof follows the argument Erdős gives on p. 127."
 [sources.solved-conjectures]
 name = "solved-conjectures"
 url = "https://github.com/1337isnot1337/solved-conjectures"
-commit = "c55315795107a6066f6203446ec8d0b6c2398fc2"  # main, 2026-12-10
+commit = "1dc36524a2f8437779a91262b16cadeaba917b78"  # main, 2026-12-24
 prefix = "integrations/prove2me"
 dir = "sources/solved-conjectures"
 license = "MIT"
@@ -911,3 +913,2871 @@ notes = """\
   A separate AI agent compared the Lean statement and definitions with excerpts of the paper \
   and looked for loopholes in the file. It did not recheck proof steps. No human review yet."""
 source_note = "It has not been compared step by step with the paper's proof."
+
+# --- Mission proofs merged into solved-conjectures, 2026-12-22 to 24 ------------------------
+
+[[entry]]
+decl = "Prove2MeBigDescentSchurPositivity.all_avoidance_lengths"
+namespace = "Prove2MeBigDescentSchurPositivity"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R5-agent-missions-open30c-proof-opus56__Prove2MeBigDescentSchurPositivity.all_avoidance_lengths.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeBigDescentSchurPositivity"]
+statement_file = "missions/erz-big-descent-schur/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/erz-big-descent-schur/goal.lean"
+title = "Nonnegative Schur expansion stable in the number of variables"
+summary = "Nonnegative Schur expansion stable in the number of variables"
+source_short = "written proof in solved-conjectures; Elizalde, Rivera and Zhuang, Counting Pattern-Avoiding Permutations by Big Descents, Conjecture 4.9"
+problem_label = "Elizalde–Rivera–Zhuang’s big-descent Schur-positivity conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/erz-big-descent-schur"
+upstream_pr = 2799
+expose_helpers = true
+
+[entry.meta]
+name = "Nonnegative Schur expansion stable in the number of variables"
+description = "A Lean proof of this statement: For every nonnegative n and positive m, the sum of fundamental quasisymmetric functions indexed by big descents of length-n permutations avoiding the increasing pattern of length m is a nonnegative integer combination of Schur functions of partitions of n."
+arxiv = ["math.CO"]
+msc = ["05E05", "05A05"]
+informal = "For every nonnegative n and positive m, the sum of fundamental quasisymmetric functions indexed by big descents of length-n permutations avoiding the increasing pattern of length m is a nonnegative integer combination of Schur functions of partitions of n."
+sessions = 1
+session_minutes = 45
+minutes = 36
+usd = 5.61
+tool_calls = 55
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Elizalde–Rivera–Zhuang’s big-descent Schur-positivity conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/erz-big-descent-schur/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Elizalde, Rivera and Zhuang, Counting Pattern-Avoiding Permutations by Big Descents, Conjecture 4.9"
+url = "https://arxiv.org/abs/2408.15111"
+
+[entry.review]
+divergences = "None found: the statement covers what its informal version says."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeFractionalGrid.exact_fractional_value"
+namespace = "Prove2MeFractionalGrid"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R5-agent-missions-open30c-proof-opus56__Prove2MeFractionalGrid.exact_fractional_value.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeFractionalGrid"]
+statement_file = "missions/fractional-general-position-square-grids/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/fractional-general-position-square-grids/goal.lean"
+title = "Exact square-grid value with the source parity thresholds"
+summary = "Exact square-grid value with the source parity thresholds"
+source_short = "written proof in solved-conjectures; General position survey, arXiv:2501.19385v5, Theorem 5.37 and Conjecture 5.38"
+problem_label = "Fractional general position conjecture for square grids"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/fractional-general-position-square-grids"
+upstream_pr = 2799
+
+[entry.meta]
+name = "Exact square-grid value with the source parity thresholds"
+description = "A Lean proof of this statement: At each even n ≥ 4, the fractional general position number equals the maximum of 2(n²−2t(t+1))/(2n−2t−1) over integer t from zero to n/2 inclusive. At each odd n ≥ 3 it equals the maximum of the two checkerboard values with corner cutoff s = t and t+1, where t = n−1−floor(sqrt((n²−1)/2))."
+arxiv = ["math.CO"]
+msc = ["05C69", "05C72"]
+informal = "At each even n ≥ 4, the fractional general position number equals the maximum of 2(n²−2t(t+1))/(2n−2t−1) over integer t from zero to n/2 inclusive. At each odd n ≥ 3 it equals the maximum of the two checkerboard values with corner cutoff s = t and t+1, where t = n−1−floor(sqrt((n²−1)/2))."
+sessions = 1
+session_minutes = 45
+minutes = 19
+usd = 4.06
+tool_calls = 30
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Fractional general position conjecture for square grids: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/f4dc8bea4f4825e446450029d9e74c75c0ca1742/results/fractional-general-position-square-grids/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "General position survey, arXiv:2501.19385v5, Theorem 5.37 and Conjecture 5.38"
+url = "https://arxiv.org/html/2501.19385v5#S5.SS4"
+
+[entry.review]
+divergences = "None found: the statement covers what its informal version says."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeDArcaisDistinctZeros.infinitely_many_distinct_zeros"
+namespace = "Prove2MeDArcaisDistinctZeros"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R4-agent-missions-open24b-opus56__Prove2MeDArcaisDistinctZeros.infinitely_many_distinct_zeros.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeDArcaisDistinctZeros"]
+statement_file = "missions/darcais-distinct-right-half-plane-zeros/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/darcais-distinct-right-half-plane-zeros/goal.lean"
+title = "Infinitely many distinct values in the right half-plane"
+summary = "Infinitely many distinct values in the right half-plane"
+source_short = "written proof in solved-conjectures; Charlton, Heim, Neuhauser, Stumpenhusen and Tröger, A Positive Proportion of the Reduced D’Arcais Polynomials is not Hurwitz, §4"
+problem_label = "Charlton et al.’s distinct D’Arcais zeros question"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/darcais-distinct-right-half-plane-zeros"
+upstream_pr = 2799
+
+[entry.meta]
+name = "Infinitely many distinct values in the right half-plane"
+description = "A Lean proof of this statement: The set of complex numbers in the open right half-plane that are zeros of at least one positive-index D’Arcais polynomial is infinite. The mission asks for infinitude. The positive-proportion conclusion is separate."
+arxiv = ["math.NT", "math.CV"]
+msc = ["11P82", "30C15"]
+informal = "The set of complex numbers in the open right half-plane that are zeros of at least one positive-index D’Arcais polynomial is infinite."
+sessions = 1
+session_minutes = 30
+minutes = 9
+usd = 1.79
+tool_calls = 13
+written_proof = "no"
+
+[entry.meta.paper]
+title = "Charlton et al.’s distinct D’Arcais zeros question: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/darcais-distinct-right-half-plane-zeros/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Charlton, Heim, Neuhauser, Stumpenhusen and Tröger, A Positive Proportion of the Reduced D’Arcais Polynomials is not Hurwitz, §4"
+url = "https://arxiv.org/html/2608.18842v2#S4"
+
+[entry.review]
+divergences = "The mission asks for infinitude. The positive-proportion conclusion is separate."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeJointEulerian.joint_equidistribution"
+namespace = "Prove2MeJointEulerian"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R4-agent-missions-open24b-opus56__Prove2MeJointEulerian.joint_equidistribution.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeJointEulerian"]
+statement_file = "missions/chern-fu-lin-joint-eulerian/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/chern-fu-lin-joint-eulerian/goal.lean"
+title = "Equality of every bivariate Eulerian coefficient"
+summary = "Equality of every bivariate Eulerian coefficient"
+source_short = "written proof in solved-conjectures; Chern–Fu–Lin, arXiv:2209.12137, Conjecture 6.2"
+problem_label = "Chern–Fu–Lin’s joint Eulerian equidistribution conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/chern-fu-lin-joint-eulerian"
+upstream_pr = 2799
+
+[entry.meta]
+name = "Equality of every bivariate Eulerian coefficient"
+description = "A Lean proof of this statement: For all lengths n and nonnegative counts d and e, the number of permutations avoiding 2134, 42153 and 24153 with d descents and e inverse descents equals the number avoiding 2143, 42135 and 24135 with d ascents and e inverse ascents."
+arxiv = ["math.CO"]
+msc = ["05A05", "05A19"]
+informal = "For all lengths n and nonnegative counts d and e, the number of permutations avoiding 2134, 42153 and 24153 with d descents and e inverse descents equals the number avoiding 2143, 42135 and 24135 with d ascents and e inverse ascents."
+sessions = 1
+session_minutes = 30
+minutes = 23
+usd = 4.59
+tool_calls = 49
+written_proof = "no"
+
+[entry.meta.paper]
+title = "Chern–Fu–Lin’s joint Eulerian equidistribution conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/f4dc8bea4f4825e446450029d9e74c75c0ca1742/results/chern-fu-lin-joint-eulerian/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Chern–Fu–Lin, arXiv:2209.12137, Conjecture 6.2"
+url = "https://arxiv.org/html/2209.12137#S6"
+
+[entry.review]
+divergences = "None found: the statement covers what its informal version says."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MePrescribedPairCongestion.packing_or_cover"
+namespace = "Prove2MePrescribedPairCongestion"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R5-agent-missions-open30c-proof-opus56__Prove2MePrescribedPairCongestion.packing_or_cover.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MePrescribedPairCongestion"]
+statement_file = "missions/chen-parity-free-exact-one-marker/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/chen-parity-free-exact-one-marker/goal.lean"
+title = "Half-integral packing or uniform transversal"
+summary = "Half-integral packing or uniform transversal"
+source_short = "written proof in solved-conjectures; Shuyan Chen, Problem 6.5, first question"
+problem_label = "Chen’s parity-free exact-one-marker conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/chen-parity-free-exact-one-marker"
+upstream_pr = 2799
+
+[entry.meta]
+name = "Half-integral packing or uniform transversal"
+description = "A Lean proof of this statement: For every positive integer t there is a bound f(t). For every finite simple graph and every matching of prescribed pairs, either t different pairs admit simultaneous simple paths with no vertex on more than two paths, or at most f(t) vertices meet every simple path joining a prescribed pair. The transversal may include terminals. The mission has no prescribed parity condition."
+arxiv = ["math.CO"]
+msc = ["05C70", "05C38"]
+informal = "For every positive integer t there is a bound f(t). For every finite simple graph and every matching of prescribed pairs, either t different pairs admit simultaneous simple paths with no vertex on more than two paths, or at most f(t) vertices meet every simple path joining a prescribed pair. The transversal may include terminals."
+sessions = 1
+session_minutes = 45
+minutes = 24
+usd = 4.03
+tool_calls = 41
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Chen’s parity-free exact-one-marker conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/chen-parity-free-exact-one-marker/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Shuyan Chen, Problem 6.5, first question"
+url = "https://arxiv.org/pdf/2609.26158#page=14"
+
+[entry.review]
+divergences = "The mission has no prescribed parity condition."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeRadialDirichlet.positive_kernel"
+namespace = "Prove2MeRadialDirichlet"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R5-agent-missions-open30c-proof-opus56__Prove2MeRadialDirichlet.positive_kernel.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeRadialDirichlet"]
+statement_file = "missions/roos-seiringer-kernel/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/roos-seiringer-kernel/goal.lean"
+title = "Strict positivity for all positive radii and the continuous value at zero"
+summary = "Strict positivity for all positive radii and the continuous value at zero"
+source_short = "written proof in solved-conjectures; Barbara Roos and Robert Seiringer, BCS Critical Temperature on Half-Spaces, §5 after Lemma 5.1"
+problem_label = "Roos–Seiringer’s conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/roos-seiringer-kernel"
+upstream_pr = 2799
+
+[entry.meta]
+name = "Strict positivity for all positive radii and the continuous value at zero"
+description = "A Lean proof of this statement: The normalized radial Dirichlet kernel is strictly positive at every positive real x and tends to zero as x approaches zero from above. The mission fixes μ=1."
+arxiv = ["math-ph", "math.CA"]
+msc = ["42A38", "82D55"]
+informal = "The normalized radial Dirichlet kernel is strictly positive at every positive real x and tends to zero as x approaches zero from above."
+sessions = 1
+session_minutes = 45
+minutes = 29
+usd = 3.9
+tool_calls = 69
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Roos–Seiringer’s conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/roos-seiringer-kernel/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Barbara Roos and Robert Seiringer, BCS Critical Temperature on Half-Spaces, §5 after Lemma 5.1"
+url = "https://arxiv.org/pdf/2306.05824v4"
+
+[entry.review]
+divergences = "The mission fixes μ=1."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeProjectiveRigidity.projective_equivalence"
+namespace = "Prove2MeProjectiveRigidity"
+source = "solved-conjectures"
+harness_proof = "results/proofs/W3-agent-missions-proof3-opus56__Prove2MeProjectiveRigidity.projective_equivalence.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6", "Claude Opus 5.5"]
+def_modules = ["Definitions.Def_Prove2MeProjectiveRigidity"]
+statement_file = "missions/de-verclos-projective-rigidity/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/de-verclos-projective-rigidity/goal.lean"
+title = "Projectivity from equality of all finite order-type laws"
+summary = "Projectivity from equality of all finite order-type laws"
+source_short = "written proof in solved-conjectures; Goaoc, Hubard, de Joannis de Verclos, Sereni and Volec, Limits of Order Types, Conjecture 5; de Joannis de Verclos thesis, Conjecture 1.38"
+problem_label = "de Joannis de Verclos’s projective rigidity conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/de-verclos-projective-rigidity"
+upstream_pr = 2799
+
+[[entry.port_fixes]]
+old = "  refine (liminf_le_liminf (v := fun _ => ∫⁻ x in B, ENNReal.ofReal (4 / dist a x) ∂σ)\n"
+new = "  refine (liminf_le_liminf (u := fun _ => ∫⁻ x in B, ENNReal.ofReal (4 / dist a x) ∂σ)\n"
+
+[[entry.port_fixes]]
+old = "MeasureTheory.Measure.isProbabilityMeasure_map (measurable_project A).aemeasurable"
+new = "((MeasureTheory.Measure.isProbabilityMeasure_map_iff (measurable_project A).aemeasurable).2 inferInstance)"
+
+[[entry.port_fixes]]
+old = "Measure.isProbabilityMeasure_map mv.aemeasurable"
+new = "((Measure.isProbabilityMeasure_map_iff mv.aemeasurable).2 inferInstance)"
+
+[[entry.port_fixes]]
+old = "measurable_pi_lambda _ "
+new = "measurable_pi_iff.2 "
+count = 7
+
+[entry.meta]
+name = "Projectivity from equality of all finite order-type laws"
+description = "A Lean proof of this statement: Let two Borel probability measures on the plane give zero mass to every affine line and have identical law of the labeled triple-orientation array for every iid sample size. If the first support has Hausdorff dimension greater than one, there is an invertible real projectivity defined off a null line whose pushforward of the first measure equals the second."
+arxiv = ["math.CO", "math.PR"]
+msc = ["52C35", "28A78"]
+informal = "Let two Borel probability measures on the plane give zero mass to every affine line and have identical law of the labeled triple-orientation array for every iid sample size. If the first support has Hausdorff dimension greater than one, there is an invertible real projectivity defined off a null line whose pushforward of the first measure equals the second."
+sessions = 6
+session_minutes = 45
+minutes = 209
+usd = 26.7
+tool_calls = 547
+written_proof = "later"
+
+[entry.meta.paper]
+title = "de Joannis de Verclos’s projective rigidity conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/f4dc8bea4f4825e446450029d9e74c75c0ca1742/results/de-verclos-projective-rigidity/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Goaoc, Hubard, de Joannis de Verclos, Sereni and Volec, Limits of Order Types, Conjecture 5; de Joannis de Verclos thesis, Conjecture 1.38"
+url = "https://arxiv.org/html/1811.02236v1#Thmtheorem5"
+
+[entry.review]
+divergences = "None found: the statement covers what its informal version says."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeBraunBrueggeMatching.sharp_matching_bound"
+namespace = "Prove2MeBraunBrueggeMatching"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R5-agent-missions-open30c-proof-opus56__Prove2MeBraunBrueggeMatching.sharp_matching_bound.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeBraunBrueggeMatching"]
+statement_file = "missions/braun-bruegge-fixed-matching-facets/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/braun-bruegge-fixed-matching-facets/goal.lean"
+title = "Bound and equality at the exact maximum matching size"
+summary = "Bound and equality at the exact maximum matching size"
+source_short = "written proof in solved-conjectures; Braun and Bruegge, Facets of Symmetric Edge Polytopes for Graphs with Few Edges, refinement of Conjecture 2(3)–(4)"
+problem_label = "Braun–Bruegge’s minimum facet conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/braun-bruegge-minimum-facets"
+upstream_pr = 2799
+
+[[entry.port_fixes]]
+old = "    rw [Fintype.card_subtype, ← hb]; congr 1; ext v; simp)).symm\n"
+new = "    rw [Fintype.card_subtype, ← hb]; congr 1)).symm\n"
+
+[[entry.port_fixes]]
+old = "Set.ncard_image_of_injOn"
+new = "Set.InjOn.ncard_image"
+count = 2
+
+[entry.meta]
+name = "Bound and equality at the exact maximum matching size"
+description = "A Lean proof of this statement: For every connected simple graph of order n≥3 whose maximum matching has m edges, the number of facets is at least 2^(n−m)+2^m−2, with equality exactly at the complete bipartite graph with part sizes m and n−m. This mission concerns the fixed-matching refinement."
+arxiv = ["math.CO"]
+msc = ["52B20", "05C70"]
+informal = "For every connected simple graph of order n≥3 whose maximum matching has m edges, the number of facets is at least 2^(n−m)+2^m−2, with equality exactly at the complete bipartite graph with part sizes m and n−m."
+sessions = 1
+session_minutes = 45
+minutes = 15
+usd = 2.65
+tool_calls = 42
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Braun–Bruegge’s minimum facet conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/braun-bruegge-minimum-facets/FIXED-MATCHING.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Braun and Bruegge, Facets of Symmetric Edge Polytopes for Graphs with Few Edges, refinement of Conjecture 2(3)–(4)"
+url = "https://cs.uwaterloo.ca/journals/JIS/VOL26/Braun/braun6.pdf"
+
+[entry.review]
+divergences = "This mission concerns the fixed-matching refinement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeWeightedComplement.weighted_sharp_bound"
+namespace = "Prove2MeWeightedComplement"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R5-agent-missions-open30c-proof-opus56__Prove2MeWeightedComplement.weighted_sharp_bound.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeWeightedComplement"]
+statement_file = "missions/weighted-complement-connectivity/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/weighted-complement-connectivity/goal.lean"
+title = "Sharp weighted inequality and classification below one"
+summary = "Sharp weighted inequality and classification below one"
+source_short = "written proof in solved-conjectures; Barrett–Evans–Hall–Kempton, arXiv:2201.04225, Conjecture 6 and its equality remark"
+problem_label = "Barrett–Evans–Hall–Kempton’s spectrally extreme graph conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/barrett-evans-hall-kempton-se"
+upstream_pr = 2799
+
+[entry.meta]
+name = "Sharp weighted inequality and classification below one"
+description = "A Lean proof of this statement: For every n ≥ 5 and every symmetric edge weight matrix with zero diagonal and entries in [0,1], let x and y be the algebraic connectivities of the graph and its complement. Then x+y−2xy/n ≥ 1. If x<1 and y<1, equality holds exactly when a pair of vertices has mutual weight strictly between zero and one, with every other edge incident to the first having weight zero and every other edge incident to the second having weight one."
+arxiv = ["math.CO", "math.SP"]
+msc = ["05C50", "15A42"]
+informal = "For every n ≥ 5 and every symmetric edge weight matrix with zero diagonal and entries in [0,1], let x and y be the algebraic connectivities of the graph and its complement. Then x+y−2xy/n ≥ 1. If x<1 and y<1, equality holds exactly when a pair of vertices has mutual weight strictly between zero and one, with every other edge incident to the first having weight zero and every other edge incident to the second having weight one."
+sessions = 1
+session_minutes = 45
+minutes = 17
+usd = 4.38
+tool_calls = 48
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Barrett–Evans–Hall–Kempton’s spectrally extreme graph conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/f4dc8bea4f4825e446450029d9e74c75c0ca1742/results/barrett-evans-hall-kempton-se/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Barrett–Evans–Hall–Kempton, arXiv:2201.04225, Conjecture 6 and its equality remark"
+url = "https://arxiv.org/pdf/2201.04225#page=24"
+
+[entry.review]
+divergences = "None found: the statement covers what its informal version says."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeErdos85AffinePolarityBarrier.affine_deletion_barrier"
+namespace = "Prove2MeErdos85AffinePolarityBarrier"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R5-agent-missions-open30c-proof-opus56__Prove2MeErdos85AffinePolarityBarrier.affine_deletion_barrier.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeErdos85AffinePolarityBarrier"]
+statement_file = "missions/erdos-85-four-cycle-threshold/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/erdos-85-four-cycle-threshold/goal.lean"
+title = "Every regular four-cycle-free graph requires superlinear deletion distance"
+summary = "Every regular four-cycle-free graph requires superlinear deletion distance"
+source_short = "written proof in solved-conjectures; Erdős Problem 85, regular candidates and affine polarity partial theorem"
+problem_label = "Erdős’s four-cycle threshold conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/erdos-85-four-cycle-threshold"
+upstream_pr = 2818
+
+[entry.meta]
+name = "Every regular four-cycle-free graph requires superlinear deletion distance"
+description = "A Lean proof of this statement: Let F be a finite field with q=2^k≥1024 elements. For every q-regular simple graph G on F×F without four-cycles, the number of edges of the graph b+d=ac missing from G is strictly greater than q^(3/2)/100. Whether any graph satisfying its hypotheses exists is open, so the statement may be vacuous."
+arxiv = ["math.CO"]
+msc = ["05C35", "51E15"]
+informal = "Let F be a finite field with q=2^k≥1024 elements. For every q-regular simple graph G on F×F without four-cycles, the number of edges of the graph b+d=ac missing from G is strictly greater than q^(3/2)/100."
+sessions = 1
+session_minutes = 45
+minutes = 4
+usd = 0.88
+tool_calls = 13
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Erdős’s four-cycle threshold conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/erdos-85-four-cycle-threshold/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Erdős Problem 85, regular candidates and affine polarity partial theorem"
+url = "https://www.erdosproblems.com/85"
+
+[entry.review]
+divergences = "Whether any graph satisfying its hypotheses exists is open, so the statement may be vacuous."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeLargestTerminalAvoidance.all_pattern_lengths"
+namespace = "Prove2MeLargestTerminalAvoidance"
+source = "solved-conjectures"
+harness_proof = "results/proofs/W2-agent-missions-proof6__Prove2MeLargestTerminalAvoidance.all_pattern_lengths.lean"
+helper_namespace = true
+models = ["Claude Opus 5.5"]
+def_modules = ["Definitions.Def_Prove2MeLargestTerminalAvoidance"]
+statement_file = "missions/pantone-bona-asymptotic/all-pattern-lengths.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/pantone-bona-asymptotic/all-pattern-lengths.lean"
+title = "Largest-terminal asymptotic for every fixed length"
+summary = "Largest-terminal asymptotic for every fixed length"
+source_short = "written proof in solved-conjectures; Bóna and Pantone, Permutations avoiding sets of patterns with long monotone subsequences, Conjecture 6.4"
+problem_label = "Pantone–Bóna’s asymptotic conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/pantone-bona-asymptotic"
+upstream_pr = 2818
+
+[[entry.port_fixes]]
+old = "Finset.prod_le_prod "
+new = "Finset.prod_le_prod₀ "
+count = 4
+
+[entry.meta]
+name = "Largest-terminal asymptotic for every fixed length"
+description = "A Lean proof of this statement: For every d≥1, the count for A_{d+2,d+2} is asymptotic to the number of avoiders of an increasing pattern of length d+1, times ((d²+1)/d²)ⁿ, times (d²/(d²+1))^((1−d²)/2), times (d/(d+1))^d. It compares the class with the avoiders of an increasing pattern. The proof establishes Regev's asymptotic for those only up to an unevaluated positive constant, so it does not give the conjecture's explicit constant. It is a side statement of its Prove2Me mission, not the goal."
+arxiv = ["math.CO"]
+msc = ["05A16", "05A05"]
+informal = "For every d≥1, the count for A_{d+2,d+2} is asymptotic to the number of avoiders of an increasing pattern of length d+1, times ((d²+1)/d²)ⁿ, times (d²/(d²+1))^((1−d²)/2), times (d/(d+1))^d."
+sessions = 4
+session_minutes = 45
+minutes = 110
+usd = 19.72
+tool_calls = 454
+written_proof = "later"
+
+[entry.meta.paper]
+title = "Pantone–Bóna’s asymptotic conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/pantone-bona-asymptotic/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Bóna and Pantone, Permutations avoiding sets of patterns with long monotone subsequences, Conjecture 6.4"
+url = "https://arxiv.org/html/2103.06918v2#S6.SS4"
+
+[entry.review]
+divergences = "It compares the class with the avoiders of an increasing pattern. The proof establishes Regev's asymptotic for those only up to an unevaluated positive constant, so it does not give the conjecture's explicit constant."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MePermanentFace.cohesive_below_threshold"
+namespace = "Prove2MePermanentFace"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R4-agent-missions-open24b-opus56__Prove2MePermanentFace.cohesive_below_threshold.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MePermanentFace"]
+statement_file = "missions/pula-song-wanless-permanent-threshold/cohesive-below-threshold.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/pula-song-wanless-permanent-threshold/cohesive-below-threshold.lean"
+title = "Full-support minimizer below the threshold"
+summary = "Full-support minimizer below the threshold"
+source_short = "written proof in solved-conjectures; Pula–Song–Wanless, Minimum permanents on two faces of the polytope of doubly stochastic matrices, Conjecture 2.1"
+problem_label = "Pula–Song–Wanless conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/pula-song-wanless"
+upstream_pr = 2818
+
+[entry.meta]
+name = "Full-support minimizer below the threshold"
+description = "A Lean proof of this statement: For positive m and n > 1 with n < m + √m, there is a minimizing doubly stochastic matrix on the specified face that is strictly positive at every supported position. This is the previously known cohesive direction, not the threshold and uniqueness theorem. It is a side statement of its Prove2Me mission, not the goal."
+arxiv = ["math.CO"]
+msc = ["15A15", "15B51"]
+informal = "For positive m and n > 1 with n < m + √m, there is a minimizing doubly stochastic matrix on the specified face that is strictly positive at every supported position."
+sessions = 1
+session_minutes = 30
+minutes = 21
+usd = 2.91
+tool_calls = 30
+written_proof = "no"
+
+[entry.meta.paper]
+title = "Pula–Song–Wanless conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/f4dc8bea4f4825e446450029d9e74c75c0ca1742/results/pula-song-wanless/proof.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Pula–Song–Wanless, Minimum permanents on two faces of the polytope of doubly stochastic matrices, Conjecture 2.1"
+url = "https://cs.du.edu/~mathfiles/preprints/nsm-math-preprint-1022.pdf"
+
+[entry.review]
+divergences = "This is the previously known cohesive direction, not the threshold and uniqueness theorem."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeBKSPackingCutoff.delayed_divergence"
+namespace = "Prove2MeBKSPackingCutoff"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R5-agent-missions-open30c-proof-opus56__Prove2MeBKSPackingCutoff.delayed_divergence.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeBKSPackingCutoff"]
+statement_file = "missions/blitvic-kammoun-steingrimsson-packing-cutoff/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/blitvic-kammoun-steingrimsson-packing-cutoff/goal.lean"
+title = "Agreement through L and exact divergence at L+1"
+summary = "Agreement through L and exact divergence at L+1"
+source_short = "written proof in solved-conjectures; Blitvić–Kammoun–Steingrímsson, Part I, §7 item 8 and Definition 2.6"
+problem_label = "Blitvić–Kammoun–Steingrímsson packing cutoff question"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/blitvic-kammoun-steingrimsson-packing-cutoff"
+upstream_pr = 2818
+
+[entry.meta]
+name = "Agreement through L and exact divergence at L+1"
+description = "A Lean proof of this statement: For every L≥2 there are two permutations of length K=3L+1 having admissible overlap K−3, with packing counts C_j² for 1≤j≤L. At j=L+1, their counts are respectively C_(L+1)²+C_L² and C_(L+1)²."
+arxiv = ["math.CO"]
+msc = ["05A05", "05A15"]
+informal = "For every L≥2 there are two permutations of length K=3L+1 having admissible overlap K−3, with packing counts C_j² for 1≤j≤L. At j=L+1, their counts are respectively C_(L+1)²+C_L² and C_(L+1)²."
+sessions = 1
+session_minutes = 45
+minutes = 16
+usd = 1.55
+tool_calls = 22
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Blitvić–Kammoun–Steingrímsson packing cutoff question: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/blitvic-kammoun-steingrimsson-packing-cutoff/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Blitvić–Kammoun–Steingrímsson, Part I, §7 item 8 and Definition 2.6"
+url = "https://arxiv.org/html/2610.29846v1#S7"
+
+[entry.review]
+divergences = "None found: the statement covers what its informal version says."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeErdosHammerConvexDensities.extremal_density"
+namespace = "Prove2MeErdosHammerConvexDensities"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R4-agent-missions-open24b-opus56__Prove2MeErdosHammerConvexDensities.extremal_density.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeErdosHammerConvexDensities"]
+statement_file = "missions/erdos-hammer-838/extremal-density.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/erdos-hammer-838/extremal-density.lean"
+title = "Minimum limiting density has decay exponent at least one half"
+summary = "Minimum limiting density has decay exponent at least one half"
+source_short = "written proof in solved-conjectures; Erdős–Hammer problem and Goaoc et al., arXiv:1811.02236, Proposition 17"
+problem_label = "Erdős–Hammer convex-subset problem"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/erdos-hammer-838"
+upstream_pr = 2818
+expose_helpers = true
+
+[entry.meta]
+name = "Minimum limiting density has decay exponent at least one half"
+description = "A Lean proof of this statement: For each k≥3, the minimum fraction of convex k-subsets among n planar points in general position converges as n tends to infinity. For every ε>0 and sufficiently large k the limiting density is at most 2^(-(1/2−ε)k²). This is the decay bound for the minimum limiting density, not the mission's binary-limit goal. It is a side statement of its Prove2Me mission, not the goal."
+arxiv = ["math.CO", "math.MG"]
+msc = ["52C10", "52A37"]
+informal = "For each k≥3, the minimum fraction of convex k-subsets among n planar points in general position converges as n tends to infinity. For every ε>0 and sufficiently large k the limiting density is at most 2^(-(1/2−ε)k²)."
+sessions = 1
+session_minutes = 30
+minutes = 15
+usd = 3.02
+tool_calls = 19
+written_proof = "no"
+
+[entry.meta.paper]
+title = "Erdős–Hammer convex-subset problem: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/erdos-hammer-838/BINARY-LIMIT.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Erdős–Hammer problem and Goaoc et al., arXiv:1811.02236, Proposition 17"
+url = "https://www.erdosproblems.com/838"
+
+[entry.review]
+divergences = "This is the decay bound for the minimum limiting density, not the mission's binary-limit goal."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeErdosHajnalMixedOrdinalChromatic.mixed_orders"
+namespace = "Prove2MeErdosHajnalMixedOrdinalChromatic"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R4-agent-missions-open24b-opus56__Prove2MeErdosHajnalMixedOrdinalChromatic.mixed_orders.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeErdosHajnalMixedOrdinalChromatic"]
+statement_file = "missions/erdos-hajnal-ordinal-square-chromatic/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/erdos-hajnal-ordinal-square-chromatic/goal.lean"
+title = "Two successive cardinals and the exact mixed ordinal powers"
+summary = "Two successive cardinals and the exact mixed ordinal powers"
+source_short = "written proof in solved-conjectures; Erdős–Hajnal, Erdős Problem 919, later conditional mixed-order classification"
+problem_label = "Erdős–Hajnal’s ordinal-square chromatic problem"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/erdos-hajnal-ordinal-square-chromatic"
+upstream_pr = 2818
+
+[[entry.port_fixes]]
+old = "  · rw [Ordinal.div_lt (hpos k).ne', ← pow_succ]; exact hk1\n"
+new = "  · rw [← Ordinal.lt_mul_iff_div_lt (hpos k).ne', ← pow_succ]; exact hk1\n"
+
+[[entry.port_fixes]]
+old = "  haveI : WellFoundedLT V := ⟨(inferInstance : IsWellOrder V r).wf⟩\n"
+new = "  haveI : WellFoundedLT V := ⟨(inferInstance : IsWellOrder V r).wf.apply⟩\n"
+
+[entry.meta]
+name = "Two successive cardinals and the exact mixed ordinal powers"
+description = "A Lean proof of this statement: For any infinite μ, let λ be its successor cardinal and κ the successor of λ. On any ordinal τ of cardinality κ, a witness of global chromatic number λ exists exactly if a cardinal-local witness on κ exists and τ=κ^d·λ^e as an ordinal for positive d and nonnegative e. The theorem is conditional on a graph of the smaller chromatic number on the cardinal itself. Whether ZFC proves that such a graph exists remains open."
+arxiv = ["math.LO", "math.CO"]
+msc = ["03E05", "05C15"]
+informal = "For any infinite μ, let λ be its successor cardinal and κ the successor of λ. On any ordinal τ of cardinality κ, a witness of global chromatic number λ exists exactly if a cardinal-local witness on κ exists and τ=κ^d·λ^e as an ordinal for positive d and nonnegative e."
+sessions = 1
+session_minutes = 30
+minutes = 8
+usd = 1.95
+tool_calls = 24
+written_proof = "no"
+
+[entry.meta.paper]
+title = "Erdős–Hajnal’s ordinal-square chromatic problem: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/erdos-hajnal-ordinal-square-chromatic/MIXED-ORDER-SPECTRUM.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Erdős–Hajnal, Erdős Problem 919, later conditional mixed-order classification"
+url = "https://users.renyi.hu/~p_erdos/1969-13.pdf#page=3"
+
+[entry.review]
+divergences = "The theorem is conditional on a graph of the smaller chromatic number on the cardinal itself. Whether ZFC proves that such a graph exists remains open."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeIntervalRieszCapacityRatios.sharp_ratio"
+namespace = "Prove2MeIntervalRieszCapacityRatios"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R5-agent-missions-open30c-proof-opus56__Prove2MeIntervalRieszCapacityRatios.sharp_ratio.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeIntervalRieszCapacityRatios"]
+statement_file = "missions/fan-interval-riesz-capacity/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/fan-interval-riesz-capacity/goal.lean"
+title = "The full one-dimensional range and both equality cases"
+summary = "The full one-dimensional range and both equality cases"
+source_short = "written proof in solved-conjectures; Fan, Riesz capacity ratios with negative exponents, Conjecture 4.1, and Clark–Laugesen Conjecture 12"
+problem_label = "Fan’s interval Riesz capacity-ratio conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/fan-interval-riesz-capacity"
+upstream_pr = 2818
+
+[[entry.port_fixes]]
+old = "    rw [e, eLpNorm_one_eq_lintegral_enorm, ← ofReal_integral_norm_eq_lintegral_enorm (hq4 n)]\n"
+new = "    rw [e, eLpNorm_one_eq_lintegral_enorm (hq4 n).aestronglyMeasurable, ← ofReal_integral_norm_eq_lintegral_enorm (hq4 n)]\n"
+
+[[entry.port_fixes]]
+old = "    refine tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero (fun n => (hq4 n).aestronglyMeasurable) aestronglyMeasurable_const ?_\n"
+new = "    refine tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero ?_\n"
+
+[[entry.port_fixes]]
+old = "Measure.isProbabilityMeasure_map hqm.measurable.aemeasurable"
+new = "((Measure.isProbabilityMeasure_map_iff hqm.measurable.aemeasurable).2 inferInstance)"
+
+[[entry.port_fixes]]
+old = "Measure.isProbabilityMeasure_map hq.measurable.aemeasurable"
+new = "((Measure.isProbabilityMeasure_map_iff hq.measurable.aemeasurable).2 inferInstance)"
+
+[[entry.port_fixes]]
+old = "Measure.isProbabilityMeasure_map hqm.aemeasurable"
+new = "((Measure.isProbabilityMeasure_map_iff hqm.aemeasurable).2 inferInstance)"
+count = 2
+
+[[entry.port_fixes]]
+old = "Measure.isProbabilityMeasure_map hs.aemeasurable"
+new = "((Measure.isProbabilityMeasure_map_iff hs.aemeasurable).2 inferInstance)"
+
+[[entry.port_fixes]]
+old = "Measure.isProbabilityMeasure_map hm.aemeasurable"
+new = "((Measure.isProbabilityMeasure_map_iff hm.aemeasurable).2 inferInstance)"
+count = 4
+
+[entry.meta]
+name = "The full one-dimensional range and both equality cases"
+description = "A Lean proof of this statement: For −1<r<s<1, let K be compact with Cₛ(K)>0. Then Cᵣ(K)/Cₛ(K) is at most Cᵣ([0,1])/Cₛ([0,1]). If s>0, equality holds exactly for nondegenerate closed intervals. If s≤0, equality holds exactly when K contains a nondegenerate interval whose complement within K has zero inner Cₛ-capacity."
+arxiv = ["math.CA"]
+msc = ["31A15", "31B15"]
+informal = "For −1<r<s<1, let K be compact with Cₛ(K)>0. Then Cᵣ(K)/Cₛ(K) is at most Cᵣ([0,1])/Cₛ([0,1]). If s>0, equality holds exactly for nondegenerate closed intervals. If s≤0, equality holds exactly when K contains a nondegenerate interval whose complement within K has zero inner Cₛ-capacity."
+sessions = 1
+session_minutes = 45
+minutes = 24
+usd = 4.88
+tool_calls = 57
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Fan’s interval Riesz capacity-ratio conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/fan-interval-riesz-capacity/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Fan, Riesz capacity ratios with negative exponents, Conjecture 4.1, and Clark–Laugesen Conjecture 12"
+url = "https://arxiv.org/html/2609.11186v1#S4.SS1"
+
+[entry.review]
+divergences = "None found: the statement covers what its informal version says."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeErdos23VegaTemplate.sparse_improvement"
+namespace = "Prove2MeErdos23VegaTemplate"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R5-agent-missions-open30c-proof-opus56__Prove2MeErdos23VegaTemplate.sparse_improvement.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeErdos23VegaTemplate"]
+statement_file = "missions/erdos-23-vega/sparse-improvement.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/erdos-23-vega/sparse-improvement.lean"
+title = "Improved bound at edge mass at most 4/25"
+summary = "Improved bound at edge mass at most 4/25"
+source_short = "written proof in solved-conjectures; Erdős Problem 23, Vega template and the ordered-core generalization"
+problem_label = "Erdős's triangle-free bipartization conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/erdos-23-vega"
+upstream_pr = 2818
+
+[entry.meta]
+name = "Improved bound at edge mass at most 4/25"
+description = "A Lean proof of this statement: Under the same hypotheses with total weight one and unordered edge mass at most 4/25, some bipartition leaves monochromatic mass at most 399/10000. This is one bound in a sparse regime for graphs that map to the ordered Vega-type templates, not Erdős Problem 23. It is a side statement of its Prove2Me mission, not the goal."
+arxiv = ["math.CO"]
+msc = ["05C35", "05C15"]
+informal = "Under the same hypotheses with total weight one and unordered edge mass at most 4/25, some bipartition leaves monochromatic mass at most 399/10000."
+sessions = 1
+session_minutes = 45
+minutes = 11
+usd = 1.94
+tool_calls = 31
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Erdős's triangle-free bipartization conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/erdos-23-vega/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Erdős Problem 23, Vega template and the ordered-core generalization"
+url = "https://www.erdosproblems.com/23"
+
+[entry.review]
+divergences = "This is one bound in a sparse regime for graphs that map to the ordered Vega-type templates, not Erdős Problem 23."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeLambieHansonUhrikStrongGuessing.stationary_fibers"
+namespace = "Prove2MeLambieHansonUhrikStrongGuessing"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R4-agent-missions-open24b-opus56__Prove2MeLambieHansonUhrikStrongGuessing.stationary_fibers.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeLambieHansonUhrikStrongGuessing"]
+statement_file = "missions/lambie-hanson-uhrik-disjoint-type-guessing/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/lambie-hanson-uhrik-disjoint-type-guessing/goal.lean"
+title = "A single ladder system works for every bounded-parameter sequence and coloring"
+summary = "A single ladder system works for every bounded-parameter sequence and coloring"
+source_short = "written proof in solved-conjectures; Lambie-Hanson–Uhrik, Question 6.1 and Definition 2.6, later ZFC two-parameter theorem"
+problem_label = "Lambie-Hanson–Uhrik’s disjoint-type guessing problem"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/lambie-hanson-uhrik-disjoint-type-guessing"
+upstream_pr = 2818
+
+[entry.meta]
+name = "A single ladder system works for every bounded-parameter sequence and coloring"
+description = "A Lean proof of this statement: There is a ladder system on the countable limit ordinals that for every sequence of normalized types with uniformly bounded depth and lower reach, and every countable coloring, has two disjoint stationary sets of one color whose full prefixes are fixed and interleave as prescribed up to role exchange. The original question bounds only the depth. The mission also bounds the lower reach, and it does not cover the independence result."
+arxiv = ["math.LO"]
+msc = ["03E05", "03E35"]
+informal = "There is a ladder system on the countable limit ordinals that for every sequence of normalized types with uniformly bounded depth and lower reach, and every countable coloring, has two disjoint stationary sets of one color whose full prefixes are fixed and interleave as prescribed up to role exchange."
+sessions = 1
+session_minutes = 30
+minutes = 6
+usd = 1.3
+tool_calls = 23
+written_proof = "no"
+
+[entry.meta.paper]
+title = "Lambie-Hanson–Uhrik’s disjoint-type guessing problem: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/lambie-hanson-uhrik-disjoint-type-guessing/STRONG-GUESSING.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Lambie-Hanson–Uhrik, Question 6.1 and Definition 2.6, later ZFC two-parameter theorem"
+url = "https://arxiv.org/pdf/2312.01828#page=15"
+
+[entry.review]
+divergences = "The original question bounds only the depth. The mission also bounds the lower reach, and it does not cover the independence result."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeSteinerbergerSmallAverageNorm.two_sphere_bound"
+namespace = "Prove2MeSteinerbergerSmallAverageNorm"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R5-agent-missions-open30c-proof-opus56__Prove2MeSteinerbergerSmallAverageNorm.two_sphere_bound.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeSteinerbergerSmallAverageNorm"]
+statement_file = "missions/steinerberger-small-average-eigenfunction-norms/two-sphere-bound.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/steinerberger-small-average-eigenfunction-norms/two-sphere-bound.lean"
+title = "Sharp cumulative growth with exponent 7/8 on the two-sphere"
+summary = "Sharp cumulative growth with exponent 7/8 on the two-sphere"
+source_short = "written proof in solved-conjectures; Stefan Steinerberger, Some Open Problems, §43, second question, in the March 31, 2026 revision and §46, p. 46 in the archived January 6, 2025 revision"
+problem_label = "Steinerberger’s small-average eigenfunction norm question"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/steinerberger-small-average-eigenfunction-norms"
+upstream_pr = 2818
+expose_helpers = true
+
+[[entry.port_fixes]]
+old = "  toFun p i := if (i:ℕ) ≤ k then MvPolynomial.coeff (mon i (k-i) 0) p.1 else MvPolynomial.coeff (mon (i-k-1) (k-1-(i-k-1)) 1) p.1\n"
+new = "  toFun p i := if (i:ℕ) ≤ k then p.1.coeff (mon i (k-i) 0) else p.1.coeff (mon (i-k-1) (k-1-(i-k-1)) 1)\n"
+
+[[entry.port_fixes]]
+old = "  ext m; rw [key _ m rfl, coeff_zero]\n"
+new = "  ext m; rw [key _ m rfl]; rfl\n"
+
+[[entry.port_fixes]]
+old = "        have z1 : coeff (m' + Finsupp.single 1 1 + Finsupp.single 1 1) p = 0 := ih c (by omega) _ (by simp [ev])\n"
+new = "        have z1 : p.coeff (m' + Finsupp.single 1 1 + Finsupp.single 1 1) = 0 := ih c (by omega) _ (by simp [ev])\n"
+
+[[entry.port_fixes]]
+old = "        have z0 : coeff (m' + Finsupp.single 0 1 + Finsupp.single 0 1) p = 0 := ih c (by omega) _ (by simp [ev])\n"
+new = "        have z0 : p.coeff (m' + Finsupp.single 0 1 + Finsupp.single 0 1) = 0 := ih c (by omega) _ (by simp [ev])\n"
+
+[[entry.port_fixes]]
+old = "        simp only [coeff_add, coeff_pderiv, coeff_zero] at e\n"
+new = "        simp only [MvPolynomial.coeff_add, coeff_pderiv, MvPolynomial.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at e\n"
+
+[[entry.port_fixes]]
+old = "        have e := congrArg (coeff m') hp.2\n"
+new = "        have e := congrArg (fun q : Poly 2 => q.coeff m') hp.2\n"
+
+[[entry.port_fixes]]
+old = "  have key : ∀ c : ℕ, ∀ m : Fin (2+1) →₀ ℕ, m 2 = c → coeff m p = 0 := by\n"
+new = "  have key : ∀ c : ℕ, ∀ m : Fin (2+1) →₀ ℕ, m 2 = c → p.coeff m = 0 := by\n"
+
+[[entry.port_fixes]]
+old = "    (h0 : ∀ a b, a + b = k → coeff (mon a b 0) p = 0) (h1 : ∀ a b, a + b + 1 = k → coeff (mon a b 1) p = 0) : p = 0 := by\n"
+new = "    (h0 : ∀ a b, a + b = k → p.coeff (mon a b 0) = 0) (h1 : ∀ a b, a + b + 1 = k → p.coeff (mon a b 1) = 0) : p = 0 := by\n"
+
+[[entry.port_fixes]]
+old = "  rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm,\n"
+new = "  rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm (value_cont p).aestronglyMeasurable,\n"
+
+[entry.meta]
+name = "Sharp cumulative growth with exponent 7/8 on the two-sphere"
+description = "A Lean proof of this statement: An ordered real orthonormal Laplace eigenbasis on the round two-sphere has cumulative L¹ norm at most C·N^(7/8) for all N≥1, and every such basis has cumulative L¹ norm at least c·N^(7/8) for all N≥1. This is the two-sphere companion bound. The mission goal is on the three-sphere. It is a side statement of its Prove2Me mission, not the goal."
+arxiv = ["math.CA", "math.AP"]
+msc = ["33C55", "35P20"]
+informal = "An ordered real orthonormal Laplace eigenbasis on the round two-sphere has cumulative L¹ norm at most C·N^(7/8) for all N≥1, and every such basis has cumulative L¹ norm at least c·N^(7/8) for all N≥1."
+sessions = 1
+session_minutes = 45
+minutes = 31
+usd = 4.84
+tool_calls = 53
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Steinerberger’s small-average eigenfunction norm question: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/steinerberger-small-average-eigenfunction-norms/TWO-SPHERE.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Stefan Steinerberger, Some Open Problems, §43, second question, in the March 31, 2026 revision and §46, p. 46 in the archived January 6, 2025 revision"
+url = "https://web.archive.org/web/20250520163530id_/https://faculty.washington.edu/steinerb/openproblems.pdf#page=46"
+
+[entry.review]
+divergences = "This is the two-sphere companion bound. The mission goal is on the three-sphere."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeConvexTilingSideAverages.unbounded_upper_mean"
+namespace = "Prove2MeConvexTilingSideAverages"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R4-agent-missions-open24b-opus56__Prove2MeConvexTilingSideAverages.unbounded_upper_mean.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeConvexTilingSideAverages"]
+statement_file = "missions/langi-wang-convex-tiling/unbounded-upper-mean.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/langi-wang-convex-tiling/unbounded-upper-mean.lean"
+title = "An admissible tiling with arbitrarily large circular side averages"
+summary = "An admissible tiling with arbitrarily large circular side averages"
+source_short = "written proof in solved-conjectures; Lángi and Wang, The Honeycomb Conjecture in Normed Planes and an Alpha-Convex Variant of a Theorem of Dowker, journal Question 5.1, arXiv v4 Question 5.6"
+problem_label = "Lángi–Wang’s disk-average question for convex tilings"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/langi-wang-convex-tiling"
+upstream_pr = 2818
+
+[entry.meta]
+name = "An admissible tiling with arbitrarily large circular side averages"
+description = "A Lean proof of this statement: There is such a tiling with inradius bound one and eccentricity bound twenty for which arbitrarily large disks have average geometric side count greater than any prescribed bound. It is a side statement of its Prove2Me mission, not the goal."
+arxiv = ["math.MG"]
+msc = ["52C20", "52A10"]
+informal = "There is such a tiling with inradius bound one and eccentricity bound twenty for which arbitrarily large disks have average geometric side count greater than any prescribed bound."
+sessions = 1
+session_minutes = 30
+minutes = 27
+usd = 1.72
+tool_calls = 31
+written_proof = "no"
+
+[entry.meta.paper]
+title = "Lángi–Wang’s disk-average question for convex tilings: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/langi-wang-convex-tiling/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Lángi and Wang, The Honeycomb Conjecture in Normed Planes and an Alpha-Convex Variant of a Theorem of Dowker, journal Question 5.1, arXiv v4 Question 5.6"
+url = "https://arxiv.org/pdf/2406.10622v4"
+
+[entry.review]
+divergences = "None found: the statement covers what its informal version says."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeSteinerbergerFlatTorusLength.unstable_length"
+namespace = "Prove2MeSteinerbergerFlatTorusLength"
+source = "solved-conjectures"
+harness_proof = "results/proofs/R4-agent-missions-open24b-opus56__Prove2MeSteinerbergerFlatTorusLength.unstable_length.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeSteinerbergerFlatTorusLength"]
+statement_file = "missions/steinerberger-flat-torus-length/unstable-length.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/steinerberger-flat-torus-length/unstable-length.lean"
+title = "Explicit higher-dimensional analytic family with exact growing optimal length"
+summary = "Explicit higher-dimensional analytic family with exact growing optimal length"
+source_short = "written proof in solved-conjectures; Stefan Steinerberger, Question 1.3, positive higher-dimensional torus result and length obstruction"
+problem_label = "Steinerberger’s closed-geodesic compactness problem"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/steinerberger-closed-geodesic-compactness"
+upstream_pr = 2818
+
+[entry.meta]
+name = "Explicit higher-dimensional analytic family with exact growing optimal length"
+description = "A Lean proof of this statement: For every m≥1 and N≥1 in dimension m+2, the written finite cosine sum has maximum absolute average m+exp(−N²). The shortest primitive direction achieving it has length exactly √(1+N²). The smoothness bound that makes this family an obstruction is not part of the statement. It is a side statement of its Prove2Me mission, not the goal."
+arxiv = ["math.DG", "math.CA"]
+msc = ["53C22", "42B05"]
+informal = "For every m≥1 and N≥1 in dimension m+2, the written finite cosine sum has maximum absolute average m+exp(−N²). The shortest primitive direction achieving it has length exactly √(1+N²)."
+sessions = 1
+session_minutes = 30
+minutes = 1
+usd = 0.2
+tool_calls = 6
+written_proof = "no"
+
+[entry.meta.paper]
+title = "Steinerberger’s closed-geodesic compactness problem: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/steinerberger-closed-geodesic-compactness/LENGTH.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Stefan Steinerberger, Question 1.3, positive higher-dimensional torus result and length obstruction"
+url = "https://doi.org/10.1017/S0004972718001636"
+
+[entry.review]
+divergences = "The smoothness bound that makes this family an obstruction is not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeSteinerbergerDelayPeriods.all_nonresonant_periods"
+namespace = "Prove2MeSteinerbergerDelayPeriods"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z1-agent-missions-fresh21-proof-opus56__Prove2MeSteinerbergerDelayPeriods.all_nonresonant_periods.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeSteinerbergerDelayPeriods"]
+statement_file = "missions/steinerberger-one-sided-delay-rigidity/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/steinerberger-one-sided-delay-rigidity/goal.lean"
+title = "Smooth counterexamples at every nonresonant period"
+summary = "Smooth counterexamples at every nonresonant period"
+source_short = "written proof in solved-conjectures; Stefan Steinerberger, A rigidity phenomenon for the Hardy–Littlewood maximal function, §3.1"
+problem_label = "Steinerberger’s one-sided delay rigidity conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/steinerberger-one-sided-delay-rigidity"
+upstream_pr = 2860
+
+[entry.meta]
+name = "Smooth counterexamples at every nonresonant period"
+description = "A Lean proof of this statement: For every T>0 such that 1 is no integer multiple of T, there is a smooth real function of least positive period T with both signs and mean zero over a period. It solves the one-sided equation at every negative point, is no constant plus one sinusoidal mode, and has exactly two simple zeros per period. The obstruction at resonant periods is not part of the statement."
+arxiv = ["math.CA", "math.DS"]
+msc = ["34K13", "42A16"]
+informal = "For every T>0 such that 1 is no integer multiple of T, there is a smooth real function of least positive period T with both signs and mean zero over a period. It solves the one-sided equation at every negative point, is no constant plus one sinusoidal mode, and has exactly two simple zeros per period."
+sessions = 1
+session_minutes = 45
+minutes = 2
+usd = 0.39
+tool_calls = 10
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Steinerberger’s one-sided delay rigidity conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/steinerberger-one-sided-delay-rigidity/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Stefan Steinerberger, A rigidity phenomenon for the Hardy–Littlewood maximal function, §3.1"
+url = "https://www.impan.pl/shop/en/publication/transaction/download/product/91307#page=13"
+
+[entry.review]
+divergences = "The obstruction at resonant periods is not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeSteinerbergerFlatTorusLength.exact_attainment"
+namespace = "Prove2MeSteinerbergerFlatTorusLength"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z1-agent-missions-fresh21-proof-opus56__Prove2MeSteinerbergerFlatTorusLength.exact_attainment.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeSteinerbergerFlatTorusLength"]
+statement_file = "missions/steinerberger-flat-torus-length/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/steinerberger-flat-torus-length/goal.lean"
+title = "Attainment for every continuous periodic function"
+summary = "Attainment for every continuous periodic function"
+source_short = "written proof in solved-conjectures; Stefan Steinerberger, Question 1.3, positive higher-dimensional torus result and length obstruction"
+problem_label = "Steinerberger’s closed-geodesic compactness problem"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/steinerberger-closed-geodesic-compactness"
+upstream_pr = 2860
+
+[entry.meta]
+name = "Attainment for every continuous periodic function"
+description = "A Lean proof of this statement: In any positive dimension, every real continuous function periodic under all integer coordinate translations has a primitive integer direction and base point attaining the maximum absolute closed-geodesic average over all nonzero closed directions. This is attainment on the standard flat tori of every dimension. The hyperbolic counterexample, the length bound and the other manifolds are not part of the statement."
+arxiv = ["math.DG", "math.CA"]
+msc = ["53C22", "42B05"]
+informal = "In any positive dimension, every real continuous function periodic under all integer coordinate translations has a primitive integer direction and base point attaining the maximum absolute closed-geodesic average over all nonzero closed directions."
+sessions = 1
+session_minutes = 45
+minutes = 2
+usd = 0.45
+tool_calls = 8
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Steinerberger’s closed-geodesic compactness problem: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/steinerberger-closed-geodesic-compactness/LENGTH.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Stefan Steinerberger, Question 1.3, positive higher-dimensional torus result and length obstruction"
+url = "https://doi.org/10.1017/S0004972718001636"
+
+[entry.review]
+divergences = "This is attainment on the standard flat tori of every dimension. The hyperbolic counterexample, the length bound and the other manifolds are not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeLargestTerminalAvoidance.explicit_leading_term"
+namespace = "Prove2MeLargestTerminalAvoidance"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z1-agent-missions-fresh21-proof-opus56__Prove2MeLargestTerminalAvoidance.explicit_leading_term.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeLargestTerminalAvoidance"]
+statement_file = "missions/pantone-bona-asymptotic/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/pantone-bona-asymptotic/goal.lean"
+title = "Exact leading term for the original length-five conjecture"
+summary = "Exact leading term for the original length-five conjecture"
+source_short = "written proof in solved-conjectures; Bóna and Pantone, Permutations avoiding sets of patterns with long monotone subsequences, Conjecture 6.4"
+problem_label = "Pantone–Bóna’s asymptotic conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/pantone-bona-asymptotic"
+upstream_pr = 2860
+expose_helpers = true
+
+[entry.meta]
+name = "Exact leading term for the original length-five conjecture"
+description = "A Lean proof of this statement: The number of length-n permutations avoiding 12354, 12453, 13452 and 23451 is asymptotic to (625√3/(192π))·10ⁿ/n⁴. The original conjecture asks only that some constant exists. This proof gives the explicit constant 625√3/(192π) for length five. The explicit constants for other pattern lengths are not part of the statement."
+arxiv = ["math.CO"]
+msc = ["05A16", "05A05"]
+informal = "The number of length-n permutations avoiding 12354, 12453, 13452 and 23451 is asymptotic to (625√3/(192π))·10ⁿ/n⁴."
+sessions = 1
+session_minutes = 45
+minutes = 22
+usd = 4.25
+tool_calls = 49
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Pantone–Bóna’s asymptotic conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/pantone-bona-asymptotic/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Bóna and Pantone, Permutations avoiding sets of patterns with long monotone subsequences, Conjecture 6.4"
+url = "https://arxiv.org/html/2103.06918v2#S6.SS4"
+
+[entry.review]
+divergences = "The original conjecture asks only that some constant exists. This proof gives the explicit constant 625√3/(192π) for length five. The explicit constants for other pattern lengths are not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeErdosHajnalVectorColoring.hall_separation"
+namespace = "Prove2MeErdosHajnalVectorColoring"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z1-agent-missions-fresh21-proof-opus56__Prove2MeErdosHajnalVectorColoring.hall_separation.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeErdosHajnalVectorColoring"]
+statement_file = "missions/erdos-hajnal-szemeredi-independence/hall-separation.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/erdos-hajnal-szemeredi-independence/hall-separation.lean"
+title = "Hall ratio at most 4+ε with growing vector chromatic number"
+summary = "Hall ratio at most 4+ε with growing vector chromatic number"
+source_short = "written proof in solved-conjectures; Erdős–Hajnal–Szemerédi, independence-ratio problem and the vector-coloring strengthening"
+problem_label = "Erdős–Hajnal–Szemerédi independence-ratio problem"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/erdos-hajnal-szemeredi-independence"
+upstream_pr = 2860
+
+[[entry.port_fixes]]
+old = "Finset.prod_le_prod "
+new = "Finset.prod_le_prod₀ "
+count = 3
+
+[entry.meta]
+name = "Hall ratio at most 4+ε with growing vector chromatic number"
+description = "A Lean proof of this statement: There is an absolute c>0 so that for each ε>0 and all sufficiently large n, some graph on at most n vertices has Hall ratio at most 4+ε and has no vector t-coloring for any 1<t<c√log log n. This is the finite separation of Hall ratio and vector chromatic number, not the 1982 independence question. It is a side statement of its Prove2Me mission, not the goal."
+arxiv = ["math.CO"]
+msc = ["05C15", "05C72"]
+informal = "There is an absolute c>0 so that for each ε>0 and all sufficiently large n, some graph on at most n vertices has Hall ratio at most 4+ε and has no vector t-coloring for any 1<t<c√log log n."
+sessions = 1
+session_minutes = 45
+minutes = 17
+usd = 3.81
+tool_calls = 28
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Erdős–Hajnal–Szemerédi independence-ratio problem: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/erdos-hajnal-szemeredi-independence/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Erdős–Hajnal–Szemerédi, independence-ratio problem and the vector-coloring strengthening"
+url = "https://users.renyi.hu/~p_erdos/1982-11.pdf"
+
+[entry.review]
+divergences = "This is the finite separation of Hall ratio and vector chromatic number, not the 1982 independence question."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeConvexTilingSideAverages.lower_mean"
+namespace = "Prove2MeConvexTilingSideAverages"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z1-agent-missions-fresh21-proof-opus56__Prove2MeConvexTilingSideAverages.lower_mean.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeConvexTilingSideAverages"]
+statement_file = "missions/langi-wang-convex-tiling/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/langi-wang-convex-tiling/goal.lean"
+title = "Lower average at most six and infinitely many low-sided polygons"
+summary = "Lower average at most six and infinitely many low-sided polygons"
+source_short = "written proof in solved-conjectures; Lángi and Wang, The Honeycomb Conjecture in Normed Planes and an Alpha-Convex Variant of a Theorem of Dowker, journal Question 5.1, arXiv v4 Question 5.6"
+problem_label = "Lángi–Wang’s disk-average question for convex tilings"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/langi-wang-convex-tiling"
+upstream_pr = 2860
+
+[entry.meta]
+name = "Lower average at most six and infinitely many low-sided polygons"
+description = "A Lean proof of this statement: For every such tiling, arbitrarily large centered disks have average geometric side count at most 6+ε for each ε>0. Every tile has finitely many extreme vertices, and infinitely many tiles have at most six geometric sides. This is the lower limit for geometric sides. Lángi and Wang count edges split at junctions, which can be more, so the statement is weaker than their question."
+arxiv = ["math.MG"]
+msc = ["52C20", "52A10"]
+informal = "For every such tiling, arbitrarily large centered disks have average geometric side count at most 6+ε for each ε>0. Every tile has finitely many extreme vertices, and infinitely many tiles have at most six geometric sides."
+sessions = 1
+session_minutes = 45
+minutes = 6
+usd = 1.28
+tool_calls = 15
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Lángi–Wang’s disk-average question for convex tilings: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/langi-wang-convex-tiling/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Lángi and Wang, The Honeycomb Conjecture in Normed Planes and an Alpha-Convex Variant of a Theorem of Dowker, journal Question 5.1, arXiv v4 Question 5.6"
+url = "https://arxiv.org/pdf/2406.10622v4"
+
+[entry.review]
+divergences = "This is the lower limit for geometric sides. Lángi and Wang count edges split at junctions, which can be more, so the statement is weaker than their question."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeDArcaisDistinctZeros.positive_density_scale"
+namespace = "Prove2MeDArcaisDistinctZeros"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z1-agent-missions-fresh21-proof-opus56__Prove2MeDArcaisDistinctZeros.positive_density_scale.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeDArcaisDistinctZeros"]
+statement_file = "missions/darcais-distinct-right-half-plane-zeros/positive-density-scale.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/darcais-distinct-right-half-plane-zeros/positive-density-scale.lean"
+title = "Quantitative location on a set of indices of positive lower density"
+summary = "Quantitative location on a set of indices of positive lower density"
+source_short = "written proof in solved-conjectures; Charlton, Heim, Neuhauser, Stumpenhusen and Tröger, A Positive Proportion of the Reduced D’Arcais Polynomials is not Hurwitz, §4"
+problem_label = "Charlton et al.’s distinct D’Arcais zeros question"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/darcais-distinct-right-half-plane-zeros"
+upstream_pr = 2860
+
+[entry.meta]
+name = "Quantitative location on a set of indices of positive lower density"
+description = "A Lean proof of this statement: There exist positive constants B and δ such that a positive lower density of positive indices n admit a zero of modulus at most B/n and real part at least δ/n. This is the positive-proportion conclusion. The scaled limit along multiples of primes is not part of the statement. It is a side statement of its Prove2Me mission, not the goal."
+arxiv = ["math.NT", "math.CV"]
+msc = ["11P82", "30C15"]
+informal = "There exist positive constants B and δ such that a positive lower density of positive indices n admit a zero of modulus at most B/n and real part at least δ/n."
+sessions = 1
+session_minutes = 45
+minutes = 13
+usd = 2.8
+tool_calls = 58
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Charlton et al.’s distinct D’Arcais zeros question: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/darcais-distinct-right-half-plane-zeros/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Charlton, Heim, Neuhauser, Stumpenhusen and Tröger, A Positive Proportion of the Reduced D’Arcais Polynomials is not Hurwitz, §4"
+url = "https://arxiv.org/html/2608.18842v2#S4"
+
+[entry.review]
+divergences = "This is the positive-proportion conclusion. The scaled limit along multiples of primes is not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeErdosHajnalMixedOrdinalChromatic.pure_powers"
+namespace = "Prove2MeErdosHajnalMixedOrdinalChromatic"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z1-agent-missions-fresh21-proof-opus56__Prove2MeErdosHajnalMixedOrdinalChromatic.pure_powers.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeErdosHajnalMixedOrdinalChromatic"]
+statement_file = "missions/erdos-hajnal-ordinal-square-chromatic/pure-powers.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/erdos-hajnal-ordinal-square-chromatic/pure-powers.lean"
+title = "At regular κ only positive finite powers occur"
+summary = "At regular κ only positive finite powers occur"
+source_short = "written proof in solved-conjectures; Erdős–Hajnal, Erdős Problem 919, later conditional mixed-order classification"
+problem_label = "Erdős–Hajnal’s ordinal-square chromatic problem"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/erdos-hajnal-ordinal-square-chromatic"
+upstream_pr = 2860
+
+[[entry.port_fixes]]
+old = "      rw [this, Cardinal.mk_emptyCollection]\n"
+new = "      rw [this, Cardinal.mk_eq_zero]\n"
+
+[entry.meta]
+name = "At regular κ only positive finite powers occur"
+description = "A Lean proof of this statement: For any regular uncountable cardinal κ and infinite μ<κ, an ordinal τ of size κ has a witness of global chromatic number κ exactly if there is a cardinal-local witness on κ and τ is a positive finite ordinal power of κ. The theorem is an equivalence for orders of cardinality κ. A graph exists on the order exactly when the order is a positive finite power of κ and a corresponding graph exists on κ itself. It reduces the question to that cardinal and does not answer it. It is a side statement of its Prove2Me mission, not the goal."
+arxiv = ["math.LO", "math.CO"]
+msc = ["03E05", "05C15"]
+informal = "For any regular uncountable cardinal κ and infinite μ<κ, an ordinal τ of size κ has a witness of global chromatic number κ exactly if there is a cardinal-local witness on κ and τ is a positive finite ordinal power of κ."
+sessions = 1
+session_minutes = 45
+minutes = 5
+usd = 1.05
+tool_calls = 20
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Erdős–Hajnal’s ordinal-square chromatic problem: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/erdos-hajnal-ordinal-square-chromatic/MIXED-ORDER-SPECTRUM.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Erdős–Hajnal, Erdős Problem 919, later conditional mixed-order classification"
+url = "https://users.renyi.hu/~p_erdos/1969-13.pdf#page=3"
+
+[entry.review]
+divergences = "The theorem is an equivalence for orders of cardinality κ. A graph exists on the order exactly when the order is a positive finite power of κ and a corresponding graph exists on κ itself. It reduces the question to that cardinal and does not answer it."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeHanSphericalHarmonics.simultaneous_bases"
+namespace = "Prove2MeHanSphericalHarmonics"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Y1-agent-missions-second6-opus56__Prove2MeHanSphericalHarmonics.simultaneous_bases.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeHanSphericalHarmonics"]
+statement_file = "missions/han-spherical-harmonic-saturation/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/han-spherical-harmonic-saturation/goal.lean"
+title = "Simultaneous strong norm growth for a single choice of bases"
+summary = "Simultaneous strong norm growth for a single choice of bases"
+source_short = "written proof in solved-conjectures; Xiaolong Han, Problem 1 and equation (1.1)"
+problem_label = "Han’s simultaneous spherical-harmonic saturation question"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/han-spherical-harmonic-saturation"
+upstream_pr = 2860
+expose_helpers = true
+
+[[entry.port_fixes]]
+old = "lemma reim_coeff {n : ℕ} (a b : Poly n) (m : Fin (n+1) →₀ ℕ) (h : MvPolynomial.coeff m (toC a + MvPolynomial.C Complex.I * toC b) = 0) :\n"
+new = "lemma reim_coeff {n : ℕ} (a b : Poly n) (m : Fin (n+1) →₀ ℕ) (h : (toC a + MvPolynomial.C Complex.I * toC b).coeff m = 0) :\n"
+
+[[entry.port_fixes]]
+old = "    have h2 : eLpNormEssSup (value u) (surface n) ≠ ⊤ := by rw [← eLpNorm_exponent_top]; exact hm.2.ne\n"
+new = "    have h2 : eLpNormEssSup (value u) (surface n) ≠ ⊤ := by rw [← eLpNorm_exponent_top (value_cont u).aestronglyMeasurable]; exact (memLp_iff.1 hm).ne\n"
+
+[[entry.port_fixes]]
+old = "    rw [harmonicNorm, eLpNorm_exponent_top]\n"
+new = "    rw [harmonicNorm, eLpNorm_exponent_top (value_cont u).aestronglyMeasurable]\n"
+
+[[entry.port_fixes]]
+old = "  rw [harmonicNorm, eLpNorm_exponent_top]\n"
+new = "  rw [harmonicNorm, eLpNorm_exponent_top (value_cont u).aestronglyMeasurable]\n"
+
+[[entry.port_fixes]]
+old = "derivative (CPoly n)"
+new = "derivative (R := CPoly n)"
+count = 14
+
+[[entry.port_fixes]]
+old = "derivative R"
+new = "derivative (R := R)"
+
+[[entry.port_fixes]]
+old = "derivative ℂ"
+new = "derivative (R := ℂ)"
+count = 9
+
+[entry.meta]
+name = "Simultaneous strong norm growth for a single choice of bases"
+description = "A Lean proof of this statement: For every sphere dimension n≥2, there are real orthonormal bases of each positive degree k so that, for each p in (2,∞], the Lp norm of every basis vector is between two positive constants depending only on n and p times k to the sharp Sogge exponent. This covers every sphere dimension at least two and every p>2, including infinity. The extension to finitely many witness families is not part of the statement."
+arxiv = ["math.CA", "math.AP"]
+msc = ["33C55", "35P20"]
+informal = "For every sphere dimension n≥2, there are real orthonormal bases of each positive degree k so that, for each p in (2,∞], the Lp norm of every basis vector is between two positive constants depending only on n and p times k to the sharp Sogge exponent."
+sessions = 2
+session_minutes = 45
+minutes = 63
+usd = 9.07
+tool_calls = 130
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Han’s simultaneous spherical-harmonic saturation question: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/han-spherical-harmonic-saturation/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Xiaolong Han, Problem 1 and equation (1.1)"
+url = "https://arxiv.org/html/2609.14023v3"
+
+[entry.review]
+divergences = "This covers every sphere dimension at least two and every p>2, including infinity. The extension to finitely many witness families is not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeStableDominationThreshold.subcubic_barrier"
+namespace = "Prove2MeStableDominationThreshold"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z1-agent-missions-fresh21-proof-opus56__Prove2MeStableDominationThreshold.subcubic_barrier.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeStableDominationThreshold"]
+statement_file = "missions/de-berg-sadhukhan-spieksma-stable-domination-threshold/subcubic-barrier.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/de-berg-sadhukhan-spieksma-stable-domination-threshold/subcubic-barrier.lean"
+title = "Linear recourse at a fixed tolerance on bipartite subcubic inputs"
+summary = "Linear recourse at a fixed tolerance on bipartite subcubic inputs"
+source_short = "written proof in solved-conjectures; de Berg, Sadhukhan and Spieksma, concluding remarks on domination at fixed maximum degree"
+problem_label = "de Berg–Sadhukhan–Spieksma’s stable domination threshold"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/de-berg-sadhukhan-spieksma-stable-domination-threshold"
+upstream_pr = 2860
+
+[entry.meta]
+name = "Linear recourse at a fixed tolerance on bipartite subcubic inputs"
+description = "A Lean proof of this statement: Some positive ε and c work for every deterministic strategy attaining ratio 1+ε on all bipartite degree-three inputs. For every size threshold it has a bipartite subcubic arrival at a prefix beyond that threshold with membership changes at least c times the current number of vertices. This is the degree-three obstruction, for deterministic strategies. The degree-two scheme is separate. It is a side statement of its Prove2Me mission, not the goal."
+arxiv = ["cs.DS", "math.CO"]
+msc = ["68W27", "05C69"]
+informal = "Some positive ε and c work for every deterministic strategy attaining ratio 1+ε on all bipartite degree-three inputs. For every size threshold it has a bipartite subcubic arrival at a prefix beyond that threshold with membership changes at least c times the current number of vertices."
+sessions = 1
+session_minutes = 45
+minutes = 12
+usd = 2.27
+tool_calls = 20
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "de Berg–Sadhukhan–Spieksma’s stable domination threshold: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/de-berg-sadhukhan-spieksma-stable-domination-threshold/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "de Berg, Sadhukhan and Spieksma, concluding remarks on domination at fixed maximum degree"
+url = "https://arxiv.org/html/2412.13358v1#S5"
+
+[entry.review]
+divergences = "This is the degree-three obstruction, for deterministic strategies. The degree-two scheme is separate."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MePermanentFace.threshold_unique_minimizer"
+namespace = "Prove2MePermanentFace"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z1-agent-missions-fresh21-proof-opus56__Prove2MePermanentFace.threshold_unique_minimizer.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MePermanentFace"]
+statement_file = "missions/pula-song-wanless-permanent-threshold/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/pula-song-wanless-permanent-threshold/goal.lean"
+title = "Unique permanent minimizer at and above the threshold"
+summary = "Unique permanent minimizer at and above the threshold"
+source_short = "written proof in solved-conjectures; Pula–Song–Wanless, Minimum permanents on two faces of the polytope of doubly stochastic matrices, Conjecture 2.1"
+problem_label = "Pula–Song–Wanless conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/pula-song-wanless"
+upstream_pr = 2860
+
+[[entry.port_fixes]]
+old = "Finset.prod_le_prod "
+new = "Finset.prod_le_prod₀ "
+count = 2
+
+[entry.meta]
+name = "Unique permanent minimizer at and above the threshold"
+description = "A Lean proof of this statement: For positive m and n > 1 with n ≥ m + √m, the displayed block matrix lies on the doubly stochastic face with top-left diagonal support and all other positions allowed. It uniquely minimizes the permanent there and has the stated factorial permanent. This is the direction at and above the threshold, including equality. The cohesive direction below it is the separate entry cohesive_below_threshold. Neither statement covers the claim that the support is not barycentric below the threshold."
+arxiv = ["math.CO"]
+msc = ["15A15", "15B51"]
+informal = "For positive m and n > 1 with n ≥ m + √m, the displayed block matrix lies on the doubly stochastic face with top-left diagonal support and all other positions allowed. It uniquely minimizes the permanent there and has the stated factorial permanent."
+sessions = 1
+session_minutes = 45
+minutes = 36
+usd = 6.51
+tool_calls = 47
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Pula–Song–Wanless conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/f4dc8bea4f4825e446450029d9e74c75c0ca1742/results/pula-song-wanless/proof.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Pula–Song–Wanless, Minimum permanents on two faces of the polytope of doubly stochastic matrices, Conjecture 2.1"
+url = "https://cs.du.edu/~mathfiles/preprints/nsm-math-preprint-1022.pdf"
+
+[entry.review]
+divergences = "This is the direction at and above the threshold, including equality. The cohesive direction below it is the separate entry cohesive_below_threshold. Neither statement covers the claim that the support is not barycentric below the threshold."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeCurrieMorphicWords.all_source_images"
+namespace = "Prove2MeCurrieMorphicWords"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Y2-agent-missions-left14-opus56__Prove2MeCurrieMorphicWords.all_source_images.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeCurrieMorphicWords"]
+statement_file = "missions/currie-conjecture-19/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/currie-conjecture-19/goal.lean"
+title = "Exact complexity and unattained exponent for every listed morphism"
+summary = "Exact complexity and unattained exponent for every listed morphism"
+source_short = "written proof in solved-conjectures; J. D. Currie, Words with factor complexity 2n+1 and minimal critical exponent, journal Conjecture 19, arXiv v3 Conjecture 1"
+problem_label = "Currie's conjecture on complexity 2n+1 and critical exponent"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/currie-conjecture-19"
+upstream_pr = 2866
+expose_helpers = true
+
+[entry.meta]
+name = "Exact complexity and unattained exponent for every listed morphism"
+description = "A Lean proof of this statement: For all morphisms in the two journal and two preprint figures, the specified fixed-point image has 2n+1 distinct factors of length n for every n, and critical exponent 2+1/(λ²−1) with λ the root of X³−2X²+X−1 in (1,2). No factor with any positive period attains this exponent. This covers all twenty words of the journal and arXiv versions, including the exact value of the critical exponent."
+arxiv = ["math.CO", "cs.FL"]
+msc = ["68R15"]
+informal = "For all morphisms in the two journal and two preprint figures, the specified fixed-point image has 2n+1 distinct factors of length n for every n, and critical exponent 2+1/(λ²−1) with λ the root of X³−2X²+X−1 in (1,2). No factor with any positive period attains this exponent."
+sessions = 2
+session_minutes = 45
+minutes = 59
+usd = 5.71
+tool_calls = 90
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Currie's conjecture on complexity 2n+1 and critical exponent: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/currie-conjecture-19/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "J. D. Currie, Words with factor complexity 2n+1 and minimal critical exponent, journal Conjecture 19, arXiv v3 Conjecture 1"
+url = "https://arxiv.org/abs/2507.09387v3"
+
+[entry.review]
+divergences = "This covers all twenty words of the journal and arXiv versions, including the exact value of the critical exponent."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeStackSortingPassCount.count_at_most_n_minus_five"
+namespace = "Prove2MeStackSortingPassCount"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Y2-agent-missions-left14-opus56__Prove2MeStackSortingPassCount.count_at_most_n_minus_five.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeStackSortingPassCount"]
+statement_file = "missions/claesson-dukes-steingrimsson-stack-sorting/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/claesson-dukes-steingrimsson-stack-sorting/goal.lean"
+title = "Exact formula at every order n≥8"
+summary = "Exact formula at every order n≥8"
+source_short = "written proof in solved-conjectures; Claesson, Dukes and Steingrímsson, Permutations sortable by n−4 passes through a stack, Conjecture 2.4"
+problem_label = "Claesson–Dukes–Steingrímsson’s stack-sorting conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/claesson-dukes-steingrimsson-stack-sorting"
+upstream_pr = 2866
+expose_helpers = true
+
+[entry.meta]
+name = "Exact formula at every order n≥8"
+description = "A Lean proof of this statement: For every n≥8, sixty times the number of permutations sorted within n−5 West stack passes is (n−5)! times 60n⁵−600n⁴+506n³+11241n²−38369n+34236. This is the form with at most n − 5 passes. The exact-depth form is not part of the statement."
+arxiv = ["math.CO"]
+msc = ["05A05", "05A15"]
+informal = "For every n≥8, sixty times the number of permutations sorted within n−5 West stack passes is (n−5)! times 60n⁵−600n⁴+506n³+11241n²−38369n+34236."
+sessions = 2
+session_minutes = 45
+minutes = 50
+usd = 3.85
+tool_calls = 89
+written_proof = "later"
+
+[entry.meta.paper]
+title = "Claesson–Dukes–Steingrímsson’s stack-sorting conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/claesson-dukes-steingrimsson-stack-sorting/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Claesson, Dukes and Steingrímsson, Permutations sortable by n−4 passes through a stack, Conjecture 2.4"
+url = "https://arxiv.org/abs/0812.0143v2"
+
+[entry.review]
+divergences = "This is the form with at most n − 5 passes. The exact-depth form is not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeDivisorSumPreimages.dominant_family_density"
+namespace = "Prove2MeDivisorSumPreimages"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Y2-agent-missions-left14-opus56__Prove2MeDivisorSumPreimages.dominant_family_density.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6", "Claude Opus 5.5"]
+def_modules = ["Definitions.Def_Prove2MeDivisorSumPreimages"]
+statement_file = "missions/erdos-granville-pomerance-spiro/dominant-family-density.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/erdos-granville-pomerance-spiro/dominant-family-density.lean"
+title = "Natural density of the two dominant primes"
+summary = "Natural density of the two dominant primes"
+source_short = "written proof in solved-conjectures; Erdős–Granville–Pomerance–Spiro, Conjecture 4, and Erdős Problem 955"
+problem_label = "Erdős–Granville–Pomerance–Spiro conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/erdos-granville-pomerance-spiro"
+upstream_pr = 2866
+
+[entry.meta]
+name = "Natural density of the two dominant primes"
+description = "A Lean proof of this statement: The family n=pqℓ with p,q prime, p>qℓ and q>ℓ has natural density (log 2)^2. This is the natural density (log 2)² of the family in the first row of the table. The preimage conclusion for that family is not part of the statement. It is a side statement of its Prove2Me mission, not the goal."
+arxiv = ["math.NT"]
+msc = ["11N60", "11A25"]
+informal = "The family n=pqℓ with p,q prime, p>qℓ and q>ℓ has natural density (log 2)^2."
+sessions = 2
+session_minutes = 45
+minutes = 27
+usd = 3.29
+tool_calls = 120
+written_proof = "later"
+
+[entry.meta.paper]
+title = "Erdős–Granville–Pomerance–Spiro conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/erdos-granville-pomerance-spiro/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Erdős–Granville–Pomerance–Spiro, Conjecture 4, and Erdős Problem 955"
+url = "https://math.dartmouth.edu/~carlp/iterate.pdf"
+
+[entry.review]
+divergences = "This is the natural density (log 2)² of the family in the first row of the table. The preimage conclusion for that family is not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeMalek.proper_degree_equality"
+namespace = "Prove2MeMalek"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Y2-agent-missions-left14-opus56__Prove2MeMalek.proper_degree_equality.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6", "Claude Opus 5.5"]
+def_modules = ["Definitions.Def_Prove2MeMalek"]
+statement_file = "missions/malek-subpermanent/proper-degree-equality.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/malek-subpermanent/proper-degree-equality.lean"
+title = "Equality for every proper degree at least two"
+summary = "Equality for every proper degree at least two"
+source_short = "written proof in solved-conjectures; M. Malek’s endpoint conjecture; Cheon and Wanless, permanents survey, §5, p. 324; Minc Conjecture 3 discussion"
+problem_label = "Malek's conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/malek-subpermanent"
+upstream_pr = 2866
+
+[[entry.port_fixes]]
+old = "  · rintro rfl i; rfl\n  · intro hg; apply Function.Embedding.ext; intro i; exact hg i\n"
+new = "  · rintro rfl i; rfl\n"
+
+[[entry.port_fixes]]
+old = "  constructor\n  · rintro rfl i; rfl\n"
+new = "  constructor\n"
+
+[[entry.port_fixes]]
+old = "  simp only [Finset.mem_filter, Finset.mem_univ, true_and]\n  constructor\n"
+new = "  simp only [Finset.mem_filter, Finset.mem_univ, true_and]\n"
+
+[[entry.port_fixes]]
+old = "  ext g\n  simp only [Finset.mem_filter, Finset.mem_univ, true_and]\n"
+new = "  ext g\n"
+
+[[entry.port_fixes]]
+old = "  congr 2\n  ext g\n"
+new = "  congr 2\n"
+
+[[entry.port_fixes]]
+old = "Finset.prod_le_one "
+new = "Finset.prod_le_one₀ "
+
+[entry.meta]
+name = "Equality for every proper degree at least two"
+description = "A Lean proof of this statement: For 2 ≤ k < n, equality in the transform inequality holds exactly when A is the constant doubly stochastic matrix with entries 1/n. This is the equality case for 2 ≤ k < n. The inequality itself is not part of the statement. It is a side statement of its Prove2Me mission, not the goal."
+arxiv = ["math.CO"]
+msc = ["15A15", "15B51"]
+informal = "For 2 ≤ k < n, equality in the transform inequality holds exactly when A is the constant doubly stochastic matrix with entries 1/n."
+sessions = 6
+session_minutes = 45
+minutes = 173
+usd = 17.86
+tool_calls = 396
+written_proof = "later"
+
+[entry.meta.paper]
+title = "Malek's conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/f4dc8bea4f4825e446450029d9e74c75c0ca1742/results/malek-subpermanent/proof.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "M. Malek’s endpoint conjecture; Cheon and Wanless, permanents survey, §5, p. 324; Minc Conjecture 3 discussion"
+url = "https://users.monash.edu.au/~iwanless/papers/permsurveyLAA.pdf"
+
+[entry.review]
+divergences = "This is the equality case for 2 ≤ k < n. The inequality itself is not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeBuilderBlockerGeneralPosition.both_starters"
+namespace = "Prove2MeBuilderBlockerGeneralPosition"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Y2-agent-missions-left14-opus56__Prove2MeBuilderBlockerGeneralPosition.both_starters.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6", "Claude Opus 5.5"]
+def_modules = ["Definitions.Def_Prove2MeBuilderBlockerGeneralPosition"]
+statement_file = "missions/builder-blocker-general-position-complexity/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/builder-blocker-general-position-complexity/goal.lean"
+title = "PSPACE-completeness when Builder starts and when Blocker starts"
+summary = "PSPACE-completeness when Builder starts and when Blocker starts"
+source_short = "written proof in solved-conjectures; Klavžar, Tian and Tuite, arXiv Conjecture 5.5 and published Conjecture 11"
+problem_label = "Builder–Blocker general position complexity conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/builder-blocker-general-position-complexity"
+upstream_pr = 2871
+
+[[entry.port_fixes]]
+old = "  rw[this,jB,ha,hz,←jx M c0 w z,Qn h0]\n"
+new = "  rw[this,jB,ha,hz,←jx M c0 w z,Qn h0];rfl\n"
+
+[[entry.port_fixes]]
+old = "  rw[this,jB,ha,hz,←jx M c0 w z,Qp h0]\n"
+new = "  rw[this,jB,ha,hz,←jx M c0 w z,Qp h0];rfl\n"
+
+[entry.meta]
+name = "PSPACE-completeness when Builder starts and when Blocker starts"
+description = "A Lean proof of this statement: For either starting player, deciding if optimal play from the empty set on a diameter-two graph reaches at least the given final cardinality is PSPACE-complete. This covers PSPACE-completeness in the standard sense, for Turing machines with polynomial space and polynomial-time many-one reductions from every PSPACE language, for both starting players. The inputs are graphs of diameter two with the threshold in unary, so hardness holds even for these graphs. Membership for graphs of larger diameter and the exact game values in the written proof are not part of the statement. The Lean proof uses the same two host graphs, but it proves the hardness of the game played inside them instead of citing it."
+arxiv = ["cs.CC", "math.CO"]
+msc = ["68Q17", "91A43"]
+informal = "For either starting player, deciding if optimal play from the empty set on a diameter-two graph reaches at least the given final cardinality is PSPACE-complete."
+sessions = 8
+session_minutes = 45
+minutes = 279
+usd = 29.44
+tool_calls = 676
+written_proof = "later"
+
+[entry.meta.paper]
+title = "Builder–Blocker general position complexity conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/builder-blocker-general-position-complexity/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Klavžar, Tian and Tuite, arXiv Conjecture 5.5 and published Conjecture 11"
+url = "https://arxiv.org/abs/2310.19949v2"
+
+[entry.review]
+divergences = "This covers PSPACE-completeness in the standard sense, for Turing machines with polynomial space and polynomial-time many-one reductions from every PSPACE language, for both starting players. The inputs are graphs of diameter two with the threshold in unary, so hardness holds even for these graphs. Membership for graphs of larger diameter and the exact game values in the written proof are not part of the statement. The Lean proof uses the same two host graphs, but it proves the hardness of the game played inside them instead of citing it."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeHasseCoefficients.cartier_reciprocity"
+namespace = "Prove2MeHasseCoefficients"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z3-agent-missions-new47-proof-opus56__Prove2MeHasseCoefficients.cartier_reciprocity.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6", "Claude Opus 5.5"]
+def_modules = ["Definitions.Def_Prove2MeHasseCoefficients"]
+statement_file = "missions/bogo-li-pi17-partial-hasse/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/bogo-li-pi17-partial-hasse/goal.lean"
+title = "Coefficient reciprocity in the genus-two family of Bogo and Li"
+summary = "Coefficient reciprocity in the genus-two family of Bogo and Li"
+source_short = "written proof in solved-conjectures; Bogo and Li, Section 5.3"
+problem_label = "Bogo–Li’s self-reciprocity conjecture for partial Hasse polynomials of Π₁₇"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/bogo-li-pi17-partial-hasse"
+upstream_pr = 2880
+
+[entry.meta]
+name = "Coefficient reciprocity in the genus-two family of Bogo and Li"
+description = "A Lean proof of this statement: In prime characteristic p other than 2 or 17, let cₖ be the coefficient of Xᵏ in the family quintic raised to (p−1)/2. Its coefficients in the parameter are symmetric about degree (5(p−1)/2−k)/2 and vanish beyond twice this degree. This is the scaling symmetry of the coefficients of f^((p−1)/2). It is elementary, and the hypotheses on p and u are not used. Hasse invariants and the conjecture itself are not part of the statement."
+arxiv = ["math.NT", "math.AG"]
+msc = ["11G20", "14H40"]
+informal = "In prime characteristic p other than 2 or 17, let cₖ be the coefficient of Xᵏ in the family quintic raised to (p−1)/2. Its coefficients in the parameter are symmetric about degree (5(p−1)/2−k)/2 and vanish beyond twice this degree."
+sessions = 1
+session_minutes = 45
+minutes = 4
+usd = 0.56
+tool_calls = 13
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Bogo–Li’s self-reciprocity conjecture for partial Hasse polynomials of Π₁₇: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/560269ba4213a56063f21a89806e8ffb75ffd936/results/bogo-li-pi17-partial-hasse/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Bogo and Li, Section 5.3"
+url = "https://arxiv.org/abs/2601.16944"
+
+[entry.prior]
+repo = "lefttosolve2/open-math-agents"
+url = "https://github.com/lefttosolve2/open-math-agents/pull/96322"
+date = "2026-11-30"
+pr = 96322
+note = "Marcus Buffett's Lean proof of the same symmetry, for the normalized Cartier–Manin entries."
+
+[entry.review]
+divergences = "This is the scaling symmetry of the coefficients of f^((p−1)/2). It is elementary, and the hypotheses on p and u are not used. Hasse invariants and the conjecture itself are not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeUnitPlane.dyadic_estimate"
+namespace = "Prove2MeUnitPlane"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z3-agent-missions-new47-proof-opus56__Prove2MeUnitPlane.dyadic_estimate.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeUnitPlane"]
+statement_file = "missions/erdos-unit-dyadic/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/erdos-unit-dyadic/goal.lean"
+title = "A fixed Gaussian interaction approximates the planar unit count"
+summary = "A fixed Gaussian interaction approximates the planar unit count"
+source_short = "written proof in solved-conjectures; OpenAI Codex, planar unit-distance moments, Theorem 2"
+problem_label = "Counting planar unit distances by polynomial moments"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/erdos-unit-distance-moments"
+upstream_pr = 2880
+
+[[entry.port_fixes]]
+old = "      have e2 : Ideal.Quotient.mk I ((coeff v p) • monomial v (1:R)) = (coeff v p) • Ideal.Quotient.mk I (monomial v (1:R)) := rfl\n"
+new = "      have e2 : Ideal.Quotient.mk I ((p.coeff v) • monomial v (1:R)) = (p.coeff v) • Ideal.Quotient.mk I (monomial v (1:R)) := rfl\n"
+
+[[entry.port_fixes]]
+old = "      have e1 : monomial v (coeff v p) = (coeff v p) • monomial v (1:R) := by\n"
+new = "      have e1 : monomial v (p.coeff v) = (p.coeff v) • monomial v (1:R) := by\n"
+
+[[entry.port_fixes]]
+old = "Finset.prod_le_prod "
+new = "Finset.prod_le_prod₀ "
+count = 6
+
+[entry.meta]
+name = "A fixed Gaussian interaction approximates the planar unit count"
+description = "A Lean proof of this statement: For n ≥ 2 the dyadic logarithmic limsup lies between F(n)−n+3/2 and F(n), where F(n) is the planar unit-distance maximum. The ratio of F(n) to the limsup tends to one. This covers the Gaussian estimate with additive error n − 3/2 for every n ≥ 2 and the ratio limit, with the exponent taken as an upper limit along t = 2^(−j). The existence and rationality of the limit g(n), the sharper estimates in the written proof and any growth rate for the unit distance problem are not part of the statement."
+arxiv = ["math.CO", "math.MG"]
+msc = ["52C10"]
+informal = "For n ≥ 2 the dyadic logarithmic limsup lies between F(n)−n+3/2 and F(n), where F(n) is the planar unit-distance maximum. The ratio of F(n) to the limsup tends to one."
+sessions = 1
+session_minutes = 45
+minutes = 14
+usd = 3.3
+tool_calls = 38
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Counting planar unit distances by polynomial moments: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/d0ff9207008042316f5e0f12d03c17ffb5fec091/results/erdos-unit-distance-moments/MOMENTS.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "OpenAI Codex, planar unit-distance moments, Theorem 2"
+url = "https://github.com/1337isnot1337/solved-conjectures/blob/d0ff9207008042316f5e0f12d03c17ffb5fec091/results/erdos-unit-distance-moments/MOMENTS.md"
+
+[entry.review]
+divergences = "This covers the Gaussian estimate with additive error n − 3/2 for every n ≥ 2 and the ratio limit, with the exponent taken as an upper limit along t = 2^(−j). The existence and rationality of the limit g(n), the sharper estimates in the written proof and any growth rate for the unit distance problem are not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeRandomSumsetAP.fixed_lengths"
+namespace = "Prove2MeRandomSumsetAP"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z3-agent-missions-new47-proof-opus56__Prove2MeRandomSumsetAP.fixed_lengths.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeRandomSumsetAP"]
+statement_file = "missions/random-sumset-progressions/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/random-sumset-progressions/goal.lean"
+title = "Fixed-length progression thresholds in random sumsets"
+summary = "Fixed-length progression thresholds in random sumsets"
+source_short = "written proof in solved-conjectures; Noga Alon and Huy Tuan Pham, Random Cayley graphs and random sumsets, Section 5, p. 17"
+problem_label = "The longest arithmetic progression in a random sumset"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/random-sumset-progressions"
+upstream_pr = 2880
+
+[[entry.port_fixes]]
+old = "namespace Prove2MeRandomSumsetAP.Proof_fixed_lengths\n\nopen Classical in\n"
+new = "namespace Prove2MeRandomSumsetAP.Proof_fixed_lengths\n\nset_option backward.isDefEq.respectTransparency false\n\nopen Classical in\n"
+
+[entry.meta]
+name = "Fixed-length progression thresholds in random sumsets"
+description = "A Lean proof of this statement: For each fixed k ≥ 4, choose a subset A of a cyclic group of prime order N by independent inclusion with probability q. Put c = q N^(1/2+1/k). Uniformly over q, the probability that A+A has no k-term arithmetic progression of distinct elements equals exp(−c^(2k)/2^(k+1) − 1_{k=4} 2c⁴/3) + o(1) as N tends to infinity. This covers the fixed-length law for each k ≥ 4 as N tends to infinity through the primes: the probability that the sumset of a random subset has no k-term progression differs from the stated formula by o(1), uniformly in the density. It gives no rate. The growing lengths, the fluctuations near coverage and the full all-density question of Alon and Pham are not part of the statement."
+arxiv = ["math.CO", "math.NT"]
+msc = ["11B25", "11B30"]
+informal = "For each fixed k ≥ 4, choose a subset A of a cyclic group of prime order N by independent inclusion with probability q. Put c = q N^(1/2+1/k). Uniformly over q, the probability that A+A has no k-term arithmetic progression of distinct elements equals exp(−c^(2k)/2^(k+1) − 1_{k=4} 2c⁴/3) + o(1) as N tends to infinity."
+sessions = 1
+session_minutes = 45
+minutes = 14
+usd = 1.58
+tool_calls = 74
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "The longest arithmetic progression in a random sumset: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/560269ba4213a56063f21a89806e8ffb75ffd936/results/random-sumset-progressions/FIXED-LENGTH.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Noga Alon and Huy Tuan Pham, Random Cayley graphs and random sumsets, Section 5, p. 17"
+url = "https://arxiv.org/pdf/2509.02561v1#page=17"
+
+[entry.review]
+divergences = "This covers the fixed-length law for each k ≥ 4 as N tends to infinity through the primes: the probability that the sumset of a random subset has no k-term progression differs from the stated formula by o(1), uniformly in the density. It gives no rate. The growing lengths, the fluctuations near coverage and the full all-density question of Alon and Pham are not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeSimplexCover.improve_ball_cover"
+namespace = "Prove2MeSimplexCover"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z3-agent-missions-new47-proof-opus56__Prove2MeSimplexCover.improve_ball_cover.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeSimplexCover"]
+statement_file = "missions/simplex-sphere-cover/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/simplex-sphere-cover/goal.lean"
+title = "Beating the simplex diameter in every dimension at least five"
+summary = "Beating the simplex diameter in every dimension at least five"
+source_short = "written proof in solved-conjectures; Kalai, Some old and new problems in combinatorial geometry I, §4.4 after Problem 4.5"
+problem_label = "When is the regular simplex optimal for covering the sphere?"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/simplex-sphere-cover"
+upstream_pr = 2880
+
+[entry.meta]
+name = "Beating the simplex diameter in every dimension at least five"
+description = "A Lean proof of this statement: In every ambient dimension n ≥ 5 the closed Euclidean unit ball has a cover by n+1 sets whose pairwise distances within each set are bounded by a common d strictly below √(2+2√(rs/((r+1)(s+1)))), where r and s are the floor and ceiling of n/2. This covers every dimension n ≥ 5. It is stated for the unit ball, which gives the sphere. The four-dimensional sharpness result and the asymptotic deficit are not part of the statement."
+arxiv = ["math.MG"]
+msc = ["52C17", "52A40"]
+informal = "In every ambient dimension n ≥ 5 the closed Euclidean unit ball has a cover by n+1 sets whose pairwise distances within each set are bounded by a common d strictly below √(2+2√(rs/((r+1)(s+1)))), where r and s are the floor and ceiling of n/2."
+sessions = 1
+session_minutes = 45
+minutes = 25
+usd = 5.18
+tool_calls = 49
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "When is the regular simplex optimal for covering the sphere?: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/560269ba4213a56063f21a89806e8ffb75ffd936/results/simplex-sphere-cover/proof.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Kalai, Some old and new problems in combinatorial geometry I, §4.4 after Problem 4.5"
+url = "https://arxiv.org/pdf/1505.04952#page=9"
+
+[entry.review]
+divergences = "This covers every dimension n ≥ 5. It is stated for the unit ball, which gives the sphere. The four-dimensional sharpness result and the asymptotic deficit are not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeSoukupInducedMatchingShortOrders.induced_matching"
+namespace = "Prove2MeSoukupInducedMatchingShortOrders"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z3-agent-missions-new47-proof-opus56__Prove2MeSoukupInducedMatchingShortOrders.induced_matching.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeSoukupInducedMatchingShortOrders"]
+statement_file = "missions/soukup-induced-matching-short-orders/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/soukup-induced-matching-short-orders/goal.lean"
+title = "Every countable edge coloring contains an induced monochromatic infinite matching"
+summary = "Every countable edge coloring contains an induced monochromatic infinite matching"
+source_short = "written proof in solved-conjectures; Soukup, Problem 1.4, ZFC induced-matching and short ordinal comparison obstructions"
+problem_label = "Soukup’s complementary graph product problem"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/soukup-complementary-graph-product"
+upstream_pr = 2880
+
+[entry.meta]
+name = "Every countable edge coloring contains an induced monochromatic infinite matching"
+description = "A Lean proof of this statement: If a graph of cardinality ℵ₁ and its complement are uncountably chromatic but their categorical product is countably colorable, then every countable edge coloring on an uncountable induced subset of either factor contains an induced countably infinite matching of one color. This is a ZFC necessary condition for a witness on the first uncountable cardinal: in either factor, every countable edge coloring of every uncountable restriction has a monochromatic infinite matching induced in that restriction. Whether a witness exists is not part of the statement."
+arxiv = ["math.LO", "math.CO"]
+msc = ["03E05", "05C55"]
+informal = "If a graph of cardinality ℵ₁ and its complement are uncountably chromatic but their categorical product is countably colorable, then every countable edge coloring on an uncountable induced subset of either factor contains an induced countably infinite matching of one color."
+sessions = 1
+session_minutes = 45
+minutes = 2
+usd = 0.49
+tool_calls = 8
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Soukup’s complementary graph product problem: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/soukup-complementary-graph-product/DIRECTED-OPEN.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Soukup, Problem 1.4, ZFC induced-matching and short ordinal comparison obstructions"
+url = "https://arxiv.org/html/2610.08027v1#S1"
+
+[entry.review]
+divergences = "This is a ZFC necessary condition for a witness on the first uncountable cardinal: in either factor, every countable edge coloring of every uncountable restriction has a monochromatic infinite matching induced in that restriction. Whether a witness exists is not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeMalek.negative_transform"
+namespace = "Prove2MeMalek"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z2-agent-missions-fresh21-second11-opus56__Prove2MeMalek.negative_transform.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeMalek"]
+statement_file = "missions/malek-subpermanent/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/malek-subpermanent/goal.lean"
+title = "All-degree inequality for the negative endpoint transform"
+summary = "All-degree inequality for the negative endpoint transform"
+source_short = "written proof in solved-conjectures; M. Malek’s endpoint conjecture; Cheon and Wanless, permanents survey, §5, p. 324; Minc Conjecture 3 discussion"
+problem_label = "Malek's conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/malek-subpermanent"
+upstream_pr = 2880
+expose_helpers = true
+
+[[entry.port_fixes]]
+old = "  rw [← (prod_lin_coeff_one Finset.univ (fun i => A i 0) _ hb).2]\n  congr 1\n"
+new = "  rw [← (prod_lin_coeff_one Finset.univ (fun i => A i 0) _ hb).2]\n  refine congrArg (fun q => Polynomial.coeff q 1) ?_\n"
+
+[entry.meta]
+name = "All-degree inequality for the negative endpoint transform"
+description = "A Lean proof of this statement: For n ≥ 2, every entrywise nonnegative doubly stochastic n-by-n matrix A and every k ≤ n satisfy σₖ(Tₙ(A)) ≤ σₖ(A), where σₖ is the sum of the k-by-k subpermanents and Tₙ(A) has entries (1−Aᵢⱼ)/(n−1). This covers the stated inequality for every n ≥ 2 and every 0 ≤ k ≤ n. The case k = n is the earlier permanent theorem. Equality is not part of the statement; the separate entry proper_degree_equality treats it for 2 ≤ k < n."
+arxiv = ["math.CO"]
+msc = ["15A15", "15B51"]
+informal = "For n ≥ 2, every entrywise nonnegative doubly stochastic n-by-n matrix A and every k ≤ n satisfy σₖ(Tₙ(A)) ≤ σₖ(A), where σₖ is the sum of the k-by-k subpermanents and Tₙ(A) has entries (1−Aᵢⱼ)/(n−1)."
+sessions = 2
+session_minutes = 45
+minutes = 61
+usd = 10.28
+tool_calls = 122
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Malek's conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/f4dc8bea4f4825e446450029d9e74c75c0ca1742/results/malek-subpermanent/proof.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "M. Malek’s endpoint conjecture; Cheon and Wanless, permanents survey, §5, p. 324; Minc Conjecture 3 discussion"
+url = "https://users.monash.edu.au/~iwanless/papers/permsurveyLAA.pdf"
+
+[entry.review]
+divergences = "This covers the stated inequality for every n ≥ 2 and every 0 ≤ k ≤ n. The case k = n is the earlier permanent theorem. Equality is not part of the statement; the separate entry proper_degree_equality treats it for 2 ≤ k < n."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeSteinerbergerHyperbolicGeodesics.nonattaining_base_function"
+namespace = "Prove2MeSteinerbergerHyperbolicGeodesics"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Y3-agent-missions-second6-third5-opus56__Prove2MeSteinerbergerHyperbolicGeodesics.nonattaining_base_function.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeSteinerbergerHyperbolicGeodesics"]
+statement_file = "missions/steinerberger-hyperbolic-geodesic-nonattainment/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/steinerberger-hyperbolic-geodesic-nonattainment/goal.lean"
+title = "Positive unattained supremum, approximated by simple closed geodesics"
+summary = "Positive unattained supremum, approximated by simple closed geodesics"
+source_short = "written proof in solved-conjectures; Steinerberger, Question 1.3, closed orientable hyperbolic surfaces"
+problem_label = "Steinerberger’s closed-geodesic compactness problem"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/steinerberger-closed-geodesic-compactness"
+upstream_pr = 2880
+expose_helpers = true
+
+[[entry.port_fixes]]
+old = "      rw [hF] at this\n      exact this\n"
+new = "      rw [hF] at this\n"
+
+[[entry.port_fixes]]
+old = "      rw [hF] at this\n"
+new = "      exact Set.disjoint_left.1 hF this.1 this.2\n"
+
+[[entry.port_fixes]]
+old = "        rw [Set.eq_empty_iff_forall_notMem]\n"
+new = "        rw [Set.disjoint_iff_inter_eq_empty, Set.eq_empty_iff_forall_notMem]\n"
+
+[[entry.port_fixes]]
+old = "    refine finsum_pos' (fun k => hw0 _) ⟨g, ?_⟩ (F.finite_toSet.subset (hF p rfl))\n"
+new = "    refine finsum_pos (fun k => hw0 _) ⟨g, ?_⟩ (F.finite_toSet.subset (hF p rfl))\n"
+
+[[entry.port_fixes]]
+old = "noncomputable def toH : Half ≃ₜ UpperHalfPlane where\n"
+new = "set_option backward.isDefEq.respectTransparency false\n\nnoncomputable def toH : Half ≃ₜ UpperHalfPlane where\n"
+
+[[entry.port_fixes]]
+old = "Set.ncard_image_of_injOn"
+new = "Set.InjOn.ncard_image"
+
+[entry.meta]
+name = "Positive unattained supremum, approximated by simple closed geodesics"
+description = "A Lean proof of this statement: On a compact quotient of the upper half-plane by a free properly discontinuous orientation-preserving hyperbolic action, there is a smooth invariant real function of zero area integral and M>0. Every closed geodesic has absolute average strictly below M. Simple closed geodesics have averages above M−ε for every ε>0. For each fixed length bound, all corresponding absolute averages lie a uniform positive distance below M. This covers every torsion-free cocompact Fuchsian group: a smooth invariant mean-zero function whose absolute closed-geodesic averages have a positive supremum that no closed geodesic attains, with simple closed geodesics approaching it and a uniform gap at bounded length. The real-analytic case is not part of the statement and remains open."
+arxiv = ["math.DS", "math.DG"]
+msc = ["37D40", "53C22"]
+informal = "On a compact quotient of the upper half-plane by a free properly discontinuous orientation-preserving hyperbolic action, there is a smooth invariant real function of zero area integral and M>0. Every closed geodesic has absolute average strictly below M. Simple closed geodesics have averages above M−ε for every ε>0. For each fixed length bound, all corresponding absolute averages lie a uniform positive distance below M."
+sessions = 3
+session_minutes = 45
+minutes = 103
+usd = 14.93
+tool_calls = 167
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Steinerberger’s closed-geodesic compactness problem: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/steinerberger-closed-geodesic-compactness/HYPERBOLIC.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Steinerberger, Question 1.3, closed orientable hyperbolic surfaces"
+url = "https://doi.org/10.1017/S0004972718001636"
+
+[entry.review]
+divergences = "This covers every torsion-free cocompact Fuchsian group: a smooth invariant mean-zero function whose absolute closed-geodesic averages have a positive supremum that no closed geodesic attains, with simple closed geodesics approaching it and a uniform gap at bounded length. The real-analytic case is not part of the statement and remains open."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeSteinerbergerSmallAverageNorm.optimal_cumulative_bound"
+namespace = "Prove2MeSteinerbergerSmallAverageNorm"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z2-agent-missions-fresh21-second11-opus56__Prove2MeSteinerbergerSmallAverageNorm.optimal_cumulative_bound.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeSteinerbergerSmallAverageNorm"]
+statement_file = "missions/steinerberger-small-average-eigenfunction-norms/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/steinerberger-small-average-eigenfunction-norms/goal.lean"
+title = "Sharp cumulative growth with exponent 5/6"
+summary = "Sharp cumulative growth with exponent 5/6"
+source_short = "written proof in solved-conjectures; Stefan Steinerberger, Some Open Problems, §43, second question, in the March 31, 2026 revision and §46, p. 46 in the archived January 6, 2025 revision"
+problem_label = "Steinerberger’s small-average eigenfunction norm question"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/steinerberger-small-average-eigenfunction-norms"
+upstream_pr = 2880
+
+[[entry.port_fixes]]
+old = "  have h2 : IntegrableOn (Function.uncurry fun (α:ℝ) (h : Sphere 3) => G (Complex.exp (α * Complex.I) * z1 h) (z2 h)) (Set.Icc 0 (2*Real.pi) ×ˢ Set.univ) ((volume : Measure ℝ).prod (surface 3)) :=\n"
+new = "  haveI : IsFiniteMeasureOnCompacts ((volume : Measure ℝ).prod (surface 3)) :=\n    Measure.prod.instIsFiniteMeasureOnCompacts _ _\n  have h2 : IntegrableOn (Function.uncurry fun (α:ℝ) (h : Sphere 3) => G (Complex.exp (α * Complex.I) * z1 h) (z2 h)) (Set.Icc 0 (2*Real.pi) ×ˢ Set.univ) ((volume : Measure ℝ).prod (surface 3)) :=\n"
+
+[[entry.port_fixes]]
+old = "    have := congrArg (MvPolynomial.coeff d) h\n"
+new = "    have := congrArg (fun q => q.coeff d) h\n"
+
+[[entry.port_fixes]]
+old = "  rw [eLpNorm_one_eq_lintegral_enorm]\n"
+new = "  rw [eLpNorm_one_eq_lintegral_enorm (value_cont p).aestronglyMeasurable]\n"
+
+[entry.meta]
+name = "Sharp cumulative growth with exponent 5/6"
+description = "A Lean proof of this statement: An eigenvalue-ordered real orthonormal Laplace eigenbasis on the round three-sphere has cumulative L¹ norm at most C·N^(5/6) for all N≥1. Every such basis has cumulative L¹ norm at least c·N^(5/6) for all N≥1. This covers the round three-sphere: an upper bound for one degree-ordered basis and a lower bound for every such basis, both of order N^(5/6). In the statement the constant of the lower bound may depend on the basis. The bounds for each single mode are not part of the statement. The two-sphere statement is the separate entry two_sphere_bound."
+arxiv = ["math.CA", "math.AP"]
+msc = ["33C55", "35P20"]
+informal = "An eigenvalue-ordered real orthonormal Laplace eigenbasis on the round three-sphere has cumulative L¹ norm at most C·N^(5/6) for all N≥1. Every such basis has cumulative L¹ norm at least c·N^(5/6) for all N≥1."
+sessions = 2
+session_minutes = 45
+minutes = 52
+usd = 7.94
+tool_calls = 166
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Steinerberger’s small-average eigenfunction norm question: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/steinerberger-small-average-eigenfunction-norms/LOG-FREE.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Stefan Steinerberger, Some Open Problems, §43, second question, in the March 31, 2026 revision and §46, p. 46 in the archived January 6, 2025 revision"
+url = "https://web.archive.org/web/20250520163530id_/https://faculty.washington.edu/steinerb/openproblems.pdf#page=46"
+
+[entry.review]
+divergences = "This covers the round three-sphere: an upper bound for one degree-ordered basis and a lower bound for every such basis, both of order N^(5/6). In the statement the constant of the lower bound may depend on the basis. The bounds for each single mode are not part of the statement. The two-sphere statement is the separate entry two_sphere_bound."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeTwoGapVariance.rayleigh"
+namespace = "Prove2MeTwoGapVariance"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z3-agent-missions-new47-proof-opus56__Prove2MeTwoGapVariance.rayleigh.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeTwoGapVariance"]
+statement_file = "missions/djellout-yang-hayashi-yoshida-ldp/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/djellout-yang-hayashi-yoshida-ldp/goal.lean"
+title = "The asymmetric two-gap bound for the Hayashi–Yoshida estimator"
+summary = "The asymmetric two-gap bound for the Hayashi–Yoshida estimator"
+source_short = "written proof in solved-conjectures; Djellout and Yang, Conjecture 5.4"
+problem_label = "Djellout–Yang’s exact √n-speed large-deviation conjecture for the Hayashi–Yoshida estimator"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/djellout-yang-hayashi-yoshida-ldp"
+upstream_pr = 2880
+
+[entry.meta]
+name = "The asymmetric two-gap bound for the Hayashi–Yoshida estimator"
+description = "A Lean proof of this statement: For every correlation strictly between −1 and 1 and every two positive ratios of gap lengths, a unit direction of the normalized two-gap quadratic form attains at least half the overhang factor. For positive b and t this factor is ((1+ρ)+t+ρt²/(1+ρ))/(1+t/(2(1+ρ))). This is the existence of a unit vector that gives the lower bound on the two-gap quadratic form for every -1 < ρ < 1, an elementary step. The identification of that form with the Hayashi–Yoshida matrix and the disproof itself are not part of the statement."
+arxiv = ["math.PR"]
+msc = ["60F10", "15A18"]
+informal = "For every correlation strictly between −1 and 1 and every two positive ratios of gap lengths, a unit direction of the normalized two-gap quadratic form attains at least half the overhang factor. For positive b and t this factor is ((1+ρ)+t+ρt²/(1+ρ))/(1+t/(2(1+ρ)))."
+sessions = 1
+session_minutes = 45
+minutes = 1
+usd = 0.33
+tool_calls = 6
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Djellout–Yang’s exact √n-speed large-deviation conjecture for the Hayashi–Yoshida estimator: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/560269ba4213a56063f21a89806e8ffb75ffd936/results/djellout-yang-hayashi-yoshida-ldp/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Djellout and Yang, Conjecture 5.4"
+url = "https://arxiv.org/abs/2612.07201"
+
+[entry.review]
+divergences = "This is the existence of a unit vector that gives the lower bound on the two-gap quadratic form for every -1 < ρ < 1, an elementary step. The identification of that form with the Hayashi–Yoshida matrix and the disproof itself are not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeMatrixRingRecognition.recognition"
+namespace = "Prove2MeMatrixRingRecognition"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z3-agent-missions-new47-proof-opus56__Prove2MeMatrixRingRecognition.recognition.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeMatrixRingRecognition"]
+statement_file = "missions/akbari-ghandehari-hadian-mohammadian-commuting-graphs/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/akbari-ghandehari-hadian-mohammadian-commuting-graphs/goal.lean"
+title = "Recognizing matrix rings by their commuting graphs"
+summary = "Recognizing matrix rings by their commuting graphs"
+source_short = "written proof in solved-conjectures; Akbari, Ghandehari, Hadian and Mohammadian, On commuting graphs of semisimple rings, 2004, pp. 345–355"
+problem_label = "Akbari–Ghandehari–Hadian–Mohammadian’s commuting-graph conjecture for finite matrix rings"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/akbari-ghandehari-hadian-mohammadian-commuting-graphs"
+upstream_pr = 2880
+
+[entry.meta]
+name = "Recognizing matrix rings by their commuting graphs"
+description = "A Lean proof of this statement: For every finite field F and m ≥ 2, if the commuting graph of a unital ring R is isomorphic to that of the m by m matrix ring over F, then the rings are isomorphic. The vertices are noncentral elements and edges join distinct commuting elements. This covers the full conjecture, for every finite field and every m ≥ 2."
+arxiv = ["math.RA", "math.CO"]
+msc = ["16S50", "05C25"]
+informal = "For every finite field F and m ≥ 2, if the commuting graph of a unital ring R is isomorphic to that of the m by m matrix ring over F, then the rings are isomorphic. The vertices are noncentral elements and edges join distinct commuting elements."
+sessions = 1
+session_minutes = 45
+minutes = 22
+usd = 4.5
+tool_calls = 53
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Akbari–Ghandehari–Hadian–Mohammadian’s commuting-graph conjecture for finite matrix rings: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/560269ba4213a56063f21a89806e8ffb75ffd936/results/akbari-ghandehari-hadian-mohammadian-commuting-graphs/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Akbari, Ghandehari, Hadian and Mohammadian, On commuting graphs of semisimple rings, 2004, pp. 345–355"
+url = "https://doi.org/10.1016/j.laa.2004.05.001"
+
+[entry.review]
+divergences = "This covers the full conjecture, for every finite field and every m ≥ 2."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeButterflyCut.sharp_cut_bound"
+namespace = "Prove2MeButterflyCut"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z3-agent-missions-new47-proof-opus56__Prove2MeButterflyCut.sharp_cut_bound.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeButterflyCut"]
+statement_file = "missions/erdos-1033-triangle-degree-sums/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/erdos-1033-triangle-degree-sums/goal.lean"
+title = "The independent-set cut inequality for Erdős 1033"
+summary = "The independent-set cut inequality for Erdős 1033"
+source_short = "written proof in solved-conjectures; Erdős problem 1033, https://www.erdosproblems.com/1033 and Wouter CvB, Lemma 2"
+problem_label = "Erdős’s triangle degree-sum problem"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/erdos-1033-triangle-degree-sums"
+upstream_pr = 2880
+
+[entry.meta]
+name = "The independent-set cut inequality for Erdős 1033"
+description = "A Lean proof of this statement: Normalize degrees by n. Let a nonempty independent set have average normalized degree D ≥ 1/2. If every edge outside the set has normalized endpoint degree sum at most y−D, then the graph has at most n²/4 edges. Here y is the butterfly coefficient specified by its polynomial and isolating interval. If a nonempty independent set has mean degree at least n/2 and every edge outside it has degree sum at most yn minus that mean, the graph has at most n²/4 edges. It is a complementary result, not a step of the written proof. Erdős Problem 1033 itself is not part of the statement."
+arxiv = ["math.CO"]
+msc = ["05C35"]
+informal = "Normalize degrees by n. Let a nonempty independent set have average normalized degree D ≥ 1/2. If every edge outside the set has normalized endpoint degree sum at most y−D, then the graph has at most n²/4 edges. Here y is the butterfly coefficient specified by its polynomial and isolating interval."
+sessions = 1
+session_minutes = 45
+minutes = 10
+usd = 1.82
+tool_calls = 20
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Erdős’s triangle degree-sum problem: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/560269ba4213a56063f21a89806e8ffb75ffd936/results/erdos-1033-triangle-degree-sums/cut.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Erdős problem 1033, https://www.erdosproblems.com/1033 and Wouter CvB, Lemma 2"
+url = "https://woutercvb.github.io/Erdos1033_smalloptimization.pdf#page=2"
+
+[entry.review]
+divergences = "If a nonempty independent set has mean degree at least n/2 and every edge outside it has degree sum at most yn minus that mean, the graph has at most n²/4 edges. It is a complementary result, not a step of the written proof. Erdős Problem 1033 itself is not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeTwinDeficit.sharp_deficit"
+namespace = "Prove2MeTwinDeficit"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z3-agent-missions-new47-proof-opus56__Prove2MeTwinDeficit.sharp_deficit.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeTwinDeficit"]
+statement_file = "missions/tyomkyn-uzzell-twins/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/tyomkyn-uzzell-twins/goal.lean"
+title = "Sharp Turán deficits for twin-free saturated graphs"
+summary = "Sharp Turán deficits for twin-free saturated graphs"
+source_short = "written proof in solved-conjectures; Tyomkyn and Uzzell, Problem 5.1"
+problem_label = "When do dense saturated graphs force twins?"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/tyomkyn-uzzell-twins"
+upstream_pr = 2880
+
+[[entry.port_fixes]]
+old = "  have h5 : (G'.edgeFinset.card : ℝ) ≤ ((m ^ 2 - (m % r) ^ 2) * (r - 1) / (2 * r) + (m % r).choose 2 : ℕ) := by exact_mod_cast h2\n"
+new = "  have h5 : (G'.edgeFinset.card : ℝ) ≤ ((m ^ 2 - (m % r) ^ 2) * (r - 1) / (2 * r) + (m % r).choose 2 : ℕ) := by\n    rw [← SimpleGraph.turanNumber_eq]; exact_mod_cast h2\n"
+
+[[entry.port_fixes]]
+old = "Finset.prod_le_prod "
+new = "Finset.prod_le_prod₀ "
+count = 3
+
+[[entry.port_fixes]]
+old = "Finset.prod_le_one "
+new = "Finset.prod_le_one₀ "
+
+[entry.meta]
+name = "Sharp Turán deficits for twin-free saturated graphs"
+description = "A Lean proof of this statement: For each fixed r ≥ 2, the least deficit from the balanced r-partite Turán edge count among maximal K_(r+1)-free graphs on n vertices with distinct open neighborhoods is cᵣ n log₂ n + Oᵣ(n). The constant is 1 for r = 2, 2/log₂ 6 for r = 3 and 1/log₂(r−1) for r ≥ 4. This covers the two-sided bound, up to a linear error, on the least Turán deficit of a twin-free maximal K_(r+1)-free graph, for each r ≥ 2 and all large n. It gives the supremum the source asks for."
+arxiv = ["math.CO"]
+msc = ["05C35"]
+informal = "For each fixed r ≥ 2, the least deficit from the balanced r-partite Turán edge count among maximal K_(r+1)-free graphs on n vertices with distinct open neighborhoods is cᵣ n log₂ n + Oᵣ(n). The constant is 1 for r = 2, 2/log₂ 6 for r = 3 and 1/log₂(r−1) for r ≥ 4."
+sessions = 1
+session_minutes = 45
+minutes = 36
+usd = 5.78
+tool_calls = 53
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "When do dense saturated graphs force twins?: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/560269ba4213a56063f21a89806e8ffb75ffd936/results/tyomkyn-uzzell-twins/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Tyomkyn and Uzzell, Problem 5.1"
+url = "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v22i3p9/pdf#page=22"
+
+[entry.review]
+divergences = "This covers the two-sided bound, up to a linear error, on the least Turán deficit of a twin-free maximal K_(r+1)-free graph, for each r ≥ 2 and all large n. It gives the supremum the source asks for."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeParasharRigidity.triangular"
+namespace = "Prove2MeParasharRigidity"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z3-agent-missions-new47-proof-opus56__Prove2MeParasharRigidity.triangular.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeParasharRigidity"]
+statement_file = "missions/parashar-gln-regular-principal-series/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/parashar-gln-regular-principal-series/goal.lean"
+title = "Two triangular rigidity statements for regular principal series"
+summary = "Two triangular rigidity statements for regular principal series"
+source_short = "written proof in solved-conjectures; Parashar, Conjecture 1.3"
+problem_label = "Parashar’s regular constituent conjecture for principal series of GLₙ(𝒪_ℓ)"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/parashar-gln-regular-principal-series"
+upstream_pr = 2880
+
+[entry.meta]
+name = "Two triangular rigidity statements for regular principal series"
+description = "A Lean proof of this statement: Over any commutative ring, the upper bidiagonal matrix with specified diagonal and unit superdiagonal can intertwine an upper triangular matrix with the same ordered diagonal only through an upper triangular matrix. A strictly upper triangular commutator forces the same conclusion. These are the two parts of Lemma 3 of the written proof, an elementary step, over any commutative ring. They concern the matrix with a given diagonal, ones just above it and zeros elsewhere. A matrix that intertwines it with an upper-triangular matrix of the same diagonal, or whose commutator with it is strictly upper triangular, is itself upper triangular. The representation theory of the conjecture is not part of the statement."
+arxiv = ["math.RT"]
+msc = ["15A21", "22E50"]
+informal = "Over any commutative ring, the upper bidiagonal matrix with specified diagonal and unit superdiagonal can intertwine an upper triangular matrix with the same ordered diagonal only through an upper triangular matrix. A strictly upper triangular commutator forces the same conclusion."
+sessions = 1
+session_minutes = 45
+minutes = 1
+usd = 0.12
+tool_calls = 6
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Parashar’s regular constituent conjecture for principal series of GLₙ(𝒪_ℓ): written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/560269ba4213a56063f21a89806e8ffb75ffd936/results/parashar-gln-regular-principal-series/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Parashar, Conjecture 1.3"
+url = "https://arxiv.org/abs/2611.35876"
+
+[entry.review]
+divergences = "These are the two parts of Lemma 3 of the written proof, an elementary step, over any commutative ring. They concern the matrix with a given diagonal, ones just above it and zeros elsewhere. A matrix that intertwines it with an upper-triangular matrix of the same diagonal, or whose commutator with it is strictly upper triangular, is itself upper triangular. The representation theory of the conjecture is not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeWangYangXiFixedIndexOscillation.fixed_index_oscillation"
+namespace = "Prove2MeWangYangXiFixedIndexOscillation"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Y4-agent-missions-left14-second8-opus56__Prove2MeWangYangXiFixedIndexOscillation.fixed_index_oscillation.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6", "Claude Opus 5.5"]
+def_modules = ["Definitions.Def_Prove2MeWangYangXiFixedIndexOscillation"]
+statement_file = "missions/wang-yang/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/wang-yang/goal.lean"
+title = "Infinite occurrences of each strict sign at every coefficient index"
+summary = "Infinite occurrences of each strict sign at every coefficient index"
+source_short = "written proof in solved-conjectures; Larry X. W. Wang and Neil N. Y. Yang, author manuscript, Conjecture 1.10 and equation (1)"
+problem_label = "Wang–Yang's conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/wang-yang"
+upstream_pr = 2884
+
+[entry.meta]
+name = "Infinite occurrences of each strict sign at every coefficient index"
+description = "A Lean proof of this statement: For each fixed natural index n, the sets of natural orders r for which (−1)^r Δ^r γ(n) is respectively strictly positive and strictly negative are both infinite. The coefficients match the authors’ normalization Xi(z/2)/8. This shows that for every fixed coefficient index the signed forward differences take each strict sign infinitely often, which refutes the author-manuscript Conjecture 1.10. The source page says earlier work already implied that refutation."
+arxiv = ["math.NT"]
+msc = ["11M26"]
+informal = "For each fixed natural index n, the sets of natural orders r for which (−1)^r Δ^r γ(n) is respectively strictly positive and strictly negative are both infinite. The coefficients match the authors’ normalization Xi(z/2)/8."
+sessions = 3
+session_minutes = 45
+minutes = 67
+usd = 11.1
+tool_calls = 311
+written_proof = "later"
+
+[entry.meta.paper]
+title = "Wang–Yang's conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/wang-yang/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Larry X. W. Wang and Neil N. Y. Yang, author manuscript, Conjecture 1.10 and equation (1)"
+url = "https://cfc.nankai.edu.cn/_upload/article/files/81/18/f83d37e449ebaf1b2f4141fa59be/9323c2fc-4d6a-4610-a747-1bd985a7be41.pdf"
+
+[entry.review]
+divergences = "This shows that for every fixed coefficient index the signed forward differences take each strict sign infinitely often, which refutes the author-manuscript Conjecture 1.10. The source page says earlier work already implied that refutation."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeMobileGeneralPositionComplexity.mobile_cover_complexity"
+namespace = "Prove2MeMobileGeneralPositionComplexity"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Y4-agent-missions-left14-second8-opus56__Prove2MeMobileGeneralPositionComplexity.mobile_cover_complexity.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6", "Claude Opus 5.5"]
+def_modules = ["Definitions.Def_Prove2MeMobileGeneralPositionComplexity"]
+statement_file = "missions/mobile-general-position-complexity/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/mobile-general-position-complexity/goal.lean"
+title = "Threshold, prescribed start and completely mobile variants"
+summary = "Threshold, prescribed start and completely mobile variants"
+source_short = "written proof in solved-conjectures; Klavžar and coauthors, Traversing a graph in general position, conclusions; General Position survey §6"
+problem_label = "Mobile general position complexity"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/mobile-general-position-complexity"
+upstream_pr = 2884
+expose_helpers = true
+
+[entry.meta]
+name = "Threshold, prescribed start and completely mobile variants"
+description = "A Lean proof of this statement: Each of the three binary languages is PSPACE-complete under polynomial-time many-one reductions on diameter-two graphs with more than half of the vertices universal. This covers PSPACE-completeness in the standard sense, for Turing machines with polynomial space and polynomial-time many-one reductions from every PSPACE language, of the threshold, prescribed-start and completely mobile variants, on encodings of diameter-two graphs in which more than half of the vertices are universal. PSPACE membership for other graphs, the completely mobile variant with a supplied initial set and the three-layer cone result are not part of the statement."
+arxiv = ["cs.CC", "math.CO"]
+msc = ["68Q17", "05C57"]
+informal = "Each of the three binary languages is PSPACE-complete under polynomial-time many-one reductions on diameter-two graphs with more than half of the vertices universal."
+sessions = 3
+session_minutes = 45
+minutes = 92
+usd = 15.54
+tool_calls = 221
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Mobile general position complexity: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/mobile-general-position-complexity/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Klavžar and coauthors, Traversing a graph in general position, conclusions; General Position survey §6"
+url = "https://arxiv.org/html/2501.19385v5#S6"
+
+[entry.review]
+divergences = "This covers PSPACE-completeness in the standard sense, for Turing machines with polynomial space and polynomial-time many-one reductions from every PSPACE language, of the threshold, prescribed-start and completely mobile variants, on encodings of diameter-two graphs in which more than half of the vertices are universal. PSPACE membership for other graphs, the completely mobile variant with a supplied initial set and the three-layer cone result are not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeMulticolorSteinerSails.random_steiner_density"
+namespace = "Prove2MeMulticolorSteinerSails"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z4-agent-missions-fresh21-third8-opus56__Prove2MeMulticolorSteinerSails.random_steiner_density.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeMulticolorSteinerSails"]
+statement_file = "missions/multicolor-steiner-sail/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/multicolor-steiner-sail/goal.lean"
+title = "All colorings and all dense vertex subsets simultaneously"
+summary = "All colorings and all dense vertex subsets simultaneously"
+source_short = "written proof in solved-conjectures; Granath–Gyárfás–Hardee–Watson–Wu, multicolor sail question"
+problem_label = "Multicolor Steiner triple system sail problem"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/multicolor-steiner-sail"
+upstream_pr = 2884
+
+[[entry.port_fixes]]
+old = "open Finset renaming univ → zA,mem_filter → zC,mem_univ → zF,sum_le_sum → zG,range → zI,sum_congr → zJ,mem_insert → zK,mem_singleton → zL,card_le_card → zM,sum_const → zN,mul_sum → zQ,card_univ → zR,card_union_le → zS,mem_union_left → zU,mem_biUnion → zV,sum_add_distrib → zW,card_filter → zZ,mem_inter → qA,mem_erase → qB,coe_filter → qC,sum_comm → qD,mem_sdiff → qE,mem_union_right → qF,mem_image → qG,disjoint_left → qH,mem_map → qI,mem_union → qJ,card_le_card_of_injOn → qK,card_map → qM,mem_powersetCard → qN,sum_filter → qO,mem_sigma → qP,card_pair → qS,card_biUnion_le_card_mul → qT,sum_sub_distrib → qU,card_pos → qX,card_erase_of_mem → qY,card_le_two → wA,one_lt_card → wB,sum_nonneg → wC,mem_range → wG,mem_coe → wJ,card_insert_of_notMem → wK,card_powersetCard → wM,card_eq_three → wN,card_image_le → wR,card_biUnion → wU,insert_subset → wV,sum_sigma' → wW,insert_erase → wX,mem_offDiag → wY,mem_of_mem_erase → vF,card_sdiff_add_card_eq_card → vG,card_bij → vH,filter_subset → vI,erase_insert → vK,offDiag_card → vL,eq_of_subset_of_card_le → vM,card_range → vN,card_filter_add_card_filter_not → vO,card_image_of_injective → vS,card_le_univ → vV,inter_self → vW,sum_pos → vX,sum_div → vY,card_sdiff_of_subset → vZ,sum_range_succ → kA,sum_mul → kC,prod_pos → kD,union_empty → kE,card_image_of_injOn → kJ,card_le_one → kK,pair_comm → kN,insert_comm → kO,card_product → kS,mem_compl → kU,subset_univ → kV,sdiff_insert → kW,sum_bij' → kX,mem_insert_self → kY,erase_subset → kZ,empty_subset → jA,prod_nonneg → jB,disjoint_right → jC,card_singleton → jE,filter_filter → jG,sum_le_sum_of_subset_of_nonneg → jI,prod_congr → jN,sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow → jO,bipartiteAbove → jP,bipartiteBelow → jQ,all_card_le_biUnion_card_iff_exists_injective → jR,sum_mul_sum → jT,exists_subset_card_eq → jV,card_union_of_disjoint → jX,not_disjoint_iff → jY\n"
+new = "set_option backward.isDefEq.respectTransparency false\n\nopen Finset renaming univ → zA,mem_filter → zC,mem_univ → zF,sum_le_sum → zG,range → zI,sum_congr → zJ,mem_insert → zK,mem_singleton → zL,card_le_card → zM,sum_const → zN,mul_sum → zQ,card_univ → zR,card_union_le → zS,mem_union_left → zU,mem_biUnion → zV,sum_add_distrib → zW,card_filter → zZ,mem_inter → qA,mem_erase → qB,coe_filter → qC,sum_comm → qD,mem_sdiff → qE,mem_union_right → qF,mem_image → qG,disjoint_left → qH,mem_map → qI,mem_union → qJ,card_le_card_of_injOn → qK,card_map → qM,mem_powersetCard → qN,sum_filter → qO,mem_sigma → qP,card_pair → qS,card_biUnion_le_card_mul → qT,sum_sub_distrib → qU,card_pos → qX,card_erase_of_mem → qY,card_le_two → wA,one_lt_card → wB,sum_nonneg → wC,mem_range → wG,mem_coe → wJ,card_insert_of_notMem → wK,card_powersetCard → wM,card_eq_three → wN,card_image_le → wR,card_biUnion → wU,insert_subset → wV,sum_sigma' → wW,insert_erase → wX,mem_offDiag → wY,mem_of_mem_erase → vF,card_sdiff_add_card_eq_card → vG,card_bij → vH,filter_subset → vI,erase_insert → vK,offDiag_card → vL,eq_of_subset_of_card_le → vM,card_range → vN,card_filter_add_card_filter_not → vO,card_image_of_injective → vS,card_le_univ → vV,inter_self → vW,sum_pos → vX,sum_div → vY,card_sdiff_of_subset → vZ,sum_range_succ → kA,sum_mul → kC,prod_pos → kD,union_empty → kE,card_image_of_injOn → kJ,card_le_one → kK,pair_comm → kN,insert_comm → kO,card_product → kS,mem_compl → kU,subset_univ → kV,sdiff_insert → kW,sum_bij' → kX,mem_insert_self → kY,erase_subset → kZ,empty_subset → jA,prod_nonneg → jB,disjoint_right → jC,card_singleton → jE,filter_filter → jG,sum_le_sum_of_subset_of_nonneg → jI,prod_congr → jN,sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow → jO,bipartiteAbove → jP,bipartiteBelow → jQ,all_card_le_biUnion_card_iff_exists_injective → jR,sum_mul_sum → jT,exists_subset_card_eq → jV,card_union_of_disjoint → jX,not_disjoint_iff → jY\n"
+
+[[entry.port_fixes]]
+old = "Finset.prod_le_prod\n"
+new = "Finset.prod_le_prod₀\n"
+
+[entry.meta]
+name = "All colorings and all dense vertex subsets simultaneously"
+description = "A Lean proof of this statement: For each fixed t≥1 and 0<δ≤1 there is c>0 such that along orders n≡1 or 3 modulo six, the fraction of labeled Steiner triple systems in which every t-coloring and every subset of at least δn vertices has at least cn³ monochromatic sails tends to one. This covers the random-system theorem: for every fixed number of colors and every fixed density, almost every labeled Steiner triple system has a positive density of monochromatic sails in every vertex subset of at least that density, simultaneously for all block colorings. The packing results and the arbitrary-host multicolor question are not part of the statement."
+arxiv = ["math.CO"]
+msc = ["05B07", "05C55"]
+informal = "For each fixed t≥1 and 0<δ≤1 there is c>0 such that along orders n≡1 or 3 modulo six, the fraction of labeled Steiner triple systems in which every t-coloring and every subset of at least δn vertices has at least cn³ monochromatic sails tends to one."
+sessions = 3
+session_minutes = 45
+minutes = 117
+usd = 16.01
+tool_calls = 177
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Multicolor Steiner triple system sail problem: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/multicolor-steiner-sail/random-systems.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Granath–Gyárfás–Hardee–Watson–Wu, multicolor sail question"
+url = "https://users.renyi.hu/~gyarfas/Cikkek/182_jcd1.pdf"
+
+[entry.review]
+divergences = "This covers the random-system theorem: for every fixed number of colors and every fixed density, almost every labeled Steiner triple system has a positive density of monochromatic sails in every vertex subset of at least that density, simultaneously for all block colorings. The packing results and the arbitrary-host multicolor question are not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeDandelionConnectivity.sharp_connectivity_sum"
+namespace = "Prove2MeDandelionConnectivity"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Y3-agent-missions-second6-third5-opus56__Prove2MeDandelionConnectivity.sharp_connectivity_sum.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeDandelionConnectivity"]
+statement_file = "missions/barrett-evans-hall-kempton-dandelion/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/barrett-evans-hall-kempton-dandelion/goal.lean"
+title = "Dandelion minimum among connected complementary pairs"
+summary = "Dandelion minimum among connected complementary pairs"
+source_short = "written proof in solved-conjectures; Barrett, Evans, Hall and Kempton, arXiv:2201.04225, Conjecture 2 and Lemma 4.2"
+problem_label = "Barrett–Evans–Hall–Kempton’s dandelion conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/barrett-evans-hall-kempton-dandelion"
+upstream_pr = 2884
+
+[entry.meta]
+name = "Dandelion minimum among connected complementary pairs"
+description = "A Lean proof of this statement: At every order n≥4 and for every simple graph G with both G and its complement connected, the sum of second-smallest combinatorial Laplacian eigenvalues is at least the sum for the n-vertex dandelion and its complement. Equality holds exactly when G or its complement is a generalized dandelion. This covers every n ≥ 4 and every graph G such that G and its complement are connected, which includes the diameter-three case of Conjecture 2, with the equality case: equality holds exactly for generalized dandelions and their complements. The sharp bound 2-√2 on the larger connectivity is not part of the statement."
+arxiv = ["math.CO", "math.SP"]
+msc = ["05C50", "15A42"]
+informal = "At every order n≥4 and for every simple graph G with both G and its complement connected, the sum of second-smallest combinatorial Laplacian eigenvalues is at least the sum for the n-vertex dandelion and its complement. Equality holds exactly when G or its complement is a generalized dandelion."
+sessions = 4
+session_minutes = 45
+minutes = 135
+usd = 18.38
+tool_calls = 212
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Barrett–Evans–Hall–Kempton’s dandelion conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/barrett-evans-hall-kempton-dandelion/CONNECTED-EXTENSION.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Barrett, Evans, Hall and Kempton, arXiv:2201.04225, Conjecture 2 and Lemma 4.2"
+url = "https://arxiv.org/pdf/2201.04225"
+
+[entry.review]
+divergences = "This covers every n ≥ 4 and every graph G such that G and its complement are connected, which includes the diameter-three case of Conjecture 2, with the equality case: equality holds exactly for generalized dandelions and their complements. The sharp bound 2-√2 on the larger connectivity is not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeTableauLogConcave.two_sided"
+namespace = "Prove2MeTableauLogConcave"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z5-agent-missions-new47-second14-opus56__Prove2MeTableauLogConcave.two_sided.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeTableauLogConcave"]
+statement_file = "missions/bks-tableau-log-concavity/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/bks-tableau-log-concavity/goal.lean"
+title = "How often do tableau counts fail log-concavity?"
+summary = "How often do tableau counts fail log-concavity?"
+source_short = "written proof in solved-conjectures; Billey, Konvalinka and Swanson, Conjecture 8.4"
+problem_label = "Billey–Konvalinka–Swanson’s tableau log-concavity conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/bks-tableau-log-concavity"
+upstream_pr = 2884
+
+[[entry.port_fixes]]
+old = "Finset.prod_le_prod\n"
+new = "Finset.prod_le_prod₀\n"
+
+[[entry.port_fixes]]
+old = "Finset.prod_le_prod "
+new = "Finset.prod_le_prod₀ "
+count = 6
+
+[entry.meta]
+name = "How often do tableau counts fail log-concavity?"
+description = "A Lean proof of this statement: Among equally likely partitions of n, the probability of any failure of log-concavity of the major-index counts lies between exp(−C√n) and exp(−c√n) for absolute C > c > 0 and all sufficiently large n. This shows that there are constants C > c > 0 such that, for all large n, the probability that a uniformly random partition of n gives a major-index count sequence that fails log-concavity lies between e^{-C√n and e^{-c√n. The strictness of the interior inequalities outside the exceptional set is not part of the statement."
+arxiv = ["math.CO", "math.PR"]
+msc = ["05A17", "60C05"]
+informal = "Among equally likely partitions of n, the probability of any failure of log-concavity of the major-index counts lies between exp(−C√n) and exp(−c√n) for absolute C > c > 0 and all sufficiently large n."
+sessions = 2
+session_minutes = 45
+minutes = 74
+usd = 10.93
+tool_calls = 146
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Billey–Konvalinka–Swanson’s tableau log-concavity conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/560269ba4213a56063f21a89806e8ffb75ffd936/results/bks-tableau-log-concavity/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Billey, Konvalinka and Swanson, Conjecture 8.4"
+url = "https://arxiv.org/pdf/1905.00975#page=25"
+
+[entry.review]
+divergences = "This shows that there are constants C > c > 0 such that, for all large n, the probability that a uniformly random partition of n gives a major-index count sequence that fails log-concavity lies between e^{-C√n and e^{-c√n. The strictness of the interior inequalities outside the exceptional set is not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeLiTinyGrowth.unbounded_quarter_power_ratio"
+namespace = "Prove2MeLiTinyGrowth"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Y4-agent-missions-left14-second8-opus56__Prove2MeLiTinyGrowth.unbounded_quarter_power_ratio.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6", "Claude Opus 5.5"]
+def_modules = ["Definitions.Def_Prove2MeLiTinyGrowth"]
+statement_file = "missions/merlini-sala-sala/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/merlini-sala-sala/goal.lean"
+title = "Unbounded quarter-power normalized tiny term"
+summary = "Unbounded quarter-power normalized tiny term"
+source_short = "written proof in solved-conjectures; Merlini, Sala and Sala, A numerical comment on the “tiny” oscillations and a heuristic “conjecture”, conclusion, and arXiv:1907.01903 introduction"
+problem_label = "Merlini–Sala–Sala conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/merlini-sala-sala"
+upstream_pr = 2884
+
+[entry.meta]
+name = "Unbounded quarter-power normalized tiny term"
+description = "A Lean proof of this statement: For every positive real C and every natural N, there exists n≥N with n>0 such that the modulus of the tiny Li–Keiper coefficient at n exceeds C times the real fourth root of n. This shows that the absolute value of the tiny Li term divided by n^(1/4) is unbounded, which refutes the logarithmic and all-ε subpower growth conjecture. Exponents above 1/4 and the authors’ weaker linear stability conjecture are not part of the statement."
+arxiv = ["math.NT"]
+msc = ["11M26", "11N05"]
+informal = "For every positive real C and every natural N, there exists n≥N with n>0 such that the modulus of the tiny Li–Keiper coefficient at n exceeds C times the real fourth root of n."
+sessions = 3
+session_minutes = 45
+minutes = 100
+usd = 14.82
+tool_calls = 390
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Merlini–Sala–Sala conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/merlini-sala-sala/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Merlini, Sala and Sala, A numerical comment on the “tiny” oscillations and a heuristic “conjecture”, conclusion, and arXiv:1907.01903 introduction"
+url = "https://arxiv.org/pdf/1903.06233"
+
+[entry.review]
+divergences = "This shows that the absolute value of the tiny Li term divided by n^(1/4) is unbounded, which refutes the logarithmic and all-ε subpower growth conjecture. Exponents above 1/4 and the authors’ weaker linear stability conjecture are not part of the statement."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."
+
+[[entry]]
+decl = "Prove2MeTableauLocal.uniform_bound"
+namespace = "Prove2MeTableauLocal"
+source = "solved-conjectures"
+harness_proof = "results/proofs/Z6-agent-missions-new47-second8-opus56__Prove2MeTableauLocal.uniform_bound.lean"
+helper_namespace = true
+models = ["Claude Opus 5.6"]
+def_modules = ["Definitions.Def_Prove2MeTableauLocal"]
+statement_file = "missions/bks-tableau-local-limit/goal.lean"
+statement_url = "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/bks-tableau-local-limit/goal.lean"
+title = "A uniform local limit for tableau major index"
+summary = "A uniform local limit for tableau major index"
+source_short = "written proof in solved-conjectures; Billey, Konvalinka and Swanson, Conjecture 8.5"
+problem_label = "Billey–Konvalinka–Swanson’s tableau local limit conjecture"
+problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/bks-tableau-local-limit"
+upstream_pr = 2884
+
+[[entry.port_fixes]]
+old = "Finset.prod_le_prod "
+new = "Finset.prod_le_prod₀ "
+count = 3
+
+[entry.meta]
+name = "A uniform local limit for tableau major index"
+description = "A Lean proof of this statement: One absolute positive constant bounds the local Gaussian error times the standard deviation and the number of cells off a longest line, for every straight shape of positive variance and every integer. This covers every straight shape with positive standard deviation, with one absolute constant in the bound C/(σm)."
+arxiv = ["math.CO", "math.PR"]
+msc = ["05A17", "60F05"]
+informal = "One absolute positive constant bounds the local Gaussian error times the standard deviation and the number of cells off a longest line, for every straight shape of positive variance and every integer."
+sessions = 2
+session_minutes = 45
+minutes = 58
+usd = 8.4
+tool_calls = 90
+written_proof = "yes"
+
+[entry.meta.paper]
+title = "Billey–Konvalinka–Swanson’s tableau local limit conjecture: written proof (solved-conjectures)"
+authors = []
+type = "web page"
+location = "https://github.com/1337isnot1337/solved-conjectures/blob/560269ba4213a56063f21a89806e8ffb75ffd936/results/bks-tableau-local-limit/PROOF.md"
+endorsement = "not-contacted"
+
+[entry.meta.origin]
+title = "Billey, Konvalinka and Swanson, Conjecture 8.5"
+url = "https://arxiv.org/pdf/1905.00975#page=25"
+
+[entry.review]
+divergences = "This covers every straight shape with positive standard deviation, with one absolute constant in the bound C/(σm)."
+notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
+source_note = "It has not been compared step by step with the written proof."

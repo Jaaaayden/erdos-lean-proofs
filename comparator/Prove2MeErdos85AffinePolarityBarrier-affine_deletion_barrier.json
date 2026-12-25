@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeErdos85AffinePolarityBarrier.affine_deletion_barrier",
+  "solution_module": "Solution.Prove2MeErdos85AffinePolarityBarrier.affine_deletion_barrier",
+  "theorem_names": [
+    "Prove2MeErdos85AffinePolarityBarrier.affine_deletion_barrier"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

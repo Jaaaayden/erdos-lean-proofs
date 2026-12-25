@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeMulticolorSteinerSails.random_steiner_density",
+  "solution_module": "Solution.Prove2MeMulticolorSteinerSails.random_steiner_density",
+  "theorem_names": [
+    "Prove2MeMulticolorSteinerSails.random_steiner_density"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

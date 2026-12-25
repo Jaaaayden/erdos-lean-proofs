@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeSteinerbergerFlatTorusLength.unstable_length",
+  "solution_module": "Solution.Prove2MeSteinerbergerFlatTorusLength.unstable_length",
+  "theorem_names": [
+    "Prove2MeSteinerbergerFlatTorusLength.unstable_length"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

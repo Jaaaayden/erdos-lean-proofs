@@ -45,7 +45,7 @@ jobs:
   build:
     name: Build with Lean and check axioms
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -73,9 +73,13 @@ jobs:
           PY
 
   comparator:
-    name: Check each statement against its solution
+    name: Check each statement against its solution (${{ matrix.shard }})
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]  # `of` in the last step is the number of shards
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -92,5 +96,5 @@ jobs:
           sudo apt-get update -qq >/dev/null
           sudo apt-get install -y -qq bubblewrap >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Run the toolchain's lake comparator on every configuration
-        run: ./scripts/verify-comparator.sh
+      - name: Run the toolchain's lake comparator on this shard's configurations
+        run: ./scripts/verify-comparator.sh $(python3 scripts/comparator-shard.py ${{ matrix.shard }} --of 12)

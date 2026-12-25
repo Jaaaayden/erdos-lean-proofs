@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeDArcaisDistinctZeros.positive_density_scale",
+  "solution_module": "Solution.Prove2MeDArcaisDistinctZeros.positive_density_scale",
+  "theorem_names": [
+    "Prove2MeDArcaisDistinctZeros.positive_density_scale"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

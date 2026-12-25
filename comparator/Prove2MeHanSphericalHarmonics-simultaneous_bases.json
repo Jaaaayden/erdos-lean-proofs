@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeHanSphericalHarmonics.simultaneous_bases",
+  "solution_module": "Solution.Prove2MeHanSphericalHarmonics.simultaneous_bases",
+  "theorem_names": [
+    "Prove2MeHanSphericalHarmonics.simultaneous_bases"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeTwoGapVariance.rayleigh",
+  "solution_module": "Solution.Prove2MeTwoGapVariance.rayleigh",
+  "theorem_names": [
+    "Prove2MeTwoGapVariance.rayleigh"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeTwinDeficit.sharp_deficit",
+  "solution_module": "Solution.Prove2MeTwinDeficit.sharp_deficit",
+  "theorem_names": [
+    "Prove2MeTwinDeficit.sharp_deficit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

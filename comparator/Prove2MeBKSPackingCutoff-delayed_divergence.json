@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeBKSPackingCutoff.delayed_divergence",
+  "solution_module": "Solution.Prove2MeBKSPackingCutoff.delayed_divergence",
+  "theorem_names": [
+    "Prove2MeBKSPackingCutoff.delayed_divergence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

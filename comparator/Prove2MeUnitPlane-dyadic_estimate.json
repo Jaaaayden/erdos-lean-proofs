@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeUnitPlane.dyadic_estimate",
+  "solution_module": "Solution.Prove2MeUnitPlane.dyadic_estimate",
+  "theorem_names": [
+    "Prove2MeUnitPlane.dyadic_estimate"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

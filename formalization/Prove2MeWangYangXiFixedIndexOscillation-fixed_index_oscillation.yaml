@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Infinite occurrences of each strict sign at every coefficient index"
+  description: >-
+    A Lean proof of this statement: For each fixed natural index n, the sets of natural
+    orders r for which (−1)^r Δ^r γ(n) is respectively strictly positive and strictly
+    negative are both infinite. The coefficients match the authors’ normalization Xi(z/2)/8.
+    This shows that for every fixed coefficient index the signed forward differences take
+    each strict sign infinitely often, which refutes the author-manuscript Conjecture 1.10.
+    The source page says earlier work already implied that refutation.
+  authors:
+    - "Jaaaayden"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaaaayden"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: [11M26]
+
+sources:
+  - title: "Wang–Yang's conjecture: written proof (solved-conjectures)"
+    type: "web page"
+    location: "https://github.com/1337isnot1337/solved-conjectures/blob/523f5e19c44cc03b583527c1ba16bd55fa7207d7/results/wang-yang/PROOF.md"
+    relationship: independently-proves
+    note: >-
+      The Lean proof was written by an AI prover from the formal statement and its
+      definitions. The prover was also given the written proof in its later sessions. It has
+      not been compared step by step with the written proof.
+    author_endorsement: not-contacted
+  - title: "Larry X. W. Wang and Neil N. Y. Yang, author manuscript, Conjecture 1.10 and equation (1)"
+    type: "paper"
+    location: "https://cfc.nankai.edu.cn/_upload/article/files/81/18/f83d37e449ebaf1b2f4141fa59be/9323c2fc-4d6a-4610-a747-1bd985a7be41.pdf"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Wang–Yang's conjecture"
+    type: "web page"
+    id: "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/wang-yang"
+    location: "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/wang-yang"
+    relationship: background
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/wang-yang/goal.lean"
+    relationship: other
+    note: >-
+      solved-conjectures states
+      Prove2MeWangYangXiFixedIndexOscillation.fixed_index_oscillation with a sorry proof.
+      This proof was merged there in pull request #2884
+      (https://github.com/1337isnot1337/solved-conjectures/pull/2884).
+      Challenge/Prove2MeWangYangXiFixedIndexOscillation/fixed_index_oscillation.lean copies
+      that statement and the definition modules it uses, with only their import lines
+      removed.
+
+status:
+  scope: >-
+    Complete proof of the single compared theorem
+    Prove2MeWangYangXiFixedIndexOscillation.fixed_index_oscillation, exactly as stated in
+    solved-conjectures. Other statements about the same result are outside this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.6 (claude-opus-5-6)", "Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "harness-lean-verification, a private proving harness"
+      tool_setup: >-
+        The prover worked in 3 sessions of at most 45 minutes inside a workspace, through
+        the harness's tools only: a check tool that compiles its proof file as the grader
+        assembles it, a scratch tool for throwaway Lean code, a search over Mathlib names,
+        file tools for the workspace, and a Python tool in a sandbox without network access.
+        It had no shell and no web access. After each session the harness's verifier graded
+        the proof file: the locked statement, standard axioms only, and a kernel replay of
+        every new declaration in a separate process.
+      cost:
+        wall_time: "3 sessions, about 67 minutes of model time, 311 tool calls"
+        spend_usd: "subscription-based (about $11.10 at API prices)"
+        hardware: "Lean on a local machine and a remote server, model via subscription"
+      prompting_notes: "The prompt gave the statement and its definitions. The source's written proof was supplied as a file in the later sessions only; no paper was."
+    - method: agent
+      models: ["Claude Opus 5.6 (claude-opus-5-6)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the accepted proof from the harness's toolchain (Lean v4.33.1) to Lean
+        v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
+      prompting_notes: "The human asked for the verified proofs to be added to this repository."
+  spend_usd: "subscription-based"
+  notes: >-
+    A human chose the statement sources, ran the harness and requested this packaging. No
+    human wrote proof code.
+
+fidelity:
+  divergences: >-
+    This shows that for every fixed coefficient index the signed forward differences take
+    each strict sign infinitely often, which refutes the author-manuscript Conjecture 1.10.
+    The source page says earlier work already implied that refutation.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "a separate Claude Opus agent"
+  notes: >-
+    Automated checks: the harness verifier, a kernel replay, a re-check, the checker of
+    solved-conjectures, and this repository's build and Comparator run. A separate AI agent
+    compared the Lean statement and its definitions with the mission text and the source.
+    The maintainer of solved-conjectures merged the proof after their own check against the
+    mission statement. No human has reviewed it for this repository yet.
+
+alignment:
+  namespace: Prove2MeWangYangXiFixedIndexOscillation
+  statements:
+    - source: "For each fixed natural index n, the sets of natural orders r for which (−1)^r Δ^r γ(n) is respectively strictly positive and strictly negative are both infinite. The coefficients match the authors’ normalization Xi(z/2)/8."
+      lean: Prove2MeWangYangXiFixedIndexOscillation.fixed_index_oscillation
+      module: Solution.Prove2MeWangYangXiFixedIndexOscillation.fixed_index_oscillation
+      status: proved
+      note: "Statement and definitions as in solved-conjectures; see Challenge/Prove2MeWangYangXiFixedIndexOscillation/fixed_index_oscillation.lean."
+
+acknowledgements: >-
+  solved-conjectures (statements and definitions, MIT); Mathlib; the Palomar template.

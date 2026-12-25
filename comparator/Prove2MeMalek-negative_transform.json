@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeMalek.negative_transform",
+  "solution_module": "Solution.Prove2MeMalek.negative_transform",
+  "theorem_names": [
+    "Prove2MeMalek.negative_transform"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

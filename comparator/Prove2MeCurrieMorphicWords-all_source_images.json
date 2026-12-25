@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeCurrieMorphicWords.all_source_images",
+  "solution_module": "Solution.Prove2MeCurrieMorphicWords.all_source_images",
+  "theorem_names": [
+    "Prove2MeCurrieMorphicWords.all_source_images"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

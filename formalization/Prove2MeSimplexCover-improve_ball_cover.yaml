@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Beating the simplex diameter in every dimension at least five"
+  description: >-
+    A Lean proof of this statement: In every ambient dimension n ≥ 5 the closed Euclidean
+    unit ball has a cover by n+1 sets whose pairwise distances within each set are bounded
+    by a common d strictly below √(2+2√(rs/((r+1)(s+1)))), where r and s are the floor and
+    ceiling of n/2. This covers every dimension n ≥ 5. It is stated for the unit ball, which
+    gives the sphere. The four-dimensional sharpness result and the asymptotic deficit are
+    not part of the statement.
+  authors:
+    - "Jaaaayden"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaaaayden"
+
+classification:
+  arxiv: [math.MG]
+  msc2020: [52C17, 52A40]
+
+sources:
+  - title: "When is the regular simplex optimal for covering the sphere?: written proof (solved-conjectures)"
+    type: "web page"
+    location: "https://github.com/1337isnot1337/solved-conjectures/blob/560269ba4213a56063f21a89806e8ffb75ffd936/results/simplex-sphere-cover/proof.md"
+    relationship: independently-proves
+    note: >-
+      The Lean proof was written by an AI prover from the formal statement and its
+      definitions. The prover was also given the written proof. It has not been compared
+      step by step with the written proof.
+    author_endorsement: not-contacted
+  - title: "Kalai, Some old and new problems in combinatorial geometry I, §4.4 after Problem 4.5"
+    type: "paper"
+    location: "https://arxiv.org/pdf/1505.04952#page=9"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "When is the regular simplex optimal for covering the sphere?"
+    type: "web page"
+    id: "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/simplex-sphere-cover"
+    location: "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/simplex-sphere-cover"
+    relationship: background
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/1337isnot1337/solved-conjectures/blob/1dc36524a2f8437779a91262b16cadeaba917b78/integrations/prove2me/missions/simplex-sphere-cover/goal.lean"
+    relationship: other
+    note: >-
+      solved-conjectures states Prove2MeSimplexCover.improve_ball_cover with a sorry proof.
+      This proof was merged there in pull request #2880
+      (https://github.com/1337isnot1337/solved-conjectures/pull/2880).
+      Challenge/Prove2MeSimplexCover/improve_ball_cover.lean copies that statement and the
+      definition modules it uses, with only their import lines removed.
+
+status:
+  scope: >-
+    Complete proof of the single compared theorem Prove2MeSimplexCover.improve_ball_cover,
+    exactly as stated in solved-conjectures. Other statements about the same result are
+    outside this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.6 (claude-opus-5-6)"]
+      framework: "harness-lean-verification, a private proving harness"
+      tool_setup: >-
+        The prover worked in one session of at most 45 minutes inside a workspace, through
+        the harness's tools only: a check tool that compiles its proof file as the grader
+        assembles it, a scratch tool for throwaway Lean code, a search over Mathlib names,
+        file tools for the workspace, and a Python tool in a sandbox without network access.
+        It had no shell and no web access. After each session the harness's verifier graded
+        the proof file: the locked statement, standard axioms only, and a kernel replay of
+        every new declaration in a separate process.
+      cost:
+        wall_time: "1 session, about 25 minutes of model time, 49 tool calls"
+        spend_usd: "subscription-based (about $5.18 at API prices)"
+        hardware: "Lean on a local machine and a remote server, model via subscription"
+      prompting_notes: "The prompt gave the statement and its definitions. The source's written proof was supplied as a file; no paper was."
+    - method: agent
+      models: ["Claude Opus 5.6 (claude-opus-5-6)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the accepted proof from the harness's toolchain (Lean v4.33.1) to Lean
+        v4.35.0-rc2 and its Mathlib, and packaged it in this repository.
+      prompting_notes: "The human asked for the verified proofs to be added to this repository."
+  spend_usd: "subscription-based"
+  notes: >-
+    A human chose the statement sources, ran the harness and requested this packaging. No
+    human wrote proof code.
+
+fidelity:
+  divergences: >-
+    This covers every dimension n ≥ 5. It is stated for the unit ball, which gives the
+    sphere. The four-dimensional sharpness result and the asymptotic deficit are not part of
+    the statement.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "a separate Claude Opus agent"
+  notes: >-
+    Automated checks: the harness verifier, a kernel replay, a re-check, the checker of
+    solved-conjectures, and this repository's build and Comparator run. A separate AI agent
+    compared the Lean statement and its definitions with the mission text and the source.
+    The maintainer of solved-conjectures merged the proof after their own check against the
+    mission statement. No human has reviewed it for this repository yet.
+
+alignment:
+  namespace: Prove2MeSimplexCover
+  statements:
+    - source: "In every ambient dimension n ≥ 5 the closed Euclidean unit ball has a cover by n+1 sets whose pairwise distances within each set are bounded by a common d strictly below √(2+2√(rs/((r+1)(s+1)))), where r and s are the floor and ceiling of n/2."
+      lean: Prove2MeSimplexCover.improve_ball_cover
+      module: Solution.Prove2MeSimplexCover.improve_ball_cover
+      status: proved
+      note: "Statement and definitions as in solved-conjectures; see Challenge/Prove2MeSimplexCover/improve_ball_cover.lean."
+
+acknowledgements: >-
+  solved-conjectures (statements and definitions, MIT); Mathlib; the Palomar template.

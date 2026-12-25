@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeErdosHajnalVectorColoring.hall_separation",
+  "solution_module": "Solution.Prove2MeErdosHajnalVectorColoring.hall_separation",
+  "theorem_names": [
+    "Prove2MeErdosHajnalVectorColoring.hall_separation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

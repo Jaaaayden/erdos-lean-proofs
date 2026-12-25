@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MeErdosHammerConvexDensities.extremal_density",
+  "solution_module": "Solution.Prove2MeErdosHammerConvexDensities.extremal_density",
+  "theorem_names": [
+    "Prove2MeErdosHammerConvexDensities.extremal_density"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

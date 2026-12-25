@@ -14,6 +14,17 @@ from catalog import load, mod_path  # noqa: E402
 SCHEMA = "https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json"
 
 
+MODELS = {"Claude Opus 5.5": "Claude Opus 5.5 (claude-opus-5-5)", "Claude Opus 5.6": "Claude Opus 5.6 (claude-opus-5-6)"}
+# meta.written_proof: did the prover get the source's written proof? (sentence for the source, for the prompt)
+WRITTEN = {
+    "no": ("The written proof was not supplied.", "No informal proof or paper was supplied."),
+    "yes": ("The prover was also given the written proof.",
+            "The source's written proof was supplied as a file; no paper was."),
+    "later": ("The prover was also given the written proof in its later sessions.",
+              "The source's written proof was supplied as a file in the later sessions only; no paper was."),
+}
+
+
 def q(s):
     return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
@@ -142,8 +153,8 @@ def external_yaml(src, e):
     decl, challenge = e["decl"], mod_path(e["challenge_mod"])
     authors = "\n".join(f"      - {q(a)}" for a in pap["authors"])
     authors = f"    authors:\n{authors}\n" if pap["authors"] else ""
-    note = ("The Lean proof was written by an AI prover from the formal statement and its definitions; "
-            "the written proof was not supplied. "
+    note = ("The Lean proof was written by an AI prover from the formal statement and its definitions. "
+            + WRITTEN[m.get("written_proof", "no")][0] + " "
             + (rev["source_note"] if rev else "It has not been compared step by step with the source's argument."))
     origin_yaml = (f"""  - title: {q(origin['title'])}
     type: "paper"
@@ -154,8 +165,19 @@ def external_yaml(src, e):
     divergences = rev["divergences"] if rev else (
         f"None in the Lean statement relative to {src['name']}, which is copied with its definitions. The "
         "statement has not yet been checked line by line against the cited source.")
-    review_notes = ("Automated checks: the harness verifier, a kernel replay, a re-check from a fresh "
-                    "clone, and this repository's build and Comparator run. "
+    pr = e.get("upstream_pr")
+    status = (f"This proof was merged there in pull request #{pr} ({src['url']}/pull/{pr})."
+              if pr else src["status_note"])
+    prior = e.get("prior")
+    prior_yaml = (f"""  - id: {q(prior['url'])}
+    relationship: independent
+    note: {block(f"An earlier Lean proof, {prior['date']}, in {prior['repo']}. {prior.get('note', '')}", 6)}
+""" if prior else "")
+    models = "[" + ", ".join(q(MODELS[x]) for x in e.get("models", ["Claude Opus 5.5"])) + "]"
+    review_notes = (("Automated checks: the harness verifier, a kernel replay, a re-check, the checker of "
+                     "solved-conjectures, and this repository's build and Comparator run. " if pr else
+                     "Automated checks: the harness verifier, a kernel replay, a re-check from a fresh "
+                     "clone, and this repository's build and Comparator run. ")
                     + (rev["notes"] if rev else "The statement has not been reviewed against the source. No human review yet."))
     sessions, limit = m["sessions"], m.get("session_minutes", 30)
     setup = (f"The prover worked in {'one session' if sessions == 1 else f'{sessions} sessions'} of at most "
@@ -199,8 +221,8 @@ sources:
 related_formalizations:
   - id: "{e['statement_url']}"
     relationship: other
-    note: {block(f"{src['name']} states {decl} with a sorry proof. {src['status_note']} {challenge} copies that statement and the definition modules it uses, with only their import lines removed.", 6)}
-
+    note: {block(f"{src['name']} states {decl} with a sorry proof. {status} {challenge} copies that statement and the definition modules it uses, with only their import lines removed.", 6)}
+{prior_yaml}
 status:
   scope: {block(f"Complete proof of the single compared theorem {decl}, exactly as stated in {src['name']}. Other statements about the same result are outside this submission.", 4)}
   sorry_count: 0
@@ -210,16 +232,16 @@ status:
 automation:
   methods:
     - method: autonomous
-      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      models: {models}
       framework: "harness-lean-verification, a private proving harness"
       tool_setup: {block(setup, 8)}
       cost:
         wall_time: "{sessions} session{'s' if sessions > 1 else ''}, about {m['minutes']} minute{'s' if m['minutes'] > 1 else ''} of model time, {m['tool_calls']} tool calls"
         spend_usd: "subscription-based (about ${m['usd']:.2f} at API prices)"
-        hardware: "local machine (Lean in WSL), model via subscription"
-      prompting_notes: "The prompt gave the statement and its definitions; no informal proof or paper was supplied."
+        hardware: "{'Lean on a local machine and a remote server' if pr else 'local machine (Lean in WSL)'}, model via subscription"
+      prompting_notes: {q("The prompt gave the statement and its definitions. " + WRITTEN[m.get("written_proof", "no")][1])}
     - method: agent
-      models: ["Claude Fable 5.2 (claude-fable-5-2)"]
+      models: ["{'Claude Opus 5.6 (claude-opus-5-6)' if pr else 'Claude Fable 5.2 (claude-fable-5-2)'}"]
       framework: "Claude Code"
       tool_setup: {block("Ported the accepted proof from the harness's toolchain (Lean v4.33.1) to Lean v4.35.0-rc2 and its Mathlib, and packaged it in this repository.", 8)}
       prompting_notes: "The human asked for the verified proofs to be added to this repository."
@@ -232,7 +254,7 @@ fidelity:
 review:
   status: "{'agent-reviewed' if rev else 'self-assessed'}"
   reviewers:
-    - "{'a separate Claude Opus 5.5 agent' if rev else 'none'}"
+    - "{('a separate Claude Opus agent' if pr else 'a separate Claude Opus 5.5 agent') if rev else 'none'}"
   notes: {block(review_notes, 4)}
 
 alignment:

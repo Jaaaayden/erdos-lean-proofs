@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Prove2MePrescribedPairCongestion.packing_or_cover",
+  "solution_module": "Solution.Prove2MePrescribedPairCongestion.packing_or_cover",
+  "theorem_names": [
+    "Prove2MePrescribedPairCongestion.packing_or_cover"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
