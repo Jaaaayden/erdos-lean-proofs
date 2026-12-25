@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeLargestTerminalAvoidance.explicit_leading_term
+public import LeanResearchProofs.Prove2MeLargestTerminalAvoidance.explicit_leading_term
 
 /-!
 # Proved: Exact leading term for the original length-five conjecture

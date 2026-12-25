@@ -1,16 +1,16 @@
-"""Generate the Lean files, Audit.lean and the README's tables from catalog.toml.
+"""Generate the Lean files, Audit.lean and the README's lists from catalog.toml.
 
 Usage: python -X utf8 tools/gen_repo.py <harness repo> <this repo>
 
 For each catalog entry (declaration `<Namespace>.<local name>`, last component `<last>`):
   Challenge/<Namespace>/<last>.lean        statement and definitions (Mathlib only), `sorry`
-  ErdosLeanProofs/<Namespace>/<last>.lean  the harness's helper lemmas and proof (`<local>_proof`)
+  LeanResearchProofs/<Namespace>/<last>.lean  the harness's helper lemmas and proof (`<local>_proof`)
   Solution/<Namespace>/<last>.lean         the Challenge theorem, proved from `<local>_proof`
   comparator/<Namespace>-<last>.json       what Comparator compares
-and per namespace ErdosLeanProofs/<Namespace>/Defs.lean, the union of its entries' definitions.
+and per namespace LeanResearchProofs/<Namespace>/Defs.lean, the union of its entries' definitions.
 Definition text is copied once from the harness's proof file (a copy of the Formal Conjectures
 file), so Challenge and Defs match exactly. Challenge/, Solution/, comparator/ and
-ErdosLeanProofs/ are wiped and rewritten: don't edit them by hand.
+LeanResearchProofs/ are wiped and rewritten: don't edit them by hand.
 
 Entries with a `source` are statements from outside Formal Conjectures; `gen_external.py` writes
 their files, from definition modules kept under `sources/`.
@@ -83,7 +83,7 @@ def HasDensity {β : Type*} [Preorder β] [LocallyFiniteOrderBot β]
   Tendsto (fun (b : β) => S.partialDensity A b) atTop (𝓝 α)
 """]))
 
-GENERATED_DIRS = ["Challenge", "Solution", "comparator", "ErdosLeanProofs"]
+GENERATED_DIRS = ["Challenge", "Solution", "comparator", "LeanResearchProofs"]
 
 
 def density_block(names):
@@ -271,9 +271,9 @@ end {ns}
 
     uses_density = any(n["density"] for n in namespaces.values())
     for ns, n in namespaces.items():
-        dens_import = "public import ErdosLeanProofs.Density\n" if n["density"] else ""
+        dens_import = "public import LeanResearchProofs.Density\n" if n["density"] else ""
         defs = "\n".join(n["defs"].values())
-        write(mod_path(f"ErdosLeanProofs.{ns}.Defs"), f"""{n['header']}
+        write(mod_path(f"LeanResearchProofs.{ns}.Defs"), f"""{n['header']}
 module
 
 public import Mathlib
@@ -290,7 +290,7 @@ end {ns}
     if uses_density:
         header = FC_HEADER.format(fc_file="FormalConjecturesForMathlib/Data/Set/Density.lean",
                                   commit=fc["commit"], year="2025")
-        write("ErdosLeanProofs/Density.lean", f"""{header}
+        write("LeanResearchProofs/Density.lean", f"""{header}
 module
 
 public import Mathlib
@@ -301,39 +301,26 @@ public import Mathlib
 
 {density_block(DENSITY_ORDER)}""")
 
-    mods = (["ErdosLeanProofs.Density"] if uses_density else []) + \
-        [f"ErdosLeanProofs.{ns}.Defs" for ns in [*namespaces, *ext_namespaces]] + [e["proof_mod"] for e in entries]
-    write("ErdosLeanProofs.lean", "module\n\n" + "".join(f"public import {m}\n" for m in mods))
+    mods = (["LeanResearchProofs.Density"] if uses_density else []) + \
+        [f"LeanResearchProofs.{ns}.Defs" for ns in [*namespaces, *ext_namespaces]] + [e["proof_mod"] for e in entries]
+    write("LeanResearchProofs.lean", "module\n\n" + "".join(f"public import {m}\n" for m in mods))
 
     write("Audit.lean", "module\n\n" + "".join(f"import {e['solution_mod']}\n" for e in entries)
           + f"\n/-! Axioms of each advertised theorem. Expect `[propext, Classical.choice, Quot.sound]` "
             f"for all {len(entries)}. -/\n\n" + "".join(f"#print axioms {e['decl']}\n" for e in entries))
 
-    rows = ["| Problem | Declaration | Statement | Source | Statement checked | Earlier proof |",
-            "|---|---|---|---|---|---|"]
-    lemma_rows = ["| Result | Declaration | Statement | Source | Statement checked | Earlier Lean proof |",
-                  "|---|---|---|---|---|---|"]
+    rows = ["| Result | Theorem | Statement | Source |", "|---|---|---|---|"]
+    prior_rows = []
     for e in entries:
-        p = e.get("prior")
-        (lemma_rows if e.get("source") else rows).append(
-            f"| [{e['problem_label']}]({e['problem_url']}) | `{e['decl']}` | {e['summary']} | "
-            f"{e['source_short']} | {'yes (agent)' if e.get('review') else 'not yet'} | "
-            + (f"[{p['repo']} #{p['pr']}]({p['url']}), {p['date']} |" if p else "none found |"))
-    # proofs also merged into solved-conjectures: a short table, one line each
-    merged = [e for e in entries if e.get("upstream_pr")]
-    lemma_rows = [r for r in lemma_rows if not any(f"`{e['decl']}`" in r for e in merged)]
-    merged_rows = ["| Result | Declaration | Statement | Statement source | Merged in |", "|---|---|---|---|---|"]
-    for e in merged:
-        src, p = fc["sources"][e["source"]], e.get("prior")
-        merged_rows.append(
-            f"| [{e['problem_label']}]({e['problem_url']}) | `{e['decl']}` | [{e['summary']}]({e['statement_url']}) | "
-            f"{e['source_short'].removeprefix('written proof in solved-conjectures; ')} | "
-            f"[#{e['upstream_pr']}]({src['url']}/pull/{e['upstream_pr']})"
-            + (f"; earlier Lean proof: [{p['repo']} #{p['pr']}]({p['url']}), {p['date']}" if p else "") + " |")
+        statement = e.get("statement_url") or f"{fc['url']}/blob/{fc['commit']}/{e['fc_file']}"
+        rows.append(f"| [{e['problem_label']}]({e['problem_url']}) | `{e['decl']}` | [{e['summary']}]({statement}) | "
+                    f"{e['source_short'].removeprefix('written proof in solved-conjectures; ')} |")
+        if p := e.get("prior"):
+            label = p["repo"] + (f" #{p['pr']}" if p.get("pr") else "")
+            prior_rows.append(f"- `{e['decl']}`: [{label}]({p['url']}), {p['date']}")
     readme = (out / "README.md").read_text(encoding="utf-8")
     readme = replace_between(readme, "catalog", "\n".join(rows) + "\n")
-    readme = replace_between(readme, "lemmas", "\n".join(lemma_rows) + "\n")
-    readme = replace_between(readme, "merged", "\n".join(merged_rows) + "\n")
+    readme = replace_between(readme, "prior", "\n".join(prior_rows or ["- none known"]) + "\n")
     held = [f"- `{e['decl']}` ({e['problem_label']}): {e['hold']}" for e in fc["held"]]
     readme = replace_between(readme, "held", "\n".join(held or ["- none"]) + "\n")
     (out / "README.md").write_text(readme, encoding="utf-8", newline="\n")

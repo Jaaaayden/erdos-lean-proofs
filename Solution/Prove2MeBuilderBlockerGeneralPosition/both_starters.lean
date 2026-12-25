@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeBuilderBlockerGeneralPosition.both_starters
+public import LeanResearchProofs.Prove2MeBuilderBlockerGeneralPosition.both_starters
 
 /-!
 # Proved: PSPACE-completeness when Builder starts and when Blocker starts

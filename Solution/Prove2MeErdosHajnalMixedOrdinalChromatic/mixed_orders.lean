@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeErdosHajnalMixedOrdinalChromatic.mixed_orders
+public import LeanResearchProofs.Prove2MeErdosHajnalMixedOrdinalChromatic.mixed_orders
 
 /-!
 # Proved: Two successive cardinals and the exact mixed ordinal powers

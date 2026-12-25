@@ -7,7 +7,7 @@ Definitions copied from Formal Conjectures (Apache-2.0).
 -/
 module
 
-public import ErdosLeanProofs.Erdos12.erdos_sarkozy_density_0
+public import LeanResearchProofs.Erdos12.erdos_sarkozy_density_0
 
 /-!
 # Proved: Erdős Problem 12: a good set has natural density 0

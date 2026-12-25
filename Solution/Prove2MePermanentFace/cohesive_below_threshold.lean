@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MePermanentFace.cohesive_below_threshold
+public import LeanResearchProofs.Prove2MePermanentFace.cohesive_below_threshold
 
 /-!
 # Proved: Full-support minimizer below the threshold

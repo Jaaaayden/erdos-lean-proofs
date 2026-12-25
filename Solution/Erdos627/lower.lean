@@ -7,7 +7,7 @@ Definitions copied from Formal Conjectures (Apache-2.0).
 -/
 module
 
-public import ErdosLeanProofs.Erdos627.lower
+public import LeanResearchProofs.Erdos627.lower
 
 /-!
 # Proved: Erdős Problem 627: Erdős's lower bound for the maximum χ/ω ratio

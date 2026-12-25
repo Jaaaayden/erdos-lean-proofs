@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeDandelionConnectivity.sharp_connectivity_sum
+public import LeanResearchProofs.Prove2MeDandelionConnectivity.sharp_connectivity_sum
 
 /-!
 # Proved: Dandelion minimum among connected complementary pairs

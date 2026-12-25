@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeSteinerbergerHyperbolicGeodesics.nonattaining_base_function
+public import LeanResearchProofs.Prove2MeSteinerbergerHyperbolicGeodesics.nonattaining_base_function
 
 /-!
 # Proved: Positive unattained supremum, approximated by simple closed geodesics

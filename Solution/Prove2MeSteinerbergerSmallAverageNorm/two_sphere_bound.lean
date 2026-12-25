@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeSteinerbergerSmallAverageNorm.two_sphere_bound
+public import LeanResearchProofs.Prove2MeSteinerbergerSmallAverageNorm.two_sphere_bound
 
 /-!
 # Proved: Sharp cumulative growth with exponent 7/8 on the two-sphere

@@ -7,7 +7,7 @@ Definitions copied from Formal Conjectures (Apache-2.0).
 -/
 module
 
-public import ErdosLeanProofs.Erdos413.bigOmega_largest_barrier_lt_100k
+public import LeanResearchProofs.Erdos413.bigOmega_largest_barrier_lt_100k
 
 /-!
 # Proved: Erdős Problem 413: the largest Ω-barrier below 10⁵ is 99840

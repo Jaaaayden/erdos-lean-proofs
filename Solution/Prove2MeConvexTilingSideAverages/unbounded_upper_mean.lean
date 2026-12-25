@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeConvexTilingSideAverages.unbounded_upper_mean
+public import LeanResearchProofs.Prove2MeConvexTilingSideAverages.unbounded_upper_mean
 
 /-!
 # Proved: An admissible tiling with arbitrarily large circular side averages

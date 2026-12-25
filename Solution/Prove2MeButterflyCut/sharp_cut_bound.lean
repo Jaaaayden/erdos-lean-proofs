@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeButterflyCut.sharp_cut_bound
+public import LeanResearchProofs.Prove2MeButterflyCut.sharp_cut_bound
 
 /-!
 # Proved: The independent-set cut inequality for Erdős 1033

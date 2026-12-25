@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeMatrixRingRecognition.recognition
+public import LeanResearchProofs.Prove2MeMatrixRingRecognition.recognition
 
 /-!
 # Proved: Recognizing matrix rings by their commuting graphs

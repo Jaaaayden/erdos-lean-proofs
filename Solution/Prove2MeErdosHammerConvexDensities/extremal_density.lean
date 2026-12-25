@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeErdosHammerConvexDensities.extremal_density
+public import LeanResearchProofs.Prove2MeErdosHammerConvexDensities.extremal_density
 
 /-!
 # Proved: Minimum limiting density has decay exponent at least one half

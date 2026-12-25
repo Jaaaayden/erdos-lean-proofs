@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeSimplexCover.improve_ball_cover
+public import LeanResearchProofs.Prove2MeSimplexCover.improve_ball_cover
 
 /-!
 # Proved: Beating the simplex diameter in every dimension at least five

@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeErdos23VegaTemplate.sparse_improvement
+public import LeanResearchProofs.Prove2MeErdos23VegaTemplate.sparse_improvement
 
 /-!
 # Proved: Improved bound at edge mass at most 4/25

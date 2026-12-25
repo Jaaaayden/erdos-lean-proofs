@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeLiTinyGrowth.unbounded_quarter_power_ratio
+public import LeanResearchProofs.Prove2MeLiTinyGrowth.unbounded_quarter_power_ratio
 
 /-!
 # Proved: Unbounded quarter-power normalized tiny term

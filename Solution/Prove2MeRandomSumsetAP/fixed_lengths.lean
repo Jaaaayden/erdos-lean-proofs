@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeRandomSumsetAP.fixed_lengths
+public import LeanResearchProofs.Prove2MeRandomSumsetAP.fixed_lengths
 
 /-!
 # Proved: Fixed-length progression thresholds in random sumsets

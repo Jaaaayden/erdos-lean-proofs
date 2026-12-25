@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeSteinerbergerSmallAverageNorm.optimal_cumulative_bound
+public import LeanResearchProofs.Prove2MeSteinerbergerSmallAverageNorm.optimal_cumulative_bound
 
 /-!
 # Proved: Sharp cumulative growth with exponent 5/6

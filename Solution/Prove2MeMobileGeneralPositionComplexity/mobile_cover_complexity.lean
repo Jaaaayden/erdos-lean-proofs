@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeMobileGeneralPositionComplexity.mobile_cover_complexity
+public import LeanResearchProofs.Prove2MeMobileGeneralPositionComplexity.mobile_cover_complexity
 
 /-!
 # Proved: Threshold, prescribed start and completely mobile variants

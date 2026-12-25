@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeBKSPackingCutoff.delayed_divergence
+public import LeanResearchProofs.Prove2MeBKSPackingCutoff.delayed_divergence
 
 /-!
 # Proved: Agreement through L and exact divergence at L+1

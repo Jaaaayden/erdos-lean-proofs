@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeErdosHajnalMixedOrdinalChromatic.pure_powers
+public import LeanResearchProofs.Prove2MeErdosHajnalMixedOrdinalChromatic.pure_powers
 
 /-!
 # Proved: At regular κ only positive finite powers occur

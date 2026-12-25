@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeConvexTilingSideAverages.lower_mean
+public import LeanResearchProofs.Prove2MeConvexTilingSideAverages.lower_mean
 
 /-!
 # Proved: Lower average at most six and infinitely many low-sided polygons

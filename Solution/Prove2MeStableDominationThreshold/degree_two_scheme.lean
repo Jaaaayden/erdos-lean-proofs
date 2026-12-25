@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeStableDominationThreshold.degree_two_scheme
+public import LeanResearchProofs.Prove2MeStableDominationThreshold.degree_two_scheme
 
 /-!
 # Proved: Dominating set under vertex arrivals at maximum degree two: bounded recourse for every ε

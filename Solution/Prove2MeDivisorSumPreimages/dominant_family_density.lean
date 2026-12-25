@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeDivisorSumPreimages.dominant_family_density
+public import LeanResearchProofs.Prove2MeDivisorSumPreimages.dominant_family_density
 
 /-!
 # Proved: Natural density of the two dominant primes

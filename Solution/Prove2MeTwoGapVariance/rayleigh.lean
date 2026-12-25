@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeTwoGapVariance.rayleigh
+public import LeanResearchProofs.Prove2MeTwoGapVariance.rayleigh
 
 /-!
 # Proved: The asymmetric two-gap bound for the Hayashi–Yoshida estimator

@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeDArcaisDistinctZeros.positive_density_scale
+public import LeanResearchProofs.Prove2MeDArcaisDistinctZeros.positive_density_scale
 
 /-!
 # Proved: Quantitative location on a set of indices of positive lower density

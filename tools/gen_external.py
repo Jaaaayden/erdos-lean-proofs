@@ -6,8 +6,8 @@ kept verbatim under `sources/<key>/`, as `.lean.txt` so that tools which scan fo
 
   Challenge/…            the definition modules with only their `import` lines removed, each in its
                          own `section`, then the statement as the harness received it.
-  ErdosLeanProofs/…/Defs.lean   the same definition text, for the proof to import.
-  ErdosLeanProofs/…      the harness's file from the statement to the end, as written; only the
+  LeanResearchProofs/…/Defs.lean   the same definition text, for the proof to import.
+  LeanResearchProofs/…      the harness's file from the statement to the end, as written; only the
                          final theorem is renamed `<name>_proof`. `wrap = "<Namespace>"` puts it in
                          a namespace of its own, for two proofs that share helper names.
                          `helper_namespace = true` instead moves only the helpers, the harness's
@@ -257,7 +257,7 @@ public section
     for ns, n in namespaces.items():
         src = n["src"]
         header = "/-\n" + src["notice"].format(**src).strip("\n") + "\n-/"
-        write(mod_path(f"ErdosLeanProofs.{ns}.Defs"), f"""{header}
+        write(mod_path(f"LeanResearchProofs.{ns}.Defs"), f"""{header}
 module
 
 public import Mathlib

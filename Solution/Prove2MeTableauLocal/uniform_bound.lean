@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeTableauLocal.uniform_bound
+public import LeanResearchProofs.Prove2MeTableauLocal.uniform_bound
 
 /-!
 # Proved: A uniform local limit for tableau major index

@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeJointEulerian.joint_equidistribution
+public import LeanResearchProofs.Prove2MeJointEulerian.joint_equidistribution
 
 /-!
 # Proved: Equality of every bivariate Eulerian coefficient

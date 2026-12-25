@@ -1,6 +1,6 @@
 # Every proof in this repository, one [[entry]] per declaration.
-# The files under Challenge/, Solution/, ErdosLeanProofs/, comparator/ and formalization/,
-# Audit.lean, ErdosLeanProofs.lean and the README's tables are generated from it:
+# The files under Challenge/, Solution/, LeanResearchProofs/, comparator/ and formalization/,
+# Audit.lean, LeanResearchProofs.lean and the README's tables are generated from it:
 #
 #   python tools/gen_repo.py <harness repo> .   # Lean files, Audit.lean, README tables
 #   python tools/gen_meta.py .                  # formalization/*.yaml
@@ -17,7 +17,7 @@
 #   public_proofs     public names for proofs inside the statement's definitions, for Comparator
 #   title, summary, source_short, problem_label, problem_url   README and module text
 #   [entry.meta]      formalization.yaml content; [entry.meta.paper] is the cited source
-#   [entry.prior]     an earlier proof of the same declaration, if one exists
+#   [entry.prior]     an earlier Lean proof by someone else, if one exists; `pr` when it was a pull request
 #   [entry.review]    a check of the statement against its source, if one was done
 #
 # Entries from other sources (see "Statements from other sources" below) also have
@@ -3239,6 +3239,12 @@ endorsement = "not-contacted"
 title = "Djellout and Yang, Conjecture 5.4"
 url = "https://arxiv.org/abs/2612.07201"
 
+[entry.prior]
+repo = "Prove2Me"
+url = "https://prove2.me/theorems/724a6e0e-ff7c-5685-8b2d-a2d7161dba96"
+date = "2026-12-23"
+note = "Submitted there by vincentmele and accepted hours before this proof was finished."
+
 [entry.review]
 divergences = "This is the existence of a unit vector that gives the lower bound on the two-gap quadratic form for every -1 < ρ < 1, an elementary step. The identification of that form with the Hayashi–Yoshida matrix and the disproof itself are not part of the statement."
 notes = "A separate AI agent compared the Lean statement and its definitions with the mission text and the source. The maintainer of solved-conjectures merged the proof after their own check against the mission statement. No human has reviewed it for this repository yet."
@@ -3435,6 +3441,12 @@ endorsement = "not-contacted"
 [entry.meta.origin]
 title = "Parashar, Conjecture 1.3"
 url = "https://arxiv.org/abs/2611.35876"
+
+[entry.prior]
+repo = "Prove2Me"
+url = "https://prove2.me/theorems/1056f7c6-f3b3-5788-9e68-591be63810b8"
+date = "2026-12-23"
+note = "Submitted there by vincentmele and accepted hours before this proof was finished."
 
 [entry.review]
 divergences = "These are the two parts of Lemma 3 of the written proof, an elementary step, over any commutative ring. They concern the matrix with a given diagonal, ones just above it and zeros elsewhere. A matrix that intertwines it with an upper-triangular matrix of the same diagonal, or whose commutator with it is strictly upper triangular, is itself upper triangular. The representation theory of the conjecture is not part of the statement."

@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeUnitPlane.dyadic_estimate
+public import LeanResearchProofs.Prove2MeUnitPlane.dyadic_estimate
 
 /-!
 # Proved: A fixed Gaussian interaction approximates the planar unit count

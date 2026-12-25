@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeLiang03102.bulk_formula_and_failure
+public import LeanResearchProofs.Prove2MeLiang03102.bulk_formula_and_failure
 
 /-!
 # Proved: Liang's 0.3102 slice with one heap fixed at two: the losing positions, and period five fails

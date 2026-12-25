@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeErdosBlockingTranslationPlanes.spread_plane_bound
+public import LeanResearchProofs.Prove2MeErdosBlockingTranslationPlanes.spread_plane_bound
 
 /-!
 # Proved: Translation planes from spreads: a blocking set meeting every line a bounded number of times

@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeSteinerbergerFlatTorusLength.unstable_length
+public import LeanResearchProofs.Prove2MeSteinerbergerFlatTorusLength.unstable_length
 
 /-!
 # Proved: Explicit higher-dimensional analytic family with exact growing optimal length

@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeLargestTerminalAvoidance.all_pattern_lengths
+public import LeanResearchProofs.Prove2MeLargestTerminalAvoidance.all_pattern_lengths
 
 /-!
 # Proved: Largest-terminal asymptotic for every fixed length

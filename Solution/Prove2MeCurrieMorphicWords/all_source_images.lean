@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeCurrieMorphicWords.all_source_images
+public import LeanResearchProofs.Prove2MeCurrieMorphicWords.all_source_images
 
 /-!
 # Proved: Exact complexity and unattained exponent for every listed morphism

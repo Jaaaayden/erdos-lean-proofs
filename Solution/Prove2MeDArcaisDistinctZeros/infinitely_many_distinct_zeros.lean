@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeDArcaisDistinctZeros.infinitely_many_distinct_zeros
+public import LeanResearchProofs.Prove2MeDArcaisDistinctZeros.infinitely_many_distinct_zeros
 
 /-!
 # Proved: Infinitely many distinct values in the right half-plane

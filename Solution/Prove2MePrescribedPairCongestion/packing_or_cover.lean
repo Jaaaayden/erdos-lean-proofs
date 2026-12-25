@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MePrescribedPairCongestion.packing_or_cover
+public import LeanResearchProofs.Prove2MePrescribedPairCongestion.packing_or_cover
 
 /-!
 # Proved: Half-integral packing or uniform transversal

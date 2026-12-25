@@ -7,7 +7,7 @@ Definitions copied from Formalpedia (Apache-2.0).
 -/
 module
 
-public import ErdosLeanProofs.DNNProj.lemma_1
+public import LeanResearchProofs.DNNProj.lemma_1
 
 /-!
 # Proved: Cui–Liang–Sun–Toh, Lemma 1: ℱx is the same for all optimal solutions

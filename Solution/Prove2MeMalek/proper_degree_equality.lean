@@ -7,7 +7,7 @@ Definitions copied from solved-conjectures (MIT).
 -/
 module
 
-public import ErdosLeanProofs.Prove2MeMalek.proper_degree_equality
+public import LeanResearchProofs.Prove2MeMalek.proper_degree_equality
 
 /-!
 # Proved: Equality for every proper degree at least two
