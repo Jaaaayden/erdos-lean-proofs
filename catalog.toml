@@ -14,6 +14,7 @@
 #   port_fixes        exact (old, new) edits needed on the newer toolchain; each must match once,
 #                     or exactly `count` times
 #   expose_helpers    exposes the proof's helper definitions to other modules (tools/gen_external.py)
+#   public_proofs     public names for proofs inside the statement's definitions, for Comparator
 #   title, summary, source_short, problem_label, problem_url   README and module text
 #   [entry.meta]      formalization.yaml content; [entry.meta.paper] is the cited source
 #   [entry.prior]     an earlier proof of the same declaration, if one exists
@@ -1025,6 +1026,7 @@ source_short = "written proof in solved-conjectures; Charlton, Heim, Neuhauser, 
 problem_label = "Charlton et al.’s distinct D’Arcais zeros question"
 problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/darcais-distinct-right-half-plane-zeros"
 upstream_pr = 2799
+public_proofs = true
 
 [entry.meta]
 name = "Infinitely many distinct values in the right half-plane"
@@ -1373,6 +1375,7 @@ source_short = "written proof in solved-conjectures; Erdős Problem 85, regular 
 problem_label = "Erdős’s four-cycle threshold conjecture"
 problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/erdos-85-four-cycle-threshold"
 upstream_pr = 2818
+public_proofs = true
 
 [entry.meta]
 name = "Every regular four-cycle-free graph requires superlinear deletion distance"
@@ -2242,6 +2245,7 @@ source_short = "written proof in solved-conjectures; Charlton, Heim, Neuhauser, 
 problem_label = "Charlton et al.’s distinct D’Arcais zeros question"
 problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/darcais-distinct-right-half-plane-zeros"
 upstream_pr = 2860
+public_proofs = true
 
 [entry.meta]
 name = "Quantitative location on a set of indices of positive lower density"
@@ -3600,6 +3604,7 @@ source_short = "written proof in solved-conjectures; Barrett, Evans, Hall and Ke
 problem_label = "Barrett–Evans–Hall–Kempton’s dandelion conjecture"
 problem_url = "https://github.com/1337isnot1337/solved-conjectures/tree/1dc36524a2f8437779a91262b16cadeaba917b78/results/barrett-evans-hall-kempton-dandelion"
 upstream_pr = 2884
+public_proofs = true
 
 [entry.meta]
 name = "Dandelion minimum among connected complementary pairs"

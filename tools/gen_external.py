@@ -14,6 +14,9 @@ kept verbatim under `sources/<key>/`, as `.lean.txt` so that tools which scan fo
                          `section`, into `<Namespace>.Proof_<name>` and opens it for the theorem.
                          `expose_helpers = true` exposes the helpers' definitions, for proofs whose
                          theorem statements only typecheck by unfolding them.
+                         `public_proofs = true` sets `backward.proofsInPublic` in the Challenge,
+                         Defs and Solution files of the entry's namespace, when Comparator reports
+                         "Const does not match" for a `_proof_N` of a definition or the statement.
   Solution/…             the statement again, proved by `exact <name>_proof <explicit arguments>`.
 """
 import json
@@ -87,6 +90,13 @@ def parts(lines):
                 doc=lines[first:ref], stmt=stmt, target=target, body=body)
 
 
+PUBLIC_PROOFS = """-- Lean names the small proofs inside a definition or statement after the module they are in.
+-- This gives them public names instead, so that Comparator sees the same names in every copy.
+set_option backward.proofsInPublic true
+
+"""
+
+
 def name_helpers(body, target, space):
     """Turn the harness's helper `section … end` before theorem `target` into `namespace <space>`."""
     main = next(i for i, l in enumerate(body) if re.match(rf"theorem {re.escape(target)}(\s|$)", l))
@@ -142,11 +152,13 @@ def defs_text(out, src, modules, fixes):
 def generate(harness: pathlib.Path, out: pathlib.Path, entries, sources, write):
     """Write every entry that has a `source`; return {namespace: [definition modules]}."""
     namespaces = {}
+    public = {e["namespace"] for e in entries if e.get("public_proofs")}
     for e in entries:
         if not e.get("source"):
             continue
         src = sources[e["source"]]
         fixes = e.get("def_fixes", [])
+        option = PUBLIC_PROOFS if e["namespace"] in public else ""
         mods = namespaces.setdefault(e["namespace"], dict(src=src, mods=[], fixes=[]))
         assert mods["src"] is src, f"{e['decl']}: namespace shared between two sources"
         mods["mods"] += [m for m in e["def_modules"] if m not in mods["mods"]]
@@ -180,7 +192,7 @@ using only the standard axioms.
 
 @[expose] public section
 
-{defs_text(out, src, e['def_modules'], fixes)}
+{option}{defs_text(out, src, e['def_modules'], fixes)}
 {head}{pre}
 {doc}theorem {p['stmt']} := by
   sorry
@@ -228,7 +240,7 @@ with `{proof_name}`.
 
 public section
 
-{pre}
+{option}{pre}
 {doc}theorem {p['stmt']} := by
   exact {call}
 
@@ -254,5 +266,5 @@ public import Mathlib
 
 @[expose] public section
 
-{defs_text(out, src, n['mods'], n['fixes'])}""")
+{PUBLIC_PROOFS if ns in public else ''}{defs_text(out, src, n['mods'], n['fixes'])}""")
     return namespaces

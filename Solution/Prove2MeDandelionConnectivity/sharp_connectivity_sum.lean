@@ -18,6 +18,10 @@ with `Prove2MeDandelionConnectivity.sharp_connectivity_sum_proof`.
 
 public section
 
+-- Lean names the small proofs inside a definition or statement after the module they are in.
+-- This gives them public names instead, so that Comparator sees the same names in every copy.
+set_option backward.proofsInPublic true
+
 open Prove2MeDandelionConnectivity
 
 open scoped BigOperators

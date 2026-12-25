@@ -20,6 +20,10 @@ using only the standard axioms.
 
 @[expose] public section
 
+-- Lean names the small proofs inside a definition or statement after the module they are in.
+-- This gives them public names instead, so that Comparator sees the same names in every copy.
+set_option backward.proofsInPublic true
+
 -- ---- Definitions.Def_Prove2MeErdos85AffinePolarityBarrier: copied, `import` lines removed ----
 section
 

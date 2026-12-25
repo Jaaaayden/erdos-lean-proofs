@@ -18,6 +18,10 @@ with `Prove2MeDArcaisDistinctZeros.infinitely_many_distinct_zeros_proof`.
 
 public section
 
+-- Lean names the small proofs inside a definition or statement after the module they are in.
+-- This gives them public names instead, so that Comparator sees the same names in every copy.
+set_option backward.proofsInPublic true
+
 open Prove2MeDArcaisDistinctZeros
 
 open scoped BigOperators
